@@ -12,15 +12,15 @@ macOS 14+ / Apple 芯片 / 中文与 English / v2.9.0
 
 **更新于 2026-12-27** · 支持 7 款 Mac 版 Steam 单机游戏。2.9.0 新增《哈迪斯》《泰拉瑞亚》《新闻大厦》，扩展《星露谷物语》。直接下载上方 ZIP 即可使用。点击游戏名查看图解、操作和存盘方式。
 
-| 游戏 | 常用功能 | 添加日期 |
-|:--|:--|:--|
-| [<img src="docs/screenshots/icons/1145360.jpg" width="24" alt=""> 哈迪斯](https://github.com/DataScientistsMoe/game-god/wiki/Hades) | 逃脱流派 · 圣镜与形态 | 2026-12-27 |
-| [<img src="docs/screenshots/icons/105600.jpg" width="24" alt=""> 泰拉瑞亚](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) | 四职业装备 · 地下勘探 | 2026-12-27 |
-| [<img src="docs/screenshots/icons/413150.jpg" width="24" alt=""> 星露谷物语](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) | 出行包 · 农场快捷操作 | 2026-12-27 |
-| [<img src="docs/screenshots/icons/1649950.jpg" width="24" alt=""> 新闻大厦](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower) | 金牌编辑部 · 截稿冲刺 | 2026-12-27 |
-| [<img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> 放置之路](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) | 完美佣兵 · 三至五人队 | 2026-12-26 |
-| [<img src="docs/screenshots/icons/1043260.jpg" width="24" alt=""> 角斗士公会经理](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager) | 29 套流派 · 一键编队 | 2026-12-26 |
-| [<img src="docs/screenshots/icons/535930.jpg" width="24" alt=""> 双点医院](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital) | 科室补缺 · 培训与设备 | 2026-12-27 |
+| 游戏 | 常用功能 |
+|:--|:--|
+| [<img src="docs/screenshots/icons/1145360.jpg" width="24" alt=""> 哈迪斯](https://github.com/DataScientistsMoe/game-god/wiki/Hades) | 逃脱流派 · 圣镜与形态 |
+| [<img src="docs/screenshots/icons/105600.jpg" width="24" alt=""> 泰拉瑞亚](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) | 四职业装备 · 地下勘探 |
+| [<img src="docs/screenshots/icons/413150.jpg" width="24" alt=""> 星露谷物语](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) | 出行包 · 农场快捷操作 |
+| [<img src="docs/screenshots/icons/1649950.jpg" width="24" alt=""> 新闻大厦](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower) | 金牌编辑部 · 截稿冲刺 |
+| [<img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> 放置之路](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) | 完美佣兵 · 三至五人队 |
+| [<img src="docs/screenshots/icons/1043260.jpg" width="24" alt=""> 角斗士公会经理](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager) | 29 套流派 · 一键编队 |
+| [<img src="docs/screenshots/icons/535930.jpg" width="24" alt=""> 双点医院](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital) | 科室补缺 · 培训与设备 |
 
 **首次启动**《哈迪斯》《泰拉瑞亚》或《新闻大厦》模组版时，会在解压目录创建对应的游戏副本。请预留一份游戏的空间，使用本地单人存档并先备份。
 

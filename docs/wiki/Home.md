@@ -4,15 +4,15 @@
 
 **2.9.0 · 2026-12-27**　点击图标或游戏名查看操作和存盘步骤。
 
-| 游戏 | 常用功能 | 添加日期 |
-|:--|:--|:--|
-| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1145360.jpg" width="24" alt=""> 哈迪斯](https://github.com/DataScientistsMoe/game-god/wiki/Hades) | 逃脱流派 · 圣镜与形态 | 2026-12-27 |
-| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/105600.jpg" width="24" alt=""> 泰拉瑞亚](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) | 四职业装备 · 地下勘探 | 2026-12-27 |
-| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/413150.jpg" width="24" alt=""> 星露谷物语](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) | 出行包 · 农场快捷操作 | 2026-12-27 |
-| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1649950.jpg" width="24" alt=""> 新闻大厦](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower) | 金牌编辑部 · 截稿冲刺 | 2026-12-27 |
-| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/4243990.jpg" width="24" alt=""> 放置之路](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) | 完美佣兵 · 三至五人队 | 2026-12-26 |
-| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1043260.jpg" width="24" alt=""> 角斗士公会经理](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager) | 29 套流派 · 一键编队 | 2026-12-26 |
-| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/535930.jpg" width="24" alt=""> 双点医院](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital) | 科室补缺 · 培训与设备 | 2026-12-27 |
+| 游戏 | 常用功能 |
+|:--|:--|
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1145360.jpg" width="24" alt=""> 哈迪斯](https://github.com/DataScientistsMoe/game-god/wiki/Hades) | 逃脱流派 · 圣镜与形态 |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/105600.jpg" width="24" alt=""> 泰拉瑞亚](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) | 四职业装备 · 地下勘探 |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/413150.jpg" width="24" alt=""> 星露谷物语](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) | 出行包 · 农场快捷操作 |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1649950.jpg" width="24" alt=""> 新闻大厦](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower) | 金牌编辑部 · 截稿冲刺 |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/4243990.jpg" width="24" alt=""> 放置之路](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) | 完美佣兵 · 三至五人队 |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1043260.jpg" width="24" alt=""> 角斗士公会经理](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager) | 29 套流派 · 一键编队 |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/535930.jpg" width="24" alt=""> 双点医院](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital) | 科室补缺 · 培训与设备 |
 
 ### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1145360.jpg" width="24" alt=""> 哈迪斯 · 雷霆连击，从第一个房间开始
 
@@ -34,15 +34,15 @@
 
 **2.9.0 · 2026-12-27**　Select a title to see how to apply a build and save the result.
 
-| Game | Highlights | Added |
-|:--|:--|:--|
-| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1145360.jpg" width="24" alt=""> Hades](https://github.com/DataScientistsMoe/game-god/wiki/Hades#english) | Boon builds · Mirror & aspects | 2026-12-27 |
-| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/105600.jpg" width="24" alt=""> Terraria](https://github.com/DataScientistsMoe/game-god/wiki/Terraria#english) | Four class kits · Cave survey | 2026-12-27 |
-| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/413150.jpg" width="24" alt=""> Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english) | Trip kits · Farm actions | 2026-12-27 |
-| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1649950.jpg" width="24" alt=""> News Tower](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower#english) | Staff training · Deadline rush | 2026-12-27 |
-| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/4243990.jpg" width="24" alt=""> Path of Idle](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english) | Mercenaries · 3–5 hero teams | 2026-12-26 |
-| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1043260.jpg" width="24" alt=""> Gladiator Guild Manager](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english) | 29 builds · Team presets | 2026-12-26 |
-| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/535930.jpg" width="24" alt=""> Two Point Hospital](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english) | Staffing · Training & repairs | 2026-12-27 |
+| Game | Highlights |
+|:--|:--|
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1145360.jpg" width="24" alt=""> Hades](https://github.com/DataScientistsMoe/game-god/wiki/Hades#english) | Boon builds · Mirror & aspects |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/105600.jpg" width="24" alt=""> Terraria](https://github.com/DataScientistsMoe/game-god/wiki/Terraria#english) | Four class kits · Cave survey |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/413150.jpg" width="24" alt=""> Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english) | Trip kits · Farm actions |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1649950.jpg" width="24" alt=""> News Tower](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower#english) | Staff training · Deadline rush |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/4243990.jpg" width="24" alt=""> Path of Idle](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english) | Mercenaries · 3–5 hero teams |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1043260.jpg" width="24" alt=""> Gladiator Guild Manager](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english) | 29 builds · Team presets |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/535930.jpg" width="24" alt=""> Two Point Hospital](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english) | Staffing · Training & repairs |
 
 ### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1145360.jpg" width="24" alt=""> Hades · Bring lightning to the first chamber
 

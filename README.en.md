@@ -12,15 +12,15 @@ macOS 14+ / Apple silicon / English & Chinese / v2.9.0
 
 **Updated 2026-12-27** · Seven Steam games on Mac. New in 2.9.0 are Hades, Terraria and News Tower, plus expanded Stardew Valley tools. Download the ZIP above to play without compiling. Select a game for screenshots, steps and save instructions.
 
-| Game | Highlights | Added |
-|:--|:--|:--|
-| [<img src="docs/screenshots/icons/1145360.jpg" width="24" alt=""> Hades](https://github.com/DataScientistsMoe/game-god/wiki/Hades#english) | Boon builds · Mirror & aspects | 2026-12-27 |
-| [<img src="docs/screenshots/icons/105600.jpg" width="24" alt=""> Terraria](https://github.com/DataScientistsMoe/game-god/wiki/Terraria#english) | Four class kits · Cave survey | 2026-12-27 |
-| [<img src="docs/screenshots/icons/413150.jpg" width="24" alt=""> Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english) | Trip kits · Farm actions | 2026-12-27 |
-| [<img src="docs/screenshots/icons/1649950.jpg" width="24" alt=""> News Tower](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower#english) | Staff training · Deadline rush | 2026-12-27 |
-| [<img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> Path of Idle](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english) | Mercenaries · 3–5 hero teams | 2026-12-26 |
-| [<img src="docs/screenshots/icons/1043260.jpg" width="24" alt=""> Gladiator Guild Manager](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english) | 29 builds · Team presets | 2026-12-26 |
-| [<img src="docs/screenshots/icons/535930.jpg" width="24" alt=""> Two Point Hospital](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english) | Staffing · Training & repairs | 2026-12-27 |
+| Game | Highlights |
+|:--|:--|
+| [<img src="docs/screenshots/icons/1145360.jpg" width="24" alt=""> Hades](https://github.com/DataScientistsMoe/game-god/wiki/Hades#english) | Boon builds · Mirror & aspects |
+| [<img src="docs/screenshots/icons/105600.jpg" width="24" alt=""> Terraria](https://github.com/DataScientistsMoe/game-god/wiki/Terraria#english) | Four class kits · Cave survey |
+| [<img src="docs/screenshots/icons/413150.jpg" width="24" alt=""> Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english) | Trip kits · Farm actions |
+| [<img src="docs/screenshots/icons/1649950.jpg" width="24" alt=""> News Tower](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower#english) | Staff training · Deadline rush |
+| [<img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> Path of Idle](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english) | Mercenaries · 3–5 hero teams |
+| [<img src="docs/screenshots/icons/1043260.jpg" width="24" alt=""> Gladiator Guild Manager](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english) | 29 builds · Team presets |
+| [<img src="docs/screenshots/icons/535930.jpg" width="24" alt=""> Two Point Hospital](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english) | Staffing · Training & repairs |
 
 **First launch** creates a local game copy for Hades, Terraria or News Tower. Keep enough space for that game. Use local solo saves and back up before editing.
 
