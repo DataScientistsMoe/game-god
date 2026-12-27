@@ -1,0 +1,23 @@
+{
+  "name": "game-god",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && vite build web --outDir ../../Game-God-Builds/GameGod/web && esbuild server/index.ts --bundle --platform=node --format=esm --outfile=../Game-God-Builds/GameGod/server.mjs && cp 启动GameGod.command ../Game-God-Builds/GameGod/",
+    "start": "node ../Game-God-Builds/GameGod/server.mjs"
+  },
+  "dependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.27.7",
+    "lucide-react": "^0.577.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}
