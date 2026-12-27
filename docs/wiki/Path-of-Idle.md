@@ -1,4 +1,6 @@
-# 放置之路：古神复苏 · Path of Idle: Old Gods Rising
+# <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/4243990.jpg" width="30" alt=""> 放置之路：古神复苏 · Path of Idle: Old Gods Rising
+
+添加 / Added **2026-12-26** · 更新 / Updated **2026-12-27**
 
 [English](#english) · [Steam 商店](https://store.steampowered.com/app/4243990/?l=schinese) · [下载 GameGod](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与恢复](https://github.com/DataScientistsMoe/game-god/wiki/Setup)
 

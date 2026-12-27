@@ -6,6 +6,7 @@ import {
   PackageOpen, Pickaxe, Plus, RotateCcw, Sprout, X, Zap,
 } from 'lucide-react'
 import type { FarmDraft, FarmSnapshot, Order, Product, Season } from '../shared/farm'
+import { FarmActions } from './farmActions'
 import { FarmProgress } from './farmProgress'
 import { farmOptions, hints, kits, rodUpgrade, preview, progressValue, qualityLabel, seasonLabel, skillLabel } from '../shared/farmRules'
 import { GuildDialog, GuildSearch, matches } from './ggmControls'
@@ -303,6 +304,10 @@ function Farmer({ farm, draft, change }: Editor) {
         </div>
       </section>
       <section className="farmPanel">
+        {farm.workshopTools && farm.assists && <div className="farmPills">
+          {Object.entries({'农场日常':['water','animals','machines','can'],'矿洞远征':['health','stamina','speed'],'悠闲垂钓':['bite','fishing','stamina']}).map(([name,ids])=>
+            <button key={name} onClick={()=>change({...draft,assists:Array.from(new Set([...(draft.assists??farm.assists??[]),...ids]))})}>{name}</button>)}
+        </div>}
         <Assists options={farmOptions(farm)} current={farm.assists} target={draft.assists}
           note="仅当前单人农场生效，回到标题后关闭。"
           change={assists=>change({...draft,assists})}/>
@@ -380,7 +385,7 @@ export function FarmWorkspace({ tab, busy, children, apply, ...editor }: Props) 
   const blocked = busy || !!plan.error || !plan.changed
   return <>
     <fieldset disabled={busy}>
-      {tab <= 1 ? <Supplies {...editor} catalog={tab === 1}/> : tab === 2 ? <Farmer {...editor}/> : tab === 3 ? <FarmProgress {...editor}/> : tab === 4 ? <FarmProgress {...editor} daily/> : children}
+      {tab <= 1 ? <Supplies {...editor} catalog={tab === 1}/> : tab === 2 ? <Farmer {...editor}/> : tab === 3 ? <FarmProgress {...editor}/> : tab === 4 ? <FarmProgress {...editor} daily/> : tab===6 ? <FarmActions {...editor}/> : children}
     </fieldset>
     {!!total && <div className="review farmReview">
       {expanded && <Rows {...editor} plan={plan} frozen={false}/>}

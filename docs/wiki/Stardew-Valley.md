@@ -1,8 +1,10 @@
-# 星露谷物语 · Stardew Valley
+# <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/413150.jpg" width="30" alt=""> 星露谷物语 · Stardew Valley
+
+添加 / Added **2026-12-27** · 更新 / Updated **2026-12-27**
 
 [English](#english) · [Steam 商店](https://store.steampowered.com/app/413150/?l=schinese) · [下载 GameGod](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与恢复](https://github.com/DataScientistsMoe/game-god/wiki/Setup)
 
-Steam Build **16826371** · GameGod **2.8.0** · 插件 **1.3.0**
+Steam Build **16826371** · GameGod **2.9.0** · 插件 **1.4.0**
 
 从一座荒芜农场开始，种地、钓鱼、下矿，和镇上的邻居交朋友。春天的第二天，如果刚好有 30 格空地，你只需要知道还缺几包种子。
 
@@ -16,6 +18,18 @@ Steam Build **16826371** · GameGod **2.8.0** · 插件 **1.3.0**
 [![查看 2.8.0 实际入口](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-window.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-window.jpg)
 
 </details>
+
+## 2.9.0 新增
+
+在「农夫与工具」选一组辅助，还可以逐项调整。开启快捷开箱后按 F7 打开最近的普通箱子。「进度解锁」可设置生命、体力、幸运、赌场币和齐钻，一键提升技能与解锁还包含配方。职业仍在过夜时选择。
+
+[![出行包 · 农场快捷操作](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-tools-zh.png)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-tools-zh.png)
+
+「快捷操作」每次单独提交一项。背包或箱子里的目标数量会替换原数量。播种只处理空耕地，清理杂物保留建筑和机器。换位置后请刷新，完成后睡觉存盘。
+
+[![快捷操作](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-actions-zh.png)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-actions-zh.png)
+
+[![农夫强化](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-stats-zh.png)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-stats-zh.png)
 
 ## 给 30 格地备种
 
@@ -56,6 +70,18 @@ Gameplay comes from Steam. The preview uses the English v2.8.0 UI with anonymize
 [![Show the v2.8.0 entry screen](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-window-en.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-window-en.jpg)
 
 </details>
+
+### New in 2.9.0
+
+Start in **Farmer & tools**. Combine a trip preset with individual switches. F7 opens the nearest regular chest when Quick storage is on. In **Progress**, set health, energy, luck, club coins or Qi gems. Max skills & unlock perks also includes recipes. Profession choices still appear overnight.
+
+[![Trip kits · Farm actions](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-tools-en.png)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-tools-en.png)
+
+**Quick actions** are submitted individually. Target quantities replace current stack sizes. Empty-soil seeding preserves crops. Clearing debris leaves buildings and machines alone. Refresh after moving, then sleep to save.
+
+[![Quick actions](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-actions-en.png)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-actions-en.png)
+
+[![Farmer upgrades](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-stats-en.png)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-stats-en.png)
 
 ### Stock exactly 30 seeds
 

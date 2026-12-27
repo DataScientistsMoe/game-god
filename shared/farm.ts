@@ -25,7 +25,7 @@ export interface Order {
 }
 export interface FarmMilestone {
   id: string
-  group: 'skill' | 'building' | 'unlock' | 'friend' | 'weather' | 'warp'
+  group: 'action' | 'stack' | 'farmer' | 'skill' | 'building' | 'unlock' | 'friend' | 'weather' | 'warp'
   name: string
   detail: string
   current: number
@@ -42,6 +42,7 @@ export interface FarmDraft {
   energy?: boolean // restore stamina to current maximum
 }
 export interface FarmSnapshot {
+  workshopTools?:boolean
   farmTools?:boolean
   assists?: string[]
   token: string

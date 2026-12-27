@@ -19,7 +19,7 @@ interface Props {
   offline: (value: boolean) => void
 }
 
-const tabs = ['出行准备', '物品库', '农夫与工具', '进度解锁', '地图与社交', '备份与恢复']
+const tabs = ['出行准备', '物品库', '农夫与工具', '进度解锁', '地图与社交', '备份与恢复', '快捷操作']
 const moment = (backup: FarmBackup) => new Date(backup.created).toLocaleString('zh-CN', { hour12: false })
 const emptyDraft = (): FarmDraft => ({ orders: [] })
 
@@ -210,7 +210,7 @@ export function FarmTrainer({ game, applying, loved, favorite, offline }: Props)
           </button>
         </div>
         <nav aria-label="农场管理">
-          {tabs.map((label, i) => (farm || i === 0 || i === 3 || i === 5) &&
+          {tabs.map((label, i) => (farm || i === 0 || i === 3 || i === 5) && (i!==6 || (farm && farm.workshopTools)) &&
             <button key={i} aria-current={active === i} onClick={() => openTab(i)}>{!farm && !i ? '连接农场' : label}</button>)}
         </nav>
       </div>

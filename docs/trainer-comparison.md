@@ -1,6 +1,31 @@
-# 三款游戏常用金手指对照
+# 插件对照和验证记录
 
-本轮范围为《角斗士公会经理》《星露谷物语》和《双点医院》。三款适配器均更新至 1.3.0。《放置之路》保留 2.7.1。下列公开页面用于核对功能范围，GameGod 仍使用本机 Mac 游戏的存档或独立模组。
+## GameGod 2.9.0 · 2026-12-27
+
+采用各游戏可用的本地接口。下表对照公开功能分类，数值和触发时机可能与其他平台不同。
+
+| 游戏和参照 | GameGod 操作 | 验证范围 |
+|---|---|---|
+| [Hades · WeMod](https://community.wemod.com/t/hades-cheats-and-trainer-for-steam/103880) | 免伤、金币保底与消费返还、快速击杀。另有进房回血、两种祝福组合、资源和武器、形态、圣镜解锁 | 在 Build 10929685 的独立副本进入冥王殿，黑暗由 10 补至 12,345。Lua 测试覆盖空槽保留、跨房补给、伤害来源、金币返还、双面天赋与形态。未逐一实战验证祝福和首领 |
+| [Terraria · WeMod](https://www.wemod.com/cheats/terraria-trainers) | 生命、魔力、呼吸、移速、穿墙、高跳、堆叠与三类伤害。另有召唤、探矿、职业套装、物品、永久增益与旅行研究 | Build 27049944 新建本地经典角色和世界。验证职业包、空位变化、辅助关闭、拒绝经典角色全研究、保存退出后角色列表 500 生命和 200 魔力。未实测旅行角色研究全表 |
+| [Stardew Valley · WeMod](https://www.wemod.com/cheats/stardew-valley-trainers) · [CJB](https://github.com/CJBok/SDV-Mods/blob/master/CJBCheatsMenu/docs/README.md) · [原生命令](https://stardewvalleywiki.com/Modding:Console_commands) | 17 种局内辅助、26 种独立操作、配方、上限和堆叠数量。清理只移除杂物，箱子选最近的普通箱，现有配方记录与作物保留 | Build 16826371 独立新档测试 SMAPI 连接、十项辅助与四项进度一起提交、上限和齐钻回读、背包扩容至 36 格、赌场币、发色、核桃、时间、降雨和出货箱。位置、季节限定动作未逐项验证 |
+| [News Tower · WeMod](https://community.wemod.com/t/news-tower-cheats-and-trainer-for-steam/373712) · [社区模组](https://www.nexusmods.com/newstower/mods/3) | 经营、招聘、员工需求、技能、采编、耐久、照明与物料。另有地图和建造解锁 | Build 26082946 用复制的报社验证连接、经营数值、员工和地图功能批量提交。订阅从 900,020 设为 920,001，重复提交保持不变，下调至 910,000。未跨完整报纸周核对所有持续效果 |
+
+自动化覆盖版本能力、数值边界、互斥、单操作限制、英文本地化和原有功能。执行方式如下。
+
+```sh
+npm ci
+node_modules/.bin/tsc --noEmit
+node_modules/.bin/esbuild tests/*.test.ts --bundle --platform=node --format=esm --out-extension:.js=.mjs --outdir=../Game-God-Builds/tests/unit
+node --test ../Game-God-Builds/tests/unit/*.mjs
+lua tests/hades.lua
+```
+
+首次加载游戏副本前要有充足磁盘空间。备份只覆盖游戏写到本机的文件。《泰拉瑞亚》测试中直接关闭窗口曾触发音频模块退出异常，请走「设置 → 保存并退出」，回到标题页再退出游戏。
+
+## 旧版适配器验证记录
+
+此前的验证范围为《角斗士公会经理》《星露谷物语》和《双点医院》。三款适配器均更新至 1.3.0。《放置之路》保留 2.7.1。下列公开页面用于核对功能范围，GameGod 仍使用本机 Mac 游戏的存档或独立模组。
 
 | 游戏与参考 | 已有 | 1.2.0 | 1.3.0 |
 | --- | --- | --- | --- |

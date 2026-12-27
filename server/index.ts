@@ -3,6 +3,8 @@ import { execFile } from 'node:child_process'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join, dirname, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { workshops } from '../shared/workshop'
+import { workshop } from './workshop'
 import { artwork, scan } from './steam'
 import { pathOfIdle } from './pathOfIdle'
 import { twoPointHospital } from './hospital'
@@ -19,6 +21,7 @@ const guild = gladiator(builds)
 const battle = battleChannel(builds)
 const farm = stardew(builds)
 const hospital = twoPointHospital(builds)
+const players = new Map(Object.values(workshops).map(game=>[game.id,workshop(builds,game)]))
 const adapters = [pathOfIdle(builds), guild, farm, hospital]
 const files = new Map<string, string>([['/', join(web, 'index.html')]])
 for (const asset of readdirSync(join(web, 'assets')))
@@ -29,7 +32,7 @@ const editing = new Set<string>()
 
 function library() {
   const games = scan()
-  for (const { id, name, title, trainer } of adapters) {
+  for (const { id, name, title, trainer } of [...adapters,...Object.values(workshops).map(g=>({id:g.id,name:g.name[1],title:g.name[0],trainer:{version:'1.0.0',categories:[]}}))]) {
     const game = games.get(id) ?? { id, name, installed: false, build: '', art: {} }
     games.set(id, { ...game, title, trainer })
   }
@@ -87,6 +90,16 @@ const server = createServer(async (req, res) => {
     }
     if (get && url === '/api/library') return json(library())
     const [, prefix, id, op, category] = url.split('/')
+    const player=players.get(id)
+    if (prefix==='api' && player && !category) {
+      if(get && op==='status')return json(player.status())
+      if(post && op==='workshop'){
+        if(editing.has(id))throw Error('busy')
+        editing.add(id)
+        try{return json(await player.command(await readInput(req,4096)))}
+        finally{editing.delete(id)}
+      }
+    }
     const adapter = adapters.find((item) => item.id === id)
     if (prefix === 'api' && adapter) {
       if (get && op === 'status') return json(adapter.status())

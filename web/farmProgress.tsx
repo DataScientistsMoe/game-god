@@ -5,6 +5,7 @@ import type { FarmDraft, FarmMilestone, FarmSnapshot } from '../shared/farm'
 import { progressValue } from '../shared/farmRules'
 
 const groups = [
+  {id:'farmer',icon:Heart,title:'农夫强化',action:'提升本组至上限',text:'仅提高所选数值，生命与体力同时恢复。'},
   {id:'skill', icon:Sprout, title:'技能等级', action:'全部升到 10 级',
     text:'按目标补足经验。睡觉时按游戏提示领取配方、选择职业。一次提升多级会连续出现结算画面。'},
   {id:'building', icon:Hammer, title:'施工与升级', action:'加速全部订单',
@@ -40,6 +41,7 @@ export function FarmProgress({ farm, draft, change, daily=false }: {
   }
   const shown=daily?[{id:'friend',title:'村民好感',icon:Heart,action:'筛选结果满心',text:'仅显示已结识的村民，按当前关系上限调整。只补足点数，保留关系状态。'}]:groups
   return <>
+    {!daily && farm.workshopTools && <button className="secondary" onClick={()=>set(farm.progress!.filter(m=>['skill','unlock'].includes(m.group)&&!m.blocked&&m.current<m.max))}>一键提升技能与解锁</button>}
     {daily && (['warp','weather'] as const).map(group=>{
       const warp=group==='warp'
       const choices=farm.progress!.filter(item=>item.group===group)
@@ -54,6 +56,7 @@ export function FarmProgress({ farm, draft, change, daily=false }: {
     })}
     {shown.map(({id,title,icon:Icon,text,action}) => {
     const items = farm.progress!.filter(x => x.group === id && (!daily || searchable((x.name+x.id)).toLowerCase().includes(query.trim().toLowerCase())))
+    if(id==='farmer' && !items.length) return null
     const available = items.filter(x => !x.blocked && x.current !== x.max)
     const all = available.length > 0 && available.every(x => selected.get(x.id) === x.max)
     return <section key={id} className="farmPanel">
@@ -75,6 +78,8 @@ export function FarmProgress({ farm, draft, change, daily=false }: {
             <small className={item.blocked ? 'farmWarn' : ''}>{item.blocked || item.detail}</small>
           </div>
           {!ready ? <small>{item.blocked ? '不可调整' : item.group === 'friend' ? '已满心' : item.group === 'skill' ? '已满级' : item.group === 'building' ? '待过夜' : '已拥有'}</small>
+            : item.group==='farmer' ? <input type="number" aria-label={item.name+' · 目标数值'} min={item.current} max={item.max} placeholder={String(item.max)}
+                value={target??''} onChange={e=>set([item],e.target.value===''?item.current:Number(e.target.value))}/>
             : item.group === 'skill' || item.group === 'friend' ?
               <select aria-label={item.name + '目标等级'} value={target ?? item.current}
                 onChange={e => set([item], Number(e.target.value))}>

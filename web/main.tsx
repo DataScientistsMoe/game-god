@@ -14,6 +14,8 @@ import {
 } from 'lucide-react'
 import type { Game } from '../shared/model'
 import { api } from './api'
+import { WorkshopTrainer } from './workshop'
+import { workshops } from '../shared/workshop'
 import { Trainer } from './trainer'
 import { HospitalTrainer } from './hospital'
 import { FarmTrainer } from './farm'
@@ -57,7 +59,7 @@ function App() {
   const dialog = useRef<HTMLDialogElement>(null)
   const main = useRef<HTMLElement>(null)
   const selected = games.find((game) => game.id === current)
-  const ActiveTrainer = selected?.id === '1043260' ? GladiatorTrainer : selected?.id === '413150' ? FarmTrainer : selected?.id === '535930' ? HospitalTrainer : Trainer
+  const ActiveTrainer = selected && Object.hasOwn(workshops,selected.id) ? WorkshopTrainer : selected?.id === '1043260' ? GladiatorTrainer : selected?.id === '413150' ? FarmTrainer : selected?.id === '535930' ? HospitalTrainer : Trainer
   const shown = games.filter((game) => {
     if (filter === 'favorites' && !favorites.includes(game.id)) return false
     if (supportedOnly && !game.trainer) return false

@@ -235,3 +235,21 @@ test('daily tools validate forecast exclusivity, friendship cap, isolated travel
   daily.progress[0].target=9
   assert.ok(preview(state,daily).error)
 })
+
+test('quick actions are single-request only with bounded inputs and stack replacement',()=>{
+  const state:FarmSnapshot={...farm(),workshopTools:true,assists:[],progress:[
+    {id:'action:hair',name:'Hair',group:'action',current:0,max:5,detail:'',blocked:''},
+    {id:'pack:1:472',group:'stack',name:'Seeds',current:24,max:999,detail:'',blocked:''},
+    {id:'action:cat',group:'action',name:'Cat',current:0,max:1,detail:'',blocked:'outside'},
+  ]}
+  const hair={id:'action:hair',target:4}
+  const stack={id:'pack:1:472',target:2}
+  const draft={orders:[],progress:[hair]}
+  assert.equal(preview(state,draft).error,'')
+  assert.equal(preview(state,{orders:[],progress:[stack]}).error,'')
+  for (const bad of [0,6,1.1,-1])
+    assert.ok(preview(state,{orders:[],progress:[{...hair,target:bad}]}).error)
+  assert.ok(preview(state,{...draft,progress:[stack,hair]}).error)
+  assert.ok(preview(state,{...draft,money:1234}).error)
+  assert.ok(preview(state,{...draft,progress:[{id:'action:cat',target:1}]}).error)
+})

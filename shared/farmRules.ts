@@ -20,6 +20,8 @@ export interface FarmLine {
 }
 
 export function progressValue(item: FarmMilestone, value: number) {
+  if (item.group === 'action') return !value?'未选':item.max===1?'已选':String(value)
+  if (item.group === 'stack' || item.group === 'farmer') return String(value)
   if (item.group === 'friend') return value+' 心'
   if (item.group === 'weather') return value?'明日预报':'未选'
   if (item.group === 'warp') return value?item.name:'当前地点'
@@ -36,7 +38,9 @@ function progressPlan(state: FarmSnapshot, changes: FarmAdvance[] = []) {
   else for (const change of changes) {
     const item = pool.get(change?.id)
     if (!item || item.blocked || !Number.isInteger(change.target) ||
-      (item.group === 'skill' || item.group === 'friend'
+      (item.group==='action'||item.group==='stack'
+        ? change.target<1 || change.target>item.max || change.target===item.current
+        : item.group === 'farmer' || item.group === 'skill' || item.group === 'friend'
         ? change.target <= item.current || change.target > item.max
         : change.target !== item.max || item.current === item.max)) {
       error = item?.blocked || '进度项重复、已达成或目标无效，请刷新后重选。'
@@ -52,8 +56,8 @@ function progressPlan(state: FarmSnapshot, changes: FarmAdvance[] = []) {
 // Only the running game knows which stacks are compatible. Count all same-quality
 // items toward a target, but use room reported by the bridge for merging.
 export function farmOptions(state: FarmSnapshot) {
-  return Object.fromEntries(Object.entries(farmAssists).filter(([id])=>state.farmTools ||
-    !['fishing','animals','machines'].includes(id)))
+  return Object.fromEntries(Object.entries(farmAssists).filter(([id])=>state.workshopTools || ['health','stamina','water','clock'].includes(id) ||
+    (state.farmTools && ['fishing','animals','machines'].includes(id))))
 }
 
 export function preview(state: FarmSnapshot, draft: FarmDraft) {
@@ -98,6 +102,9 @@ export function preview(state: FarmSnapshot, draft: FarmDraft) {
   if (progress.rows.some(r=>r.item.group==='warp') &&
     (progress.rows.length!==1 || draft.orders.length || draft.heal || draft.energy ||
      draft.money!==undefined || draft.assists!==undefined)) error ||= '瞬移请单独提交，先应用或撤销其他草稿。'
+  if(progress.rows.some(r=>r.item.group==='action'||r.item.group==='stack') &&
+    (progress.rows.length!==1 || draft.orders.length || draft.heal || draft.energy ||
+    draft.money!==undefined || draft.assists!==undefined)) error ||= '快捷操作需单独提交。'
   const assists = assistPlan(farmOptions(state), state.assists, draft.assists)
   error ||= assists.error
   const changed = assists.changes.length > 0 || progress.rows.length > 0 || delta > 0 || money !== state.money ||

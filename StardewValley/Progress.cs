@@ -16,7 +16,11 @@ internal sealed partial class FarmMod
     private static IEnumerable<Step> Progress()
     {
         Farmer p = Game1.player;
+        foreach (var step in QuickSteps(p)) yield return step;
         foreach (var step in DailySteps(p)) yield return step;
+        yield return new(new("farmer:hp","farmer","生命上限","同时恢复生命",p.maxHealth,Math.Max(p.maxHealth,500),""),n=>p.health=p.maxHealth=n);
+        yield return new(new("farmer:energy","farmer","体力上限","同时恢复体力",p.maxStamina.Value,Math.Max(p.maxStamina.Value,1000),""),n=>{p.maxStamina.Value=n;p.Stamina=n;});
+        yield return new(new("farmer:qi","farmer","齐钻","补至目标数量",p.QiGems,Math.Max(p.QiGems,9999),""),n=>p.QiGems=n);
         var names = new[] { "农耕", "钓鱼", "采集", "采矿", "战斗" };
         foreach (int i in Enumerable.Range(0, names.Length))
         {
@@ -42,6 +46,12 @@ internal sealed partial class FarmMod
                 set();
                 Require(get(), name + " 解锁回读失败。");
             });
+        yield return Flag("recipes","全部制作配方","保留已有制作记录",()=>CraftingRecipe.craftingRecipes.Keys.All(p.craftingRecipes.ContainsKey),()=>{
+            foreach(var key in CraftingRecipe.craftingRecipes.Keys) if(!p.craftingRecipes.ContainsKey(key)) p.craftingRecipes.Add(key,0);
+        });
+        yield return Flag("cooking","全部烹饪配方","保留已有烹饪记录",()=>CraftingRecipe.cookingRecipes.Keys.All(p.cookingRecipes.ContainsKey),()=>{
+            foreach(var key in CraftingRecipe.cookingRecipes.Keys) if(!p.cookingRecipes.ContainsKey(key)) p.cookingRecipes.Add(key,0);
+        });
         yield return Flag("dwarf", "矮人语教程", "与矮人对话和交易。", () => p.canUnderstandDwarves, () => p.canUnderstandDwarves = true);
         yield return Flag("sewer", "生锈的钥匙", "获得下水道入口权限。", () => p.hasRustyKey, () => p.hasRustyKey = true);
         yield return Flag("skull", "骷髅钥匙", "可开启沙漠骷髅洞穴，仍需自行到达沙漠。", () => p.hasSkullKey, () => p.hasSkullKey = true);
@@ -96,7 +106,9 @@ internal sealed partial class FarmMod
             if (change == null || !available.Remove(change.Id, out var step))
                 throw new InvalidOperationException("进度项已过期或重复，请刷新。");
             var x = step.Data;
-            Require(x.Blocked == "" && (x.Group is "skill" or "friend"
+            Require(x.Blocked == "" && (x.Group is "action" or "stack"
+                ? change.Target>=1 && change.Target<=x.Max && change.Target!=x.Current
+                : x.Group is "skill" or "friend" or "farmer"
                 ? change.Target > x.Current && change.Target <= x.Max
                 : change.Target == x.Max && x.Current != x.Max), x.Name + " 的目标无效。");
             Require(x.Group != "weather" || !selected.Any(a=>a.step.Data.Group=="weather"),"只能选择一种天气。");

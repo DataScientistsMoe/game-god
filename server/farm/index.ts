@@ -171,7 +171,7 @@ export function stardew(builds: string): Adapter & { command: (body: FarmRequest
 
   return {
     id, title:'星露谷物语', name:'Stardew Valley',
-    trainer: { version:'1.3.0', categories:[] },
+    trainer: { version:'1.4.0', categories:[] },
     status: () => ({run:heartbeat().run,launching:!!starting,error:failure}),
     launch, command,
     request: async () => { throw Error('请从农场页面编辑。') },

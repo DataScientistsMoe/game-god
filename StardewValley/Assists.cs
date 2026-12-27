@@ -12,6 +12,7 @@ internal sealed partial class FarmMod
 
     private void ResetAssists()
     {
+        Phase(null);
         assists = Array.Empty<string>();
         epoch++;
     }
@@ -26,7 +27,8 @@ internal sealed partial class FarmMod
             return;
         }
         var p = Game1.player;
-        if (Game1.eventUp || Game1.currentMinigame != null || p.health <= 0) return;
+        if (Game1.eventUp || Game1.currentMinigame != null || p.health <= 0) { Phase(null); return; }
+        WorkshopTools(p,oncePerSecond);
         if (assists.Contains("fishing")) Fish(p);
         if (!Context.IsPlayerFree) return;
         if (oncePerSecond && assists.Contains("animals")) Care(p);

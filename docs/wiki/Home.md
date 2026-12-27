@@ -1,69 +1,65 @@
 # GameGod · 玩家指南 / Player guides
 
-[下载 Mac 版 / Download](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与备份 / Setup](https://github.com/DataScientistsMoe/game-god/wiki/Setup) · [GitHub](https://github.com/DataScientistsMoe/game-god)
+[下载 Mac 版 / Download](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与恢复 / Setup](https://github.com/DataScientistsMoe/game-god/wiki/Setup) · [English](#english) · [GitHub](https://github.com/DataScientistsMoe/game-god)
 
-[![GameGod](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/gamegod.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/gamegod.jpg)
+**2.9.0 · 2026-12-27**　点击图标或游戏名查看操作和存盘步骤。
 
-点游戏画面查看操作步骤、确认示例和存盘方式。各页顶部可跳到英文版。
+| 游戏 | 常用功能 | 添加日期 |
+|:--|:--|:--|
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1145360.jpg" width="24" alt=""> 哈迪斯](https://github.com/DataScientistsMoe/game-god/wiki/Hades) | 逃脱流派 · 圣镜与形态 | 2026-12-27 |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/105600.jpg" width="24" alt=""> 泰拉瑞亚](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) | 四职业装备 · 地下勘探 | 2026-12-27 |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/413150.jpg" width="24" alt=""> 星露谷物语](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) | 出行包 · 农场快捷操作 | 2026-12-27 |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1649950.jpg" width="24" alt=""> 新闻大厦](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower) | 金牌编辑部 · 截稿冲刺 | 2026-12-27 |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/4243990.jpg" width="24" alt=""> 放置之路](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) | 完美佣兵 · 三至五人队 | 2026-12-26 |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1043260.jpg" width="24" alt=""> 角斗士公会经理](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager) | 29 套流派 · 一键编队 | 2026-12-26 |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/535930.jpg" width="24" alt=""> 双点医院](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital) | 科室补缺 · 培训与设备 | 2026-12-27 |
 
-[English gallery and walkthroughs ↓](#english) · [Developer blog](https://fly-zhaojiaqi.com/en/build/games/gamegod/) · [个人博客](https://fly-zhaojiaqi.com/build/games/gamegod/)
+### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1145360.jpg" width="24" alt=""> 哈迪斯 · 雷霆连击，从第一个房间开始
 
-## 放置之路：古神复苏 · Path of Idle: Old Gods Rising
+[![逃脱流派 · 圣镜与形态](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hades-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Hades)
 
-[![三支队伍如何补人 · Fill three squads](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle)
+### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/105600.jpg" width="24" alt=""> 泰拉瑞亚 · 从一把铜镐，到天顶战士
 
-**三支队伍如何补人 · Fill three squads**　[中文](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) · [English](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english) · [Steam](https://store.steampowered.com/app/4243990/)
+[![四职业装备 · 地下勘探](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/terra-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Terraria)
 
-进入城镇，先结算冒险。 / Settle adventures in town.
+### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/413150.jpg" width="24" alt=""> 星露谷物语 · 把早晨留给钓鱼
 
-## 角斗士公会经理 · Gladiator Guild Manager
+[![出行包 · 农场快捷操作](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-tools-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley)
 
-[![三人抢攻还是持久战 · Choose a lineup](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager)
+### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1649950.jpg" width="24" alt=""> 新闻大厦 · 截稿前，先解决哪个瓶颈？
 
-**三人抢攻还是持久战 · Choose a lineup**　[中文](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager) · [English](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english) · [Steam](https://store.steampowered.com/app/1043260/)
-
-改名册前退出游戏。 / Exit before editing the roster.
-
-## 星露谷物语 · Stardew Valley
-
-[![12 包种子补到 30 · Top up seeds](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley)
-
-**12 包种子补到 30 · Top up seeds**　[中文](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) · [English](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english) · [Steam](https://store.steampowered.com/app/413150/)
-
-进入单人农场，睡觉存盘。 / Load a solo farm and sleep to save.
-
-## 双点医院 · Two Point Hospital
-
-[![给两名员工选课 · Train two employees](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital)
-
-**给两名员工选课 · Train two employees**　[中文](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital) · [English](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english) · [Steam](https://store.steampowered.com/app/535930/)
-
-保存、暂停、关菜单。 / Save, pause and close menus.
+[![金牌编辑部 · 截稿冲刺](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/news-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower)
 
 ## English
 
-[Download for Mac](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Setup and recovery](https://github.com/DataScientistsMoe/game-god/wiki/Setup#english) · [Developer blog](https://fly-zhaojiaqi.com/en/build/games/gamegod/)
+**2.9.0 · 2026-12-27**　Select a title to see how to apply a build and save the result.
 
-Choose a game to open its English guide. Previews use GameGod 2.8.0 with anonymized examples.
+| Game | Highlights | Added |
+|:--|:--|:--|
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1145360.jpg" width="24" alt=""> Hades](https://github.com/DataScientistsMoe/game-god/wiki/Hades#english) | Boon builds · Mirror & aspects | 2026-12-27 |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/105600.jpg" width="24" alt=""> Terraria](https://github.com/DataScientistsMoe/game-god/wiki/Terraria#english) | Four class kits · Cave survey | 2026-12-27 |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/413150.jpg" width="24" alt=""> Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english) | Trip kits · Farm actions | 2026-12-27 |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1649950.jpg" width="24" alt=""> News Tower](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower#english) | Staff training · Deadline rush | 2026-12-27 |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/4243990.jpg" width="24" alt=""> Path of Idle](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english) | Mercenaries · 3–5 hero teams | 2026-12-26 |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1043260.jpg" width="24" alt=""> Gladiator Guild Manager](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english) | 29 builds · Team presets | 2026-12-26 |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/535930.jpg" width="24" alt=""> Two Point Hospital](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english) | Staffing · Training & repairs | 2026-12-27 |
 
-[**Path of Idle · Fill three squads**](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english)
+### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1145360.jpg" width="24" alt=""> Hades · Bring lightning to the first chamber
 
-[![Fill three squads](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-en.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english)
+[![Boon builds · Mirror & aspects](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hades-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Hades#english)
 
-[**Gladiator Guild Manager · Choose a lineup**](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english)
+### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/105600.jpg" width="24" alt=""> Terraria · From copper tools to Zenith
 
-[![Choose a lineup](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-en.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english)
+[![Four class kits · Cave survey](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/terra-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Terraria#english)
 
-[**Stardew Valley · Top up seeds**](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english)
+### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/413150.jpg" width="24" alt=""> Stardew Valley · Save the morning for fishing
 
-[![Top up seeds](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-en.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english)
+[![Trip kits · Farm actions](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-tools-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english)
 
-[**Two Point Hospital · Train two employees**](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english)
+### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1649950.jpg" width="24" alt=""> News Tower · What’s holding up the next edition?
 
-[![Train two employees](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-en.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english)
+[![Staff training · Deadline rush](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/news-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower#english)
 
-[画面来源 / Credits](https://github.com/DataScientistsMoe/game-god/blob/main/docs/screenshots/README.md) · [测试与限制 / Tests (中文)](https://github.com/DataScientistsMoe/game-god/blob/main/docs/trainer-comparison.md)
+[画面来源 / Credits](https://github.com/DataScientistsMoe/game-god/blob/main/docs/screenshots/README.md) · [测试 / Tests](https://github.com/DataScientistsMoe/game-god/blob/main/docs/trainer-comparison.md) · [Blog](https://fly-zhaojiaqi.com/build/games/gamegod/)
 
-仅供个人研究和获许可的单机使用。请先独立备份并遵守平台和游戏条款。
-
-For personal research and permitted solo use only. Back up independently and follow platform and game terms.
+仅供个人研究及许可范围内的单机使用，请先备份。 / Personal research and permitted solo play only. Back up first.

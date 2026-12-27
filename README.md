@@ -1,60 +1,77 @@
 <div align="center">
 
-![GameGod · 四款 Steam 游戏的 Mac 单机修改器](docs/screenshots/gamegod.jpg)
+![GameGod · Steam 游戏的 Mac 单机修改器](docs/screenshots/gamegod.jpg)
 
-**在 Mac 上组一支新队伍，试一种新流派，或把农场的早晨留给钓鱼。**
+**在 Mac 上配好一套祝福、补齐一支队伍，或给农场放一天假。**
 
 [**下载 Mac 版 ZIP**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与备份](#安装与备份) · [开发者博客](https://fly-zhaojiaqi.com/build/games/gamegod/) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [更新记录](https://github.com/DataScientistsMoe/game-god/releases) · [English](README.en.md)
 
-macOS 14+ / Apple 芯片 / 中文与 English / v2.8.0
+macOS 14+ / Apple 芯片 / 中文与 English / v2.9.0
 
 </div>
 
-GameGod 是在 Mac 本机运行的 Steam 单机修改器。安装包已包含应用和四款游戏的插件，无需编译。点下面的游戏名或拼图，可以看到操作步骤、确认画面和存盘方式。
+**更新于 2026-12-27** · 支持 7 款 Mac 版 Steam 单机游戏。2.9.0 新增《哈迪斯》《泰拉瑞亚》《新闻大厦》，扩展《星露谷物语》。直接下载上方 ZIP 即可使用。点击游戏名查看图解、操作和存盘方式。
+
+| 游戏 | 常用功能 | 添加日期 |
+|:--|:--|:--|
+| [<img src="docs/screenshots/icons/1145360.jpg" width="24" alt=""> 哈迪斯](https://github.com/DataScientistsMoe/game-god/wiki/Hades) | 逃脱流派 · 圣镜与形态 | 2026-12-27 |
+| [<img src="docs/screenshots/icons/105600.jpg" width="24" alt=""> 泰拉瑞亚](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) | 四职业装备 · 地下勘探 | 2026-12-27 |
+| [<img src="docs/screenshots/icons/413150.jpg" width="24" alt=""> 星露谷物语](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) | 出行包 · 农场快捷操作 | 2026-12-27 |
+| [<img src="docs/screenshots/icons/1649950.jpg" width="24" alt=""> 新闻大厦](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower) | 金牌编辑部 · 截稿冲刺 | 2026-12-27 |
+| [<img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> 放置之路](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) | 完美佣兵 · 三至五人队 | 2026-12-26 |
+| [<img src="docs/screenshots/icons/1043260.jpg" width="24" alt=""> 角斗士公会经理](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager) | 29 套流派 · 一键编队 | 2026-12-26 |
+| [<img src="docs/screenshots/icons/535930.jpg" width="24" alt=""> 双点医院](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital) | 科室补缺 · 培训与设备 | 2026-12-27 |
+
+**首次启动**《哈迪斯》《泰拉瑞亚》或《新闻大厦》模组版时，会在解压目录创建对应的游戏副本。请预留一份游戏的空间，使用本地单人存档并先备份。
 
 > **下一款想玩什么？** 我主要做有 Mac 版的 Steam 单机游戏，适配计划和实测进展会写在[个人博客](https://fly-zhaojiaqi.com/build/games/gamegod/)。欢迎[留言提名](https://github.com/DataScientistsMoe/game-god/issues/new?title=%5BMac%5D%20)，附上 Steam 链接和最想要的功能。价格合适我就自掏腰包买来试做插件，原价打不过的，等夏促再战。
 
-[放置之路：古神复苏](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) · [角斗士公会经理](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager) · [星露谷物语](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) · [双点医院](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital)
+## 想怎么玩？
 
-## 放置之路：古神复苏 · 三人队怎么扩到五人？
+| **哈迪斯** · 雷霆连击，从第一个房间开始 | **泰拉瑞亚** · 从一把铜镐，到天顶战士 |
+|:--|:--|
+| [![逃脱流派 · 圣镜与形态](docs/screenshots/hades-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Hades) | [![四职业装备 · 地下勘探](docs/screenshots/terra-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) |
+| 选双拳或弩炮时，可以给普攻配宙斯雷击、特攻配暴击、冲刺配反弹。已有祝福会保留。想保留战斗难度，只勾「进战斗房回血」即可。 | 日耀套装和天顶剑只占四个空格。穿戴后再试星云法师、星旋射手或星尘召唤。只想找矿？选「地下勘探」，一起开启宝藏感知、照明、快速挖矿和吸取掉落。 |
+| [图解 →](https://github.com/DataScientistsMoe/game-god/wiki/Hades) · [Steam](https://store.steampowered.com/app/1145360/?l=schinese) | [图解 →](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) · [Steam](https://store.steampowered.com/app/105600/?l=schinese) |
 
-[![完美佣兵的五人队选择和随进度优化](docs/screenshots/idle.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle)
+| **星露谷物语** · 把早晨留给钓鱼 | **新闻大厦** · 截稿前，先解决哪个瓶颈？ |
+|:--|:--|
+| [![出行包 · 农场快捷操作](docs/screenshots/farm-tools-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) | [![金牌编辑部 · 截稿冲刺](docs/screenshots/news-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower) |
+| 选「悠闲垂钓」，手动抛竿后快速咬钩、自动提竿并保持体力。想换个节奏，可以去「快捷操作」给空耕地播种、调整箱子里的数量，或给农夫换个发色。 | 采访太慢就缩短耗时，机器排队就加速工序。金牌编辑部按每人已学技能培训，并照顾专注、舒适、饮食与如厕需求。 |
+| [图解 →](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) · [Steam](https://store.steampowered.com/app/413150/?l=schinese) | [图解 →](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower) · [Steam](https://store.steampowered.com/app/1649950/?l=schinese) |
 
-**先看谁能上场，再决定招谁。** 在「完美佣兵」选「5 人队」，展开「当前出战」。补齐时优先沿用已有流派，关卡暂时放不下的人会在名册待命。解锁新专精后，用「一键优化」补技能和等级，保留原装备、符文和站位。
+<details>
+<summary><img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> 放置之路 · 三人队怎么扩到五人？</summary>
 
-想少刷几轮？可以分别调高掉率和经验倍率，按套装找装备，或给异界空槽补齐对应品质和攻防类型的符文。
+先看名册缺口，再补齐佣兵。天赋和专精位开放后，原队也可以再优化一次。
 
-[**图解与操作步骤 →**](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) · [Steam 商店](https://store.steampowered.com/app/4243990/) · [查看当前界面](docs/screenshots/idle-window.jpg)
+[![完美佣兵 · 三至五人队](docs/screenshots/idle.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle)
 
-## 角斗士公会经理 · 同样三个位置，抢攻还是打持久战？
+[Steam](https://store.steampowered.com/app/4243990/?l=schinese) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle)
 
-[![竞技场与锋矢突击、圣盾长弓两套三人阵容](docs/screenshots/guild.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager)
+</details>
 
-**「锋矢突击」让狂暴战士破阵，「圣盾长弓」换上女祭司保护射手。** 在 29 套流派里挑人，或直接从 5 套阵容起步。选择阵容后先看沿用几人、补招几人，再决定是否提交。
+<details>
+<summary><img src="docs/screenshots/icons/1043260.jpg" width="24" alt=""> 角斗士公会经理 · 抢攻还是持久战？</summary>
 
-**改名册先保存退出，等 Steam 同步完成。** 想试锁血、耐力、变速或金币返还，就启动模组版，连接后点击开关立即发送。
+从 29 套流派里选角斗士，或直接套用推荐阵容。改名册前请退出游戏，战斗辅助则在局内开启。
 
-[**图解与操作步骤 →**](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager) · [Steam 商店](https://store.steampowered.com/app/1043260/) · [查看当前界面](docs/screenshots/guild-window.jpg)
+[![29 套流派 · 一键编队](docs/screenshots/guild.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager)
 
-## 星露谷物语 · 春天第一批种子，刚好够种就好
+[Steam](https://store.steampowered.com/app/1043260/?l=schinese) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager)
 
-[![春季农场与出行准备中的防风草种子补给](docs/screenshots/farm.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley)
+</details>
 
-**背包已有 12 包防风草种子，要种 30 格，选「补至 30」只会加 18 包。** 「出行准备」还会看季节、背包和工具。下矿前备好补给，钓鱼前看看鱼竿，出门后可以启用自动浇水或动物照料。
+<details>
+<summary><img src="docs/screenshots/icons/535930.jpg" width="24" alt=""> 双点医院 · 机器和前台，哪里更缺人？</summary>
 
-进入单人农场，关掉菜单再编辑。自动钓鱼仍要自己抛竿。确认修改后回游戏检查，**睡觉才会存盘**。
+先看科室空缺，再培训员工、安排维修、解锁房间与机器许可。恢复时会回退整个槽位。
 
-[**图解与操作步骤 →**](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) · [Steam 商店](https://store.steampowered.com/app/413150/) · [查看当前界面](docs/screenshots/farm-window.jpg)
+[![科室补缺 · 培训与设备](docs/screenshots/hospital.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital)
 
-## 双点医院 · 机器没人修，前台也缺人？
+[Steam](https://store.steampowered.com/app/535930/?l=schinese) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital)
 
-[![医院布局与后勤组的两项培训缺口](docs/screenshots/hospital.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital)
-
-**「科室补缺」列出每组缺几人、能培养几人。** 图中的后勤组有两个缺口。可以让勤杂工学维修、助理学客户服务，再一起核对名单。病人反复排队时，可以在「医院管理」开启「一次确诊」，等下一次诊断生效。
-
-进院先存盘，用速度栏暂停并关掉菜单。培训后回游戏核对并手动保存。**恢复整个槽位时，里面的其他医院也会回退。**
-
-[**图解与操作步骤 →**](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital) · [Steam 商店](https://store.steampowered.com/app/535930/) · [查看当前界面](docs/screenshots/hospital-window.jpg)
+</details>
 
 ## 安装与备份
 
@@ -68,6 +85,6 @@ GameGod 是在 Mac 本机运行的 Steam 单机修改器。安装包已包含应
 
 ### 画面与使用说明
 
-《放置之路》游戏画面来自本机，其余游戏画面来自各自的 Steam 商店。拼图将游戏和工具分栏展示。标有「历史画面」的局部来自早期版本，当前入口请看各节的「查看当前界面」。[图片来源与版本](docs/screenshots/README.md)
+新面板来自 2.9.0 本机测试，部分旧游戏图解保留历史画面。[图片来源与版本](docs/screenshots/README.md)
 
 仅供个人研究和获许可的单机使用。请遵守 [Steam 订户协议](https://store.steampowered.com/subscriber_agreement/#4)及游戏条款，勿用于联机、竞技或反作弊环境。项目与 Valve 及游戏厂商无关联，按现状提供，不保证兼容性或存档安全。请先独立备份。

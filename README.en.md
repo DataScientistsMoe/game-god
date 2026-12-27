@@ -2,59 +2,76 @@
 
 ![GameGod for Steam on Mac](docs/screenshots/gamegod.jpg)
 
-**Try a new party, field a different build or spend the morning fishing instead of watering crops.**
+**Plan an escape, fill a party or give your farm a day off.**
 
 [**Download for Mac**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Install](#install-and-back-up) · [Developer blog](https://fly-zhaojiaqi.com/en/build/games/gamegod/) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki#english) · [Releases](https://github.com/DataScientistsMoe/game-god/releases) · [简体中文](README.md)
 
-macOS 14+ / Apple silicon / English & Chinese / v2.8.0
+macOS 14+ / Apple silicon / English & Chinese / v2.9.0
 
 </div>
 
-GameGod is a local trainer and save editor for single-player Steam games. The ZIP includes the app and all four plugins. Select a game or an image for a walkthrough, screenshots and save instructions.
+**Updated 2026-12-27** · Seven Steam games on Mac. New in 2.9.0 are Hades, Terraria and News Tower, plus expanded Stardew Valley tools. Download the ZIP above to play without compiling. Select a game for screenshots, steps and save instructions.
+
+| Game | Highlights | Added |
+|:--|:--|:--|
+| [<img src="docs/screenshots/icons/1145360.jpg" width="24" alt=""> Hades](https://github.com/DataScientistsMoe/game-god/wiki/Hades#english) | Boon builds · Mirror & aspects | 2026-12-27 |
+| [<img src="docs/screenshots/icons/105600.jpg" width="24" alt=""> Terraria](https://github.com/DataScientistsMoe/game-god/wiki/Terraria#english) | Four class kits · Cave survey | 2026-12-27 |
+| [<img src="docs/screenshots/icons/413150.jpg" width="24" alt=""> Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english) | Trip kits · Farm actions | 2026-12-27 |
+| [<img src="docs/screenshots/icons/1649950.jpg" width="24" alt=""> News Tower](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower#english) | Staff training · Deadline rush | 2026-12-27 |
+| [<img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> Path of Idle](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english) | Mercenaries · 3–5 hero teams | 2026-12-26 |
+| [<img src="docs/screenshots/icons/1043260.jpg" width="24" alt=""> Gladiator Guild Manager](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english) | 29 builds · Team presets | 2026-12-26 |
+| [<img src="docs/screenshots/icons/535930.jpg" width="24" alt=""> Two Point Hospital](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english) | Staffing · Training & repairs | 2026-12-27 |
+
+**First launch** creates a local game copy for Hades, Terraria or News Tower. Keep enough space for that game. Use local solo saves and back up before editing.
 
 > **What should I play next?** I focus on single-player Steam games with a Mac version. I’ll share plans and test notes on [my blog](https://fly-zhaojiaqi.com/en/build/games/gamegod/). [Suggest a game](https://github.com/DataScientistsMoe/game-god/issues/new?title=%5BMac%5D%20) with its Steam link and the feature you want most. If the price is right, I’ll buy it myself and try building a plugin. If the price wins round one, we’ll have a rematch at the Steam sale.
 
-[Path of Idle: Old Gods Rising](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english) · [Gladiator Guild Manager](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english) · [Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english) · [Two Point Hospital](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english)
+## Pick a way to play
 
-## Path of Idle · Grow a party of three into a team of five
+| **Hades** · Bring lightning to the first chamber | **Terraria** · From copper tools to Zenith |
+|:--|:--|
+| [![Boon builds · Mirror & aspects](docs/screenshots/hades-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Hades#english) | [![Four class kits · Cave survey](docs/screenshots/terra-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Terraria#english) |
+| Try the fists or rail with lightning attacks, critical specials and a deflecting dash. Occupied boon slots stay intact. For a gentler boost, select only Heal on chamber entry. | Four empty slots fit Zenith and the Solar set. Switch to Nebula, Vortex or Stardust for a different playstyle. Cave survey combines treasure detection, light, faster mining and a pickup magnet. |
+| [Guide →](https://github.com/DataScientistsMoe/game-god/wiki/Hades#english) · [Steam](https://store.steampowered.com/app/1145360/?l=english) | [Guide →](https://github.com/DataScientistsMoe/game-god/wiki/Terraria#english) · [Steam](https://store.steampowered.com/app/105600/?l=english) |
 
-[![Five-person teams and active stage limits](docs/screenshots/idle-en.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english)
+| **Stardew Valley** · Save the morning for fishing | **News Tower** · What’s holding up the next edition? |
+|:--|:--|
+| [![Trip kits · Farm actions](docs/screenshots/farm-tools-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english) | [![Staff training · Deadline rush](docs/screenshots/news-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower#english) |
+| Relaxed fishing groups instant bites, automatic catches and stamina. You still cast the line. Quick actions can sow empty soil, adjust a stack in the nearest chest or change your hair color. | Cut reporting time when a story is late, or speed up production when jobs queue. Veteran newsroom trains existing staff skills and looks after focus, comfort, hunger and bathroom needs. |
+| [Guide →](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english) · [Steam](https://store.steampowered.com/app/413150/?l=english) | [Guide →](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower#english) · [Steam](https://store.steampowered.com/app/1649950/?l=english) |
 
-**Keep your core and fill the gaps.** Open **Elite mercenaries**, choose five seats and check the current lineup. Members who cannot enter the stage yet wait in reserve. After unlocking a specialization, optimize skills and levels while keeping gear, runes and positions.
+<details>
+<summary><img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> Path of Idle · Grow a party of three to five</summary>
 
-You can also tune loot and XP separately, filter equipment by set and stock the right types and qualities of runes for Otherworld slots.
+Check roster gaps, recruit missing roles and optimize the same team again after new talent and specialization slots open.
 
-[**Open walkthrough →**](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english) · [Steam store](https://store.steampowered.com/app/4243990/) · [View current UI](docs/screenshots/idle-window-en.jpg)
+[![Mercenaries · 3–5 hero teams](docs/screenshots/idle-en.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english)
 
-## Gladiator Guild Manager · Rush the enemy or outlast them?
+[Steam](https://store.steampowered.com/app/4243990/?l=english) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english)
 
-[![Arena combat and two three-person lineups](docs/screenshots/guild-en.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english)
+</details>
 
-**Spearhead brings a berserker to break the line. Shield & Bow brings a priestess to protect the archer.** Browse 29 builds or start with five presets. Check which fighters will return and how many new beds you need before committing.
+<details>
+<summary><img src="docs/screenshots/icons/1043260.jpg" width="24" alt=""> Gladiator Guild Manager · Rush the front or outlast it?</summary>
 
-Save, exit and wait for Steam Cloud before changing the roster. For HP, stamina, speed or gold refunds, launch with mods. Connected battle switches send changes immediately.
+Pick from 29 gladiator builds or start with a team preset. Quit the game before editing the roster. Battle assists run in game.
 
-[**Open walkthrough →**](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english) · [Steam store](https://store.steampowered.com/app/1043260/) · [View current UI](docs/screenshots/guild-window-en.jpg)
+[![29 builds · Team presets](docs/screenshots/guild-en.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english)
 
-## Stardew Valley · Buy yourself a morning off
+[Steam](https://store.steampowered.com/app/1043260/?l=english) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english)
 
-[![Spring crops and a parsnip seed top-up](docs/screenshots/farm-en.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english)
+</details>
 
-**Planting 30 tiles with 12 parsnip seeds in your pack?** Choose **Top up to** and enter 30. The preview shows 18 new seeds. Pack for a mine run or a fishing trip, then leave watering and animal care to the farm assists.
+<details>
+<summary><img src="docs/screenshots/icons/535930.jpg" width="24" alt=""> Two Point Hospital · Who needs a hand first?</summary>
 
-Load a solo farm and close menus. Cast the rod yourself to start assisted fishing. Check your changes in game and **sleep to save**.
+Find coverage gaps before training staff, maintaining machines or unlocking rooms. Restoring a backup rolls back the entire slot.
 
-[**Open walkthrough →**](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english) · [Steam store](https://store.steampowered.com/app/413150/) · [View current UI](docs/screenshots/farm-window-en.jpg)
+[![Staffing · Training & repairs](docs/screenshots/hospital-en.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english)
 
-## Two Point Hospital · Who can fix the machines?
+[Steam](https://store.steampowered.com/app/535930/?l=english) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english)
 
-[![Hospital overview and two staffing gaps in Operations](docs/screenshots/hospital-en.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english)
-
-**Staffing gaps** shows how many people you need and who can train now. In this hospital, one janitor can learn Maintenance and one assistant can learn Customer Service. Review them together. Management also covers diagnosis, treatment and machine wear.
-
-Save, pause with the speed bar and close menus before editing. Save manually after checking the result. **Restoring a slot rolls back every hospital in it.**
-
-[**Open walkthrough →**](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english) · [Steam store](https://store.steampowered.com/app/535930/) · [View current UI](docs/screenshots/hospital-window-en.jpg)
+</details>
 
 ## Install and back up
 
@@ -66,12 +83,14 @@ The app is ad hoc signed and has not been notarized by Apple. Check the [release
 
 [Setup & recovery](https://github.com/DataScientistsMoe/game-god/wiki/Setup#english) · [Test coverage (中文)](docs/trainer-comparison.md) · [Building adapters](release/README.md)
 
+New adapters use `npm run build:workshop` and `npm run build:farm`. See [packaging](release/README.md).
+
 ### Build from source
 
 Use Node.js 22.14+ and run `npm ci`. Create the sibling directory `../Game-God-Builds`, then run `npm run build` and `npm start`. The local service listens on `127.0.0.1:42731`.
 
 ### Screenshots and use
 
-Path of Idle was captured locally. Other game scenes come from the linked Steam stores. The images pair gameplay with separate GameGod panels. The previews show the English v2.8.0 interface with anonymized examples. **View current UI** opens the launch screen. In your own save, custom names and some game labels may retain their original language. [Credits and versions](docs/screenshots/README.md)
+The new panels show v2.9.0 with local test saves. Some earlier guides include historical screens. [Image credits](docs/screenshots/README.md)
 
 For personal research and permitted single-player use only. Follow the [Steam Subscriber Agreement](https://store.steampowered.com/subscriber_agreement/#4) and publisher terms. Avoid multiplayer, competitive and anti-cheat environments. Unaffiliated with Valve or the publishers. Provided as is, without guarantees of compatibility or save integrity. Keep independent backups.

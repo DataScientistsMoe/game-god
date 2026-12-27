@@ -13,6 +13,9 @@ const vdf=join(steam,'steamapps/libraryfolders.vdf')
 if(existsSync(vdf)) for(const m of readFileSync(vdf,'utf8').matchAll(/"path"\s+"(\/[^"]+)"/g)) libraries.add(m[1])
 
 const games=[
+  ['1145360','10929685','Hades','Hades','Game.macOS.app'],
+  ['105600','27049944','Terraria','Terraria','Terraria.app'],
+  ['1649950','26082946','NewsTower','News Tower','News Tower.app'],
   ['4243990','27492202','PathOfIdle','PathOfIdle','PathOfIdle.app'],
   ['1043260','23600457','GladiatorManager','Gladiator Guild Manager','Gladiator Manager.app'],
   ['413150','16826371','StardewValley','Stardew Valley',''],
@@ -44,7 +47,7 @@ function configure(id,build,name,dir,app){
   const dest=join(work,name)
   mkdirSync(dest)
   console.log(name,'· 正在配置 / Setting up')
-  if(app)symlinkSync(game,join(dest,app))
+  if(app && !['Hades','Terraria','NewsTower'].includes(name))symlinkSync(game,join(dest,app))
   if(name==='PathOfIdle'){
     const zip=get('melon.zip','https://github.com/LavaGang/MelonLoader/releases/download/v0.7.5/MelonLoader.MacOS.x64.zip','8ac5112f34475063df12922c6d4321cc3452aae14ba4799a5e421a589de8ac25')
     run('unzip','-q',zip,'MelonLoader/*','MelonLoader.Bootstrap.dylib','-d',dest)
@@ -68,7 +71,7 @@ function configure(id,build,name,dir,app){
     run('unzip','-oq',data,'-d',bin)
     cpSync(join(bin,'Stardew Valley.deps.json'),join(bin,'StardewModdingAPI.deps.json'))
     chmodSync(join(bin,'StardewModdingAPI'),0o755)
-  }else{
+  }else if(!['Hades','Terraria','NewsTower'].includes(name)){
     const zip=get('bep.zip','https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_macos_universal_5.4.23.6.zip','2e711e21f6570da964fce4654b1976500dbe043f61778bce0008500078564638')
     run('unzip','-q',zip,'-d',dest)
     chmodSync(join(dest,'run_bepinex.sh'),0o755)

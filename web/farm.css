@@ -172,3 +172,6 @@
 .farmProgress button[aria-pressed=true], .farmProgress [data-picked=true] select { color:var(--mint); border-color:#438672 }
 .farmTop nav { overflow-x:auto; scrollbar-width:thin; max-width:100% }
 .farmTop nav button { white-space:nowrap; flex-shrink:0 }
+.content .farm .farmProgress input[type=number]{width:105px;max-width:100%;text-align:right}
+.content .quickFarm input[type=search]{width:min(100%,280px)}
+.quickFarm .farmPills{margin:12px 0}

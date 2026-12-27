@@ -20,6 +20,7 @@ internal sealed partial class FarmMod : Mod
 
     public override void Entry(IModHelper helper)
     {
+        InstallTools(helper);
         channel = Path.GetFullPath(Path.Combine(helper.DirectoryPath, "..", "..", "GameGodControl"));
         Directory.CreateDirectory(channel);
         helper.Events.GameLoop.SaveLoaded += (_, _) => ResetAssists();
@@ -93,7 +94,7 @@ internal sealed partial class FarmMod : Mod
             }
             var p = Game1.player;
             var snapshot = new {
-                farmTools = true, assists, token = Stamp(run), farm = p.farmName.Value, player = p.Name,
+                workshopTools = true, farmTools = true, assists, token = Stamp(run), farm = p.farmName.Value, player = p.Name,
                 year = Game1.year, season = Game1.currentSeason, day = Game1.dayOfMonth,
                 capacity = p.MaxItems, money = p.Money, health = p.health, maxHealth = p.maxHealth,
                 stamina = p.Stamina, maxStamina = p.MaxStamina,
@@ -127,7 +128,7 @@ internal sealed partial class FarmMod : Mod
         var p = Game1.player;
         if (draft.Assists != null)
             Require(draft.Assists.Distinct().Count() == draft.Assists.Length &&
-                draft.Assists.All(id => id is "health" or "stamina" or "clock" or "water" or "fishing" or "animals" or "machines"), "局内辅助选项无效。");
+                draft.Assists.All(id => id is "health" or "stamina" or "clock" or "water" or "fishing" or "animals" or "machines" or "bite" or "can" or "grow" or "speed" or "phase" or "chop" or "craft" or "chest" or "wallet" or "stack"), "局内辅助选项无效。");
         var orders = draft.Orders ?? throw new InvalidOperationException("缺少物品清单。");
         Require(orders.Length <= 36 && draft.Money is null or >= 0 and <= 99999999, "清单过长或金额超出范围。");
         var before = Backpack();
@@ -141,6 +142,9 @@ internal sealed partial class FarmMod : Mod
         if (draft.Progress?.Any(a=>a.Id.StartsWith("warp:",StringComparison.Ordinal)) == true)
             Require(draft.Progress.Length == 1 && draft.Assists == null && draft.Money == null && !draft.Heal &&
                 !draft.Energy && orders.Length == 0, "瞬移需要单独提交。");
+        if(draft.Progress?.Any(x=>x.Id.StartsWith("action:") || x.Id.StartsWith("pack:") || x.Id.StartsWith("chest:"))==true)
+            Require(draft.Progress.Length==1 && draft.Assists==null && draft.Money==null &&
+                !draft.Heal && !draft.Energy && orders.Length==0,"快捷操作需单独提交。");
         var advance = PlanProgress(draft.Progress);
         int Count(Slot[] slots, Order order) => slots.Where(s => s.Id == order.Id && s.Quality == order.Quality).Sum(s => s.Count);
         try
@@ -179,7 +183,7 @@ internal sealed partial class FarmMod : Mod
         try
         {
             advance?.Invoke();
-            if (draft.Assists != null) assists = draft.Assists;
+            if (draft.Assists != null) { Phase(null); assists = draft.Assists; }
         }
         catch (Exception ex)
         {

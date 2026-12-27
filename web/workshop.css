@@ -1,0 +1,31 @@
+.workshop {font-size:14px}
+.workshop h1,.wkHead,.wkLine,.wkTabs,.wkKits strong {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.workshop h1 img {width:32px;border-radius:8px}
+.workshop p,.workshop small {color:#abb4c4;font-size:13px;line-height:1.5}
+.wkLine {padding:14px 0;gap:16px}
+.wkLine .refresh,.workshop dialog .wkLine>*:last-child {margin-left:auto}
+.wkHead {margin:24px 0 12px;font-weight:650;font-size:16px}
+.wkHead svg,.wkKits svg,.wkTabs small {color:var(--mint)}
+.wkHead small {font-weight:400}
+.wkKits,.wkGrid {display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.wkKits button,.wkGrid>div {background:var(--surface);border:1px solid var(--line);border-radius:12px;text-align:left}
+.wkKits button {padding:16px;display:block;background:linear-gradient(125deg,#222f36,#191c24)}
+.wkKits strong {justify-content:space-between;margin-bottom:7px;font-size:15px}
+.wkKits button[aria-pressed=true],.wkKits button:hover,.wkGrid>div[data-on=true] {border-color:#56bba0;background:#182e2c}
+.wkTabs {margin:22px 0 14px;gap:8px;border-bottom:1px solid var(--line)}
+.wkTabs button {padding:10px 12px;color:#a7afbf;border-bottom:2px solid transparent}
+.wkTabs button[aria-pressed=true] {border-color:var(--mint);color:var(--mint)}
+.wkGrid {grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.wkGrid>div {display:flex;align-items:center}
+.wkGrid button {flex:1;text-align:left;justify-content:start;padding:14px;gap:12px;min-height:74px}
+.wkGrid small {display:block;margin-top:3px;font-size:12px}
+.content .wkGrid input[type=number] {width:110px;margin-right:14px;padding:9px;border-radius:6px;background:#0e131b;border:1px solid #384354;color:inherit}
+.wkGrid input:invalid {border-color:#e78964}
+.wkCheck {width:18px;height:18px;display:grid;place-items:center;border-radius:5px;border:1px solid #586071;flex-shrink:0}
+.wkGrid [data-on=true] .wkCheck {background:var(--mint);color:#0c2520;border-color:transparent}
+.wkFoot {position:sticky;bottom:0;background:#101319f7;border-top:1px solid var(--line);margin-top:20px;z-index:2}
+.wkFoot details {overflow-wrap:anywhere;color:var(--dim);font-size:12px;padding-top:8px;cursor:pointer}
+.wkFoot p {padding-top:10px;color:#f5d78f}
+.workshop dialog {padding:24px;max-height:80vh;overflow:auto}
+.workshop dialog p {margin:12px 0}
+@media(max-width:680px){.wkLine{gap:9px}.wkFoot button{padding:0 9px}.wkTabs button{padding:8px}.workshop .heroText{flex-wrap:wrap}}

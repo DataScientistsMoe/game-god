@@ -1,4 +1,6 @@
-# 双点医院 · Two Point Hospital
+# <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/535930.jpg" width="30" alt=""> 双点医院 · Two Point Hospital
+
+添加 / Added **2026-12-27** · 更新 / Updated **2026-12-27**
 
 [English](#english) · [Steam 商店](https://store.steampowered.com/app/535930/?l=schinese) · [下载 GameGod](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与恢复](https://github.com/DataScientistsMoe/game-god/wiki/Setup)
 

@@ -30,6 +30,10 @@ for spec in TwoPointHospital:Hospital GladiatorManager:Battle; do
   path="${spec%:*}/BepInEx/plugins/GameGod.${spec#*:}.dll"
   cp "$b/$path" "$ad/$path"
 done
+for file in Hades/Hades.lua Terraria/GameGod.exe NewsTower/GameGod.News.dll; do
+  mkdir -p "$ad/$(dirname "$file")"
+  cp "$b/$file" "$ad/$file"
+done
 farm=StardewValley/Contents/MacOS/Mods/GameGod
 mkdir -p "$ad/$farm"
 cp "$b/$farm/GameGod.Farm.dll" StardewValley/manifest.json "$ad/$farm/"

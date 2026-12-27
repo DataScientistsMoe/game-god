@@ -63,7 +63,7 @@ unzip -oq "$stage/smapi.zip" -d "$bin"
 cp "$bin/Stardew Valley.deps.json" "$bin/StardewModdingAPI.deps.json"
 mkdir -p "$bin/Mods/GameGod"
 cp StardewValley/manifest.json "$bin/Mods/GameGod/"
-for dll in "$bin"/{System*.dll,mscorlib.dll,netstandard.dll,MonoGame.Framework.dll,Stardew*.dll,xTile.dll,smapi-internal/SMAPI*.dll}; do
+for dll in "$bin"/{System*.dll,mscorlib.dll,netstandard.dll,MonoGame.Framework.dll,Stardew*.dll,xTile.dll,smapi-internal/SMAPI*.dll,smapi-internal/0Harmony.dll}; do
   printf '%s\n' "-r:\"$dll\""
 done > "$stage/refs.rsp"
 DOTNET_ROLL_FORWARD=Major "$dotnet" "$stage/tasks/netcore/bincore/csc.dll" -nologo -nullable:enable -langversion:latest \
