@@ -2,36 +2,56 @@
 
 ![GameGod · Steam 游戏的 Mac 单机修改器](docs/screenshots/gamegod.jpg)
 
-**在 Mac 上试一手新牌，配一套塔阵，或给农场放一天假。**
+**在 Mac 上打理农场、探索地下世界，或试一手新牌。**
 
 [**下载 Mac 版 ZIP**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与备份](#安装与备份) · [开发者博客](https://fly-zhaojiaqi.com/build/games/gamegod/) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [更新记录](https://github.com/DataScientistsMoe/game-god/releases) · [English](README.en.md)
 
-macOS 14+ / Apple 芯片 / 中文与 English / v2.11.0
+macOS 14+ / Apple 芯片 / 中文与 English / v2.11.1
 
 </div>
 
-**更新于 2026-12-27** · 支持 10 款 Mac 版 Steam 单机游戏。《复仇》可独立调全局倍速与友军免伤，《放置之路》会按赛季和难度配队。点击游戏名查看搭配、实测截图和存档说明。
+**2026-12-27** · 按 Steam 近 30 天平均同时在线人数排列。添加和维护同日时只显示一次。[热度依据](https://github.com/DataScientistsMoe/game-god/wiki/Popularity)
 
-| 游戏 | 常用功能 |
-|:--|:--|
-| [<img src="docs/screenshots/icons/2379780.jpg" width="24" alt=""> 小丑牌](https://github.com/DataScientistsMoe/game-god/wiki/Balatro) | 出牌与弃牌 · 三套流派 |
-| [<img src="docs/screenshots/icons/2849080.jpg" width="24" alt=""> 王国保卫战 5：联盟](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance) | 双英雄编队 · 五塔搭配 |
-| [<img src="docs/screenshots/icons/1367550.jpg" width="24" alt=""> 王国保卫战：复仇](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance) | 全局倍速 · 友军无敌 |
-| [<img src="docs/screenshots/icons/1145360.jpg" width="24" alt=""> 哈迪斯](https://github.com/DataScientistsMoe/game-god/wiki/Hades) | 逃脱流派 · 圣镜与形态 |
-| [<img src="docs/screenshots/icons/105600.jpg" width="24" alt=""> 泰拉瑞亚](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) | 四职业装备 · 地下勘探 |
-| [<img src="docs/screenshots/icons/413150.jpg" width="24" alt=""> 星露谷物语](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) | 出行包 · 农场快捷操作 |
-| [<img src="docs/screenshots/icons/1649950.jpg" width="24" alt=""> 新闻大厦](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower) | 金牌编辑部 · 截稿冲刺 |
-| [<img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> 放置之路](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) | 难度适配 · 三至五人队 |
-| [<img src="docs/screenshots/icons/1043260.jpg" width="24" alt=""> 角斗士公会经理](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager) | 29 套流派 · 一键编队 |
-| [<img src="docs/screenshots/icons/535930.jpg" width="24" alt=""> 双点医院](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital) | 科室补缺 · 培训与设备 |
+| 游戏 | 常用功能 | 添加 / 维护 |
+|:--|:--|:--|
+| [<img src="docs/screenshots/icons/413150.jpg" width="24" alt=""> 星露谷物语](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) | 出行包 · 农场快捷操作 | <sub>2026-12-27</sub> |
+| [<img src="docs/screenshots/icons/105600.jpg" width="24" alt=""> 泰拉瑞亚](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) | 四职业装备 · 地下勘探 | <sub>2026-12-27</sub> |
+| [<img src="docs/screenshots/icons/2379780.jpg" width="24" alt=""> 小丑牌](https://github.com/DataScientistsMoe/game-god/wiki/Balatro) | 出牌与弃牌 · 三套流派 | <sub>2026-12-27</sub> |
+| [<img src="docs/screenshots/icons/1145360.jpg" width="24" alt=""> 哈迪斯](https://github.com/DataScientistsMoe/game-god/wiki/Hades) | 逃脱流派 · 圣镜与形态 | <sub>2026-12-27</sub> |
+| [<img src="docs/screenshots/icons/535930.jpg" width="24" alt=""> 双点医院](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital) | 科室补缺 · 培训与设备 | <sub>2026-12-27</sub> |
+| [<img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> 放置之路](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) | 难度适配 · 三至五人队 | <sub>2026-12-26<br>2026-12-27</sub> |
+| [<img src="docs/screenshots/icons/2849080.jpg" width="24" alt=""> 王国保卫战 5：联盟](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance) | 双英雄编队 · 五塔搭配 | <sub>2026-12-27</sub> |
+| [<img src="docs/screenshots/icons/1367550.jpg" width="24" alt=""> 王国保卫战：复仇](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance) | 全局倍速 · 友军无敌 | <sub>2026-12-27</sub> |
+| [<img src="docs/screenshots/icons/1649950.jpg" width="24" alt=""> 新闻大厦](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower) | 金牌编辑部 · 截稿冲刺 | <sub>2026-12-27</sub> |
+| [<img src="docs/screenshots/icons/1043260.jpg" width="24" alt=""> 角斗士公会经理](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager) | 29 套流派 · 一键编队 | <sub>2026-12-26<br>2026-12-27</sub> |
 
-**首次启动**本次新增三款游戏及《哈迪斯》《泰拉瑞亚》《新闻大厦》的模组版时，会在解压目录创建对应的游戏副本。请预留一份游戏的空间，使用本地单人存档并先备份。
+**首次启动**《泰拉瑞亚》《小丑牌》《哈迪斯》《新闻大厦》和两款《王国保卫战》的模组版时，会在解压目录创建本地游戏副本。请预留磁盘空间，先备份单人存档。
 
 > **下一款想玩什么？** 我主要做有 Mac 版的 Steam 单机游戏，适配计划和实测进展会写在[个人博客](https://fly-zhaojiaqi.com/build/games/gamegod/)。欢迎[留言提名](https://github.com/DataScientistsMoe/game-god/issues/new?title=%5BMac%5D%20)，附上 Steam 链接和最想要的功能。价格合适我就自掏腰包买来试做插件，原价打不过的，等夏促再战。
 
 ## 想怎么玩？
 
+<img src="docs/screenshots/icons/413150.jpg" width="24" alt=""> **[星露谷物语](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley)** · 把早晨留给钓鱼
+
+<sub>添加 2026-12-27 · 维护 2026-12-27 · [Steam](https://store.steampowered.com/app/413150/?l=schinese) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley)</sub>
+
+选「悠闲垂钓」，手动抛竿后快速咬钩、自动提竿并保持体力。想换个节奏，可以去「快捷操作」给空耕地播种、调整箱子里的数量，或给农夫换个发色。
+
+[![出行包 · 农场快捷操作](docs/screenshots/farm-tools-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley)
+
+<img src="docs/screenshots/icons/105600.jpg" width="24" alt=""> **[泰拉瑞亚](https://github.com/DataScientistsMoe/game-god/wiki/Terraria)** · 从一把铜镐，到天顶战士
+
+<sub>添加 2026-12-27 · 维护 2026-12-27 · [Steam](https://store.steampowered.com/app/105600/?l=schinese) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Terraria)</sub>
+
+日耀套装和天顶剑只占四个空格。穿戴后再试星云法师、星旋射手或星尘召唤。只想找矿？选「地下勘探」，一起开启宝藏感知、照明、快速挖矿和吸取掉落。
+
+| 职业搭配 | 游戏画面 |
+|:--|:--|
+| [![四职业装备 · 地下勘探](docs/screenshots/terra-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) | [![Terraria](docs/screenshots/terra-game.png)](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) |
+
 <img src="docs/screenshots/icons/2379780.jpg" width="24" alt=""> **[小丑牌](https://github.com/DataScientistsMoe/game-god/wiki/Balatro)** · 留住手里的 K，打一张高牌
+
+<sub>添加 2026-12-27 · 维护 2026-12-27 · [Steam](https://store.steampowered.com/app/2379780/?l=schinese) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Balatro)</sub>
 
 选「王者留手」后，蓝图复制右侧男爵，默剧演员让留在手中的 K 再次触发。手牌上限保底 11，小丑槽位保底 8。确认保存，启动模组版，在可出牌阶段查看新增卡。
 
@@ -39,7 +59,45 @@ macOS 14+ / Apple 芯片 / 中文与 English / v2.11.0
 |:--|:--|
 | [![出牌与弃牌 · 三套流派](docs/screenshots/balatro-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Balatro) | [![测试局中能看到 777 资金、11 张手牌、3 张流派小丑和 150 分小盲注。](docs/screenshots/balatro-game.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Balatro) |
 
-<img src="docs/screenshots/icons/2849080.jpg" width="24" alt=""> **[王国保卫战 5：联盟](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance)** · 前线缺人，还是火力不够？
+> 《小丑牌》全图鉴会停用该档案成就。塔防编队会改写指定槽位的进度。请先备份。
+
+<details>
+<summary><img src="docs/screenshots/icons/1145360.jpg" width="24" alt=""> <strong>哈迪斯</strong> · 雷霆连击，从第一个房间开始</summary>
+
+<sub>添加 2026-12-27 · 维护 2026-12-27 · [Steam](https://store.steampowered.com/app/1145360/?l=schinese) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Hades)</sub>
+
+选双拳或弩炮时，可以给普攻配宙斯雷击、特攻配暴击、冲刺配反弹。已有祝福会保留。想保留战斗难度，只勾「进战斗房回血」即可。
+
+[![逃脱流派 · 圣镜与形态](docs/screenshots/hades-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Hades)
+
+</details>
+
+<details>
+<summary><img src="docs/screenshots/icons/535930.jpg" width="24" alt=""> <strong>双点医院</strong> · 机器和前台，哪里更缺人？</summary>
+
+<sub>添加 2026-12-27 · 维护 2026-12-27 · [Steam](https://store.steampowered.com/app/535930/?l=schinese) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital)</sub>
+
+先看科室空缺，再培训员工、安排维修、解锁房间与机器许可。恢复时会回退整个槽位。
+
+[![科室补缺 · 培训与设备](docs/screenshots/hospital.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital)
+
+</details>
+
+<details>
+<summary><img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> <strong>放置之路</strong> · 三人队怎么扩到五人？</summary>
+
+<sub>添加 2026-12-26 · 维护 2026-12-27 · [Steam](https://store.steampowered.com/app/4243990/?l=schinese) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle)</sub>
+
+进入城镇，打开「完美佣兵」，先看顶部的赛季、难度和禁制。选择 3、4 或 5 人队，预览后补齐空位。原队可以随进度再优化，地狱难度下被禁用的专精会自动跳过。
+
+[![难度适配 · 三至五人队](docs/screenshots/idle-rules-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle)
+
+</details>
+
+<details>
+<summary><img src="docs/screenshots/icons/2849080.jpg" width="24" alt=""> <strong>王国保卫战 5：联盟</strong> · 前线缺人，还是火力不够？</summary>
+
+<sub>添加 2026-12-27 · 维护 2026-12-27 · [Steam](https://store.steampowered.com/app/2849080/?l=schinese) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance)</sub>
 
 选「双龙守线」快速刷新技能并回复友军生命。只想试塔就用「无漏练习」，锁住初始生命，金币不足时自动补足。战斗预设不会更换英雄。
 
@@ -47,7 +105,12 @@ macOS 14+ / Apple 芯片 / 中文与 English / v2.11.0
 |:--|:--|
 | [![双英雄编队 · 五塔搭配](docs/screenshots/alliance-build-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance) | [![第 5 关测试档，双龙均为 10 级，金币保底 5,432。](docs/screenshots/alliance-game.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance) |
 
-<img src="docs/screenshots/icons/1367550.jpg" width="24" alt=""> **[王国保卫战：复仇](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance)** · 想让整场战斗快一点？
+</details>
+
+<details>
+<summary><img src="docs/screenshots/icons/1367550.jpg" width="24" alt=""> <strong>王国保卫战：复仇</strong> · 想让整场战斗快一点？</summary>
+
+<sub>添加 2026-12-27 · 维护 2026-12-27 · [Steam](https://store.steampowered.com/app/1367550/?l=schinese) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance)</sub>
 
 选「快速守线」即可同时开启 2 倍速、友军免伤和普通漏怪保护。想亲自布防，单独开「全局倍速」即可，刷怪间隔可以另调。
 
@@ -55,55 +118,27 @@ macOS 14+ / Apple 芯片 / 中文与 English / v2.11.0
 |:--|:--|
 | [![全局倍速 · 友军无敌](docs/screenshots/vengeance-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance) | [![第 18 关实测阿斯拉 10 级、3,500 金币和五座可选塔。](docs/screenshots/vengeance-game.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance) |
 
-> 《小丑牌》全图鉴会停用该档案成就。塔防编队会改写指定槽位的进度。请先备份。
+</details>
 
 <details>
-<summary>哈迪斯、泰拉瑞亚、星露谷物语与新闻大厦</summary>
+<summary><img src="docs/screenshots/icons/1649950.jpg" width="24" alt=""> <strong>新闻大厦</strong> · 截稿前，先解决哪个瓶颈？</summary>
 
-| **哈迪斯** · 雷霆连击，从第一个房间开始 | **泰拉瑞亚** · 从一把铜镐，到天顶战士 |
-|:--|:--|
-| [![逃脱流派 · 圣镜与形态](docs/screenshots/hades-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Hades) | [![四职业装备 · 地下勘探](docs/screenshots/terra-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) |
-| 选双拳或弩炮时，可以给普攻配宙斯雷击、特攻配暴击、冲刺配反弹。已有祝福会保留。想保留战斗难度，只勾「进战斗房回血」即可。 | 日耀套装和天顶剑只占四个空格。穿戴后再试星云法师、星旋射手或星尘召唤。只想找矿？选「地下勘探」，一起开启宝藏感知、照明、快速挖矿和吸取掉落。 |
-| [图解 →](https://github.com/DataScientistsMoe/game-god/wiki/Hades) · [Steam](https://store.steampowered.com/app/1145360/?l=schinese) | [图解 →](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) · [Steam](https://store.steampowered.com/app/105600/?l=schinese) |
+<sub>添加 2026-12-27 · 维护 2026-12-27 · [Steam](https://store.steampowered.com/app/1649950/?l=schinese) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower)</sub>
 
-| **星露谷物语** · 把早晨留给钓鱼 | **新闻大厦** · 截稿前，先解决哪个瓶颈？ |
-|:--|:--|
-| [![出行包 · 农场快捷操作](docs/screenshots/farm-tools-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) | [![金牌编辑部 · 截稿冲刺](docs/screenshots/news-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower) |
-| 选「悠闲垂钓」，手动抛竿后快速咬钩、自动提竿并保持体力。想换个节奏，可以去「快捷操作」给空耕地播种、调整箱子里的数量，或给农夫换个发色。 | 采访太慢就缩短耗时，机器排队就加速工序。金牌编辑部按每人已学技能培训，并照顾专注、舒适、饮食与如厕需求。 |
-| [图解 →](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) · [Steam](https://store.steampowered.com/app/413150/?l=schinese) | [图解 →](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower) · [Steam](https://store.steampowered.com/app/1649950/?l=schinese) |
+采访太慢就缩短耗时，机器排队就加速工序。金牌编辑部按每人已学技能培训，并照顾专注、舒适、饮食与如厕需求。
+
+[![金牌编辑部 · 截稿冲刺](docs/screenshots/news-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower)
 
 </details>
 
 <details>
-<summary><img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> 放置之路 · 三人队怎么扩到五人？</summary>
+<summary><img src="docs/screenshots/icons/1043260.jpg" width="24" alt=""> <strong>角斗士公会经理</strong> · 抢攻还是持久战？</summary>
 
-进入城镇，打开「完美佣兵」，先看顶部的赛季、难度和禁制。选择 3、4 或 5 人队，预览后补齐空位。原队可以随进度再优化，地狱难度下被禁用的专精会自动跳过。
-
-[![难度适配 · 三至五人队](docs/screenshots/idle-rules-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle)
-
-[Steam](https://store.steampowered.com/app/4243990/?l=schinese) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle)
-
-</details>
-
-<details>
-<summary><img src="docs/screenshots/icons/1043260.jpg" width="24" alt=""> 角斗士公会经理 · 抢攻还是持久战？</summary>
+<sub>添加 2026-12-26 · 维护 2026-12-27 · [Steam](https://store.steampowered.com/app/1043260/?l=schinese) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager)</sub>
 
 从 29 套流派里选角斗士，或直接套用推荐阵容。改名册前请退出游戏，战斗辅助则在局内开启。
 
 [![29 套流派 · 一键编队](docs/screenshots/guild.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager)
-
-[Steam](https://store.steampowered.com/app/1043260/?l=schinese) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager)
-
-</details>
-
-<details>
-<summary><img src="docs/screenshots/icons/535930.jpg" width="24" alt=""> 双点医院 · 机器和前台，哪里更缺人？</summary>
-
-先看科室空缺，再培训员工、安排维修、解锁房间与机器许可。恢复时会回退整个槽位。
-
-[![科室补缺 · 培训与设备](docs/screenshots/hospital.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital)
-
-[Steam](https://store.steampowered.com/app/535930/?l=schinese) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital)
 
 </details>
 

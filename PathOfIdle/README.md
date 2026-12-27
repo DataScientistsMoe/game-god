@@ -11,6 +11,10 @@
 
 ## 适配与版本
 
+GameGod 2.11.1 更新了 `melonloader-launch.sh`。从源码部署时，退出游戏，备份并替换运行目录中的同名脚本。只重新编译插件不会更新启动脚本。
+
+在 Apple 芯片 Mac 上，三次窗口出现前的卡顿采样都指向 Rosetta 下 x64 CoreCLR 的 `ThePreStub`。启动脚本只对该游戏进程及其子进程关闭 [ReadyToRun](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/compilation#readytorun)，由运行时即时编译。使用隔离副本测试新版脚本，.NET 6.0.7 和 6.0.36 分别通过 8 次和 5 次启动，另从完整安装包通过 3 次。每次均检查新进程窗口、四项倍率读取和正常退出。
+
 macOS 面板使用 Swift 和 AppKit，游戏内插件使用 C# 和 MelonLoader。`Source/EditorController.swift` 是综合面板入口，`Source/PathOfIdleGameEditor.cs` 和 `Source/BattleMultipliers.cs` 是当前插件源码。`SpeedController.swift` 和 `PathOfIdleSpeedPanel.cs` 是旧版速度面板源码。
 
 插件从当前赛季和难度读取禁制，按专精 ID 过滤失效节点，按词条 ID 排除受限词条。神话散件数量同时受当前禁制和角色穿戴上限约束。禁用四件套时，尝试在同职业、同部位的非武器位置组成两对套装。换档后需要刷新预览。

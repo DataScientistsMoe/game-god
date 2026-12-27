@@ -4,7 +4,7 @@
 
 ## 中文
 
-**2.11.0 · 2026-12-27**
+**2.11.1 · 2026-12-27**
 
 **推荐搭配可以试选。** 在《哈迪斯》《泰拉瑞亚》《新闻大厦》《小丑牌》和两款《王国保卫战》里，换一套会撤回上一套预览，再点当前搭配会取消预览。已保存的选项或手动调整会保留，互斥规则以最新选择为准。点「核对变更」查看最终结果。
 
@@ -33,7 +33,7 @@
 
 ## English
 
-**2.11.0 · 2026-12-27**
+**2.11.1 · 2026-12-27**
 
 **Preview builds before applying.** In Hades, Terraria, News Tower, Balatro and both Kingdom Rush games, switching presets replaces the previous preview. Select it again to undo it. Saved settings and manual edits remain unless a newer choice conflicts. Check the final plan under Review.
 

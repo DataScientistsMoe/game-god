@@ -4,7 +4,7 @@
 
 [English](#english) · [Steam 商店](https://store.steampowered.com/app/4243990/?l=schinese) · [下载 GameGod](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与恢复](https://github.com/DataScientistsMoe/game-god/wiki/Setup)
 
-Steam Build **27492202** · GameGod **2.11.0** · 插件 **2.8.0**
+Steam Build **27492202** · GameGod **2.11.1** · 插件 **2.8.0**
 
 ### 地狱难度补队时提示「轰鸣 0/10」？
 
@@ -14,7 +14,7 @@ Steam Build **27492202** · GameGod **2.11.0** · 插件 **2.8.0**
 
 同一难度的禁制也会随赛季改变。新招和重配会排除禁用词条，按神话散件上限选装备。四件套效果被禁时，优先在同职业同部位里配两对套装。只想补天赋，选「随进度优化佣兵」即可保留装备和站位。
 
-> 测试时偶尔遇到 MelonLoader 冷启动停在游戏窗口出现前。首次生成本机文件可能较慢。如果日志长期没有进展，请先退出这次启动，再从面板重试。切换存档后请刷新预览。
+> **点了启动，窗口迟迟没出现？** 2.11.1 修复了模组版偶尔卡在窗口出现前的问题。从旧版升级，请将完整安装包解压到新目录，运行 `Setup.command`，保留旧目录的备份。首次生成文件时请耐心等待，避免重复启动。切换存档后请刷新预览。
 
 在克苏鲁题材的城镇里培养佣兵，分队挂机刷装备、爬塔、挑战异界。已经养好三支三人队，后面的关卡又多了位置？先保留每队的核心，再补上缺的流派。
 
@@ -68,7 +68,7 @@ In town, open Elite mercenaries and check the active season, slot, difficulty an
 
 New recruits and rebuilds respect excluded affixes and the mythic gear cap. When four-piece bonuses are disabled, compatible two-piece pairs are preferred. Use Optimize as you progress to keep existing gear and positions.
 
-> During testing, MelonLoader occasionally stalled before opening a game window. Allow extra time for the first launch. If the log stops progressing, exit and relaunch from GameGod. Refresh after switching saves.
+> **Waiting for the game window?** Version 2.11.1 fixes an intermittent stall before the modded game opens. To upgrade, extract the full ZIP into a new folder and run `Setup.command`. Keep your old backups. The first launch generates local files, so give it time before clicking again. Refresh the preview after switching saves.
 
 Build a cult town and send parties out for gear, tower runs and Otherworld encounters. If three squads are already working well, keep their cores as more seats open.
 

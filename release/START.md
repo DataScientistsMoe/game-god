@@ -1,4 +1,4 @@
-# GameGod 2.11.0 · macOS 14+ · Apple silicon
+# GameGod 2.11.1 · macOS 14+ · Apple silicon
 
 [GitHub](https://github.com/DataScientistsMoe/game-god) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki)
 

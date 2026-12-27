@@ -144,6 +144,11 @@ fi
 # also applies to child .NET processes such as Cpp2IL.
 export DOTNET_TieredCompilation=0
 
+# The x64 CoreCLR can spin in ThePreStub during IL2CPP initialization
+# under Rosetta. JIT the managed methods instead of using ReadyToRun
+# images. Keep this setting local to this game, including the arch launch.
+export DOTNET_ReadyToRun=0
+
 open_melonloader_terminal
 
 # Start the game as the architecture the bootstrap was built for. Steam runs
@@ -164,6 +169,7 @@ if [ -n "$LAUNCH_ARCH" ]; then
         -e "DYLD_INSERT_LIBRARIES=$DYLD_INSERT_LIBRARIES" \
         -e "DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH" \
         -e "DOTNET_TieredCompilation=0" \
+        -e "DOTNET_ReadyToRun=0" \
         "$@"
 else
     exec "$@"
