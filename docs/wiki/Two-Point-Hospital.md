@@ -6,14 +6,14 @@ Steam Build **20226401** · GameGod **2.8.0** · 插件 **1.3.0**
 
 扩建医院、治疗怪病，也要让每个岗位都有人能上手。只有一名勤杂工时，先让他学日常维修，还是直接学机器升级？
 
-![医院布局与后勤组的两项培训缺口](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital.jpg)
+[![医院布局与后勤组的两项培训缺口](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital.jpg)
 
-游戏场景来自 Steam 商店，功能与确认框为早期适配器 1.0.0 的本机截图。以下步骤按 2.8.0 的界面整理。
+游戏场景来自 Steam 商店，功能与确认框为早期适配器 1.0.0 的本机截图。以下步骤按 2.8.0 的界面整理。点图查看大图。
 
 <details>
 <summary>查看 2.8.0 实际入口</summary>
 
-![查看 2.8.0 实际入口](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-window.jpg)
+[![查看 2.8.0 实际入口](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-window.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-window.jpg)
 
 </details>
 
@@ -23,7 +23,7 @@ Steam Build **20226401** · GameGod **2.8.0** · 插件 **1.3.0**
 2. 打开「科室补缺 → 后勤组」。图中缺 2 人，可补 2 人。建议先让勤杂工学「维修」，让助理学「客户服务」。升级机器需要「机械学」，有第二位勤杂工时再考虑分工。
 3. 点「只补可培养 2 人」或逐人「加入」，再点「预览并应用」。核对每人占用的培训槽，确认后回游戏检查、手动保存。
 
-![医院场景与修改预览，资金从 210000 改到 230000，另有维修和客户服务两项培训](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-review.jpg)
+[![医院场景与修改预览，资金从 210000 改到 230000，另有维修和客户服务两项培训](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-review.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-review.jpg)
 
 **两名员工为什么显示三项？** 图中还选了医院资金，从 210,000 变为 230,000。只想培训就返回撤掉金额。每批每人学一项资格，不会自动招聘或调岗。升星后刷新「科室补缺」，可用「一键进阶」沿已有方向继续培训。
 
@@ -48,14 +48,14 @@ Steam Build **20226401** · GameGod **2.8.0** · 插件 **1.3.0**
 
 Build a hospital, treat unusual illnesses and keep every department running. With just one janitor, should you train for repairs or upgrades first?
 
-![Hospital overview and two staffing gaps in Operations](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-en.jpg)
+[![Hospital overview and two staffing gaps in Operations](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-en.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-en.jpg)
 
-Steam store gameplay paired with local captures of the earlier 1.0.0 adapter. The instructions use v2.8.0 labels.
+Steam store gameplay paired with local captures of the earlier 1.0.0 adapter. Steps use v2.8.0 labels. Open any image at full size.
 
 <details>
 <summary>Show the v2.8.0 entry screen</summary>
 
-![Show the v2.8.0 entry screen](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-window-en.jpg)
+[![Show the v2.8.0 entry screen](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-window-en.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-window-en.jpg)
 
 </details>
 
@@ -65,7 +65,7 @@ Steam store gameplay paired with local captures of the earlier 1.0.0 adapter. Th
 2. Choose **Staffing gaps → Operations**. A lone janitor benefits from Maintenance first. Mechanics covers upgrades. In this example an assistant can also learn Customer Service.
 3. Choose **Train eligible only** or add people individually. Use **Review & apply**, check training slots, confirm and save manually in game.
 
-![Review dialog with a funds edit and two training courses](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-review.jpg)
+[![Review dialog with a funds edit and two training courses](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-review.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-review.jpg)
 
 Why three changes for two people? The draft also raises hospital funds from 210,000 to 230,000. Remove that row if you only want training. Each employee can learn one qualification per batch. Assignments and hiring stay manual. After promotions, refresh staffing gaps to advance existing specialties.
 

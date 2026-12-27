@@ -4,15 +4,15 @@
 
 **Try a new party, field a different build or spend the morning fishing instead of watering crops.**
 
-[**Download for Mac**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip)　·　[Install](#install-and-back-up)　·　[简体中文](README.md)　·　[Wiki](https://github.com/DataScientistsMoe/game-god/wiki)　·　[Releases](https://github.com/DataScientistsMoe/game-god/releases)
+[**Download for Mac**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Install](#install-and-back-up) · [简体中文](README.md) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [Releases](https://github.com/DataScientistsMoe/game-god/releases)
 
-macOS 14+　/　Apple silicon　/　English & Chinese　/　v2.8.0
+macOS 14+ / Apple silicon / English & Chinese / v2.8.0
 
 </div>
 
 GameGod is a local trainer and save editor for single-player Steam games. The ZIP includes the app and all four plugins. Select a game or an image for a walkthrough, screenshots and save instructions.
 
-[Path of Idle: Old Gods Rising](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english)　·　[Gladiator Guild Manager](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english)　·　[Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english)　·　[Two Point Hospital](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english)
+[Path of Idle: Old Gods Rising](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english) · [Gladiator Guild Manager](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english) · [Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english) · [Two Point Hospital](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english)
 
 ## Path of Idle · Grow a party of three into a team of five
 
@@ -22,7 +22,7 @@ GameGod is a local trainer and save editor for single-player Steam games. The ZI
 
 You can also tune loot and XP separately, filter equipment by set and stock the right types and qualities of runes for Otherworld slots.
 
-[**Open walkthrough →**](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english)　·　[Steam store](https://store.steampowered.com/app/4243990/)　·　[View current UI](docs/screenshots/idle-window-en.jpg)
+[**Open walkthrough →**](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english) · [Steam store](https://store.steampowered.com/app/4243990/) · [View current UI](docs/screenshots/idle-window-en.jpg)
 
 ## Gladiator Guild Manager · Rush the enemy or outlast them?
 
@@ -32,7 +32,7 @@ You can also tune loot and XP separately, filter equipment by set and stock the 
 
 Save, exit and wait for Steam Cloud before changing the roster. For HP, stamina, speed or gold refunds, launch with mods. Connected battle switches send changes immediately.
 
-[**Open walkthrough →**](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english)　·　[Steam store](https://store.steampowered.com/app/1043260/)　·　[View current UI](docs/screenshots/guild-window-en.jpg)
+[**Open walkthrough →**](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english) · [Steam store](https://store.steampowered.com/app/1043260/) · [View current UI](docs/screenshots/guild-window-en.jpg)
 
 ## Stardew Valley · Buy yourself a morning off
 
@@ -42,7 +42,7 @@ Save, exit and wait for Steam Cloud before changing the roster. For HP, stamina,
 
 Load a solo farm and close menus. Cast the rod yourself to start assisted fishing. Check your changes in game and **sleep to save**.
 
-[**Open walkthrough →**](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english)　·　[Steam store](https://store.steampowered.com/app/413150/)　·　[View current UI](docs/screenshots/farm-window-en.jpg)
+[**Open walkthrough →**](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english) · [Steam store](https://store.steampowered.com/app/413150/) · [View current UI](docs/screenshots/farm-window-en.jpg)
 
 ## Two Point Hospital · Who can fix the machines?
 
@@ -52,7 +52,7 @@ Load a solo farm and close menus. Cast the rod yourself to start assisted fishin
 
 Save, pause with the speed bar and close menus before editing. Save manually after checking the result. **Restoring a slot rolls back every hospital in it.**
 
-[**Open walkthrough →**](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english)　·　[Steam store](https://store.steampowered.com/app/535930/)　·　[View current UI](docs/screenshots/hospital-window-en.jpg)
+[**Open walkthrough →**](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english) · [Steam store](https://store.steampowered.com/app/535930/) · [View current UI](docs/screenshots/hospital-window-en.jpg)
 
 ## Install and back up
 

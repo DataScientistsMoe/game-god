@@ -6,14 +6,14 @@ Steam Build **27492202** · GameGod **2.8.0** · 插件 **2.7.1**
 
 在克苏鲁题材的城镇里培养佣兵，分队挂机刷装备、爬塔、挑战异界。已经养好三支三人队，后面的关卡又多了位置？先保留每队的核心，再补上缺的流派。
 
-![完美佣兵的五人队选择和随进度优化](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle.jpg)
+[![完美佣兵的五人队选择和随进度优化](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle.jpg)
 
-游戏与面板均为本机截图，编队与优化来自不同时间的实际记录，名册容量会有差异。以下步骤按 2.8.0 的界面整理。
+游戏与面板均为本机截图，编队与优化来自不同时间的实际记录，名册容量会有差异。以下步骤按 2.8.0 的界面整理。点图查看大图。
 
 <details>
 <summary>查看 2.8.0 实际入口</summary>
 
-![查看 2.8.0 实际入口](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-window.jpg)
+[![查看 2.8.0 实际入口](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-window.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-window.jpg)
 
 </details>
 
@@ -23,11 +23,11 @@ Steam Build **27492202** · GameGod **2.8.0** · 插件 **2.7.1**
 2. 打开「完美佣兵 → 队伍配置」，选「5 人队」。展开每队的「当前出战」。原来 9 人都匹配且没有其他可用替补时，三队共需再招 6 人。
 3. 选单队或「三队一起」下的「补齐」，核对新招、调位、命名和待命清单后点「确认应用」。**「整队新招」会另外招一整队**，原成员留在名册。
 
-![历史名册中三队各五人，已备齐的五位成员等待更大关卡](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-roster.jpg)
+[![历史名册中三队各五人，已备齐的五位成员等待更大关卡](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-roster.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-roster.jpg)
 
 图中每列有五人，右上角的 **3/3、4/4、3/3** 才是当前关卡的出战人数。下图是这份存档重开后的游戏画面。三行分别有 3、4、3 个头像。等关卡允许更多人上场，刷新后点「安排出战」。
 
-![同一编队在游戏里重开后，三个冒险栏依次显示三人、四人、三人](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-deployed.jpg)
+[![同一编队在游戏里重开后，三个冒险栏依次显示三人、四人、三人](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-deployed.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-deployed.jpg)
 
 ## 解锁了新专精，哪些东西会变？
 
@@ -50,14 +50,14 @@ Steam Build **27492202** · GameGod **2.8.0** · 插件 **2.7.1**
 
 Build a cult town and send parties out for gear, tower runs and Otherworld encounters. If three squads are already working well, keep their cores as more seats open.
 
-![Five-person teams and skill upgrades](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-en.jpg)
+[![Five-person teams and skill upgrades](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-en.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-en.jpg)
 
-Local game and panel captures from separate sessions. Roster capacity varies between saves. The instructions use v2.8.0 labels.
+Local game and panel captures from separate sessions. Roster capacity varies between saves. Steps use v2.8.0 labels. Open any image at full size.
 
 <details>
 <summary>Show the v2.8.0 entry screen</summary>
 
-![Show the v2.8.0 entry screen](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-window-en.jpg)
+[![Show the v2.8.0 entry screen](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-window-en.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-window-en.jpg)
 
 </details>
 
@@ -67,11 +67,11 @@ Local game and panel captures from separate sessions. Roster capacity varies bet
 2. In **Elite mercenaries → Team setup**, select five seats and expand **Deployed**. Three matching trios need six more recruits if there are no eligible reserves.
 3. Fill gaps for one or all three squads. Review recruits, moves, renames and reserves before **Confirm changes**. Recruiting a whole new team takes extra beds.
 
-![Archived roster with five names per team, ten deployed and five on reserve](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-roster.jpg)
+[![Archived roster with five names per team, ten deployed and five on reserve](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-roster.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-roster.jpg)
 
 **Read the counters first.** There are five names per column, but the stage limits are 3/3, 4/4 and 3/3. The reopened game below shows ten portraits in total. When a bigger stage opens, refresh and choose **Deploy**.
 
-![Three, four and three active mercenaries after reloading](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-deployed.jpg)
+[![Three, four and three active mercenaries after reloading](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-deployed.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-deployed.jpg)
 
 ### After a new unlock
 

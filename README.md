@@ -4,15 +4,15 @@
 
 **在 Mac 上组一支新队伍，试一种新流派，或把农场的早晨留给钓鱼。**
 
-[**下载 Mac 版 ZIP**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip)　·　[安装与备份](#安装与备份)　·　[English](README.en.md)　·　[Wiki](https://github.com/DataScientistsMoe/game-god/wiki)　·　[更新记录](https://github.com/DataScientistsMoe/game-god/releases)
+[**下载 Mac 版 ZIP**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与备份](#安装与备份) · [English](README.en.md) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [更新记录](https://github.com/DataScientistsMoe/game-god/releases)
 
-macOS 14+　/　Apple 芯片　/　中文与 English　/　v2.8.0
+macOS 14+ / Apple 芯片 / 中文与 English / v2.8.0
 
 </div>
 
 GameGod 是在 Mac 本机运行的 Steam 单机修改器。安装包已包含应用和四款游戏的插件，无需编译。点下面的游戏名或拼图，可以看到操作步骤、确认画面和存盘方式。
 
-[放置之路：古神复苏](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle)　·　[角斗士公会经理](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager)　·　[星露谷物语](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley)　·　[双点医院](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital)
+[放置之路：古神复苏](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) · [角斗士公会经理](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager) · [星露谷物语](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) · [双点医院](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital)
 
 ## 放置之路：古神复苏 · 三人队怎么扩到五人？
 
@@ -22,7 +22,7 @@ GameGod 是在 Mac 本机运行的 Steam 单机修改器。安装包已包含应
 
 想少刷几轮？可以分别调高掉率和经验倍率，按套装找装备，或给异界空槽补齐对应品质和攻防类型的符文。
 
-[**图解与操作步骤 →**](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle)　·　[Steam 商店](https://store.steampowered.com/app/4243990/)　·　[查看当前界面](docs/screenshots/idle-window.jpg)
+[**图解与操作步骤 →**](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) · [Steam 商店](https://store.steampowered.com/app/4243990/) · [查看当前界面](docs/screenshots/idle-window.jpg)
 
 ## 角斗士公会经理 · 同样三个位置，抢攻还是打持久战？
 
@@ -32,7 +32,7 @@ GameGod 是在 Mac 本机运行的 Steam 单机修改器。安装包已包含应
 
 **改名册先保存退出，等 Steam 同步完成。** 想试锁血、耐力、变速或金币返还，就启动模组版，连接后点击开关立即发送。
 
-[**图解与操作步骤 →**](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager)　·　[Steam 商店](https://store.steampowered.com/app/1043260/)　·　[查看当前界面](docs/screenshots/guild-window.jpg)
+[**图解与操作步骤 →**](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager) · [Steam 商店](https://store.steampowered.com/app/1043260/) · [查看当前界面](docs/screenshots/guild-window.jpg)
 
 ## 星露谷物语 · 春天第一批种子，刚好够种就好
 
@@ -42,7 +42,7 @@ GameGod 是在 Mac 本机运行的 Steam 单机修改器。安装包已包含应
 
 进入单人农场，关掉菜单再编辑。自动钓鱼仍要自己抛竿。确认修改后回游戏检查，**睡觉才会存盘**。
 
-[**图解与操作步骤 →**](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley)　·　[Steam 商店](https://store.steampowered.com/app/413150/)　·　[查看当前界面](docs/screenshots/farm-window.jpg)
+[**图解与操作步骤 →**](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) · [Steam 商店](https://store.steampowered.com/app/413150/) · [查看当前界面](docs/screenshots/farm-window.jpg)
 
 ## 双点医院 · 机器没人修，前台也缺人？
 
@@ -52,7 +52,7 @@ GameGod 是在 Mac 本机运行的 Steam 单机修改器。安装包已包含应
 
 进院先存盘，用速度栏暂停并关掉菜单。培训后回游戏核对并手动保存。**恢复整个槽位时，里面的其他医院也会回退。**
 
-[**图解与操作步骤 →**](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital)　·　[Steam 商店](https://store.steampowered.com/app/535930/)　·　[查看当前界面](docs/screenshots/hospital-window.jpg)
+[**图解与操作步骤 →**](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital) · [Steam 商店](https://store.steampowered.com/app/535930/) · [查看当前界面](docs/screenshots/hospital-window.jpg)
 
 ## 安装与备份
 

@@ -6,14 +6,14 @@ Steam Build **16826371** · GameGod **2.8.0** · 插件 **1.3.0**
 
 从一座荒芜农场开始，种地、钓鱼、下矿，和镇上的邻居交朋友。春天的第二天，如果刚好有 30 格空地，你只需要知道还缺几包种子。
 
-![春季农场与出行准备中的防风草种子补给](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm.jpg)
+[![春季农场与出行准备中的防风草种子补给](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm.jpg)
 
-游戏场景来自 Steam 商店，功能与确认框为早期适配器 1.0.0 的本机截图。以下步骤按 2.8.0 的界面整理。
+游戏场景来自 Steam 商店，功能与确认框为早期适配器 1.0.0 的本机截图。以下步骤按 2.8.0 的界面整理。点图查看大图。
 
 <details>
 <summary>查看 2.8.0 实际入口</summary>
 
-![查看 2.8.0 实际入口](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-window.jpg)
+[![查看 2.8.0 实际入口](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-window.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-window.jpg)
 
 </details>
 
@@ -23,7 +23,7 @@ Steam Build **16826371** · GameGod **2.8.0** · 插件 **1.3.0**
 2. 到「出行准备 → 当季耕种」，找到防风草种子，选「补至」，输入 30，点「加入」。只统计随身背包里同品质的种子。箱子里的不计入。
 3. 点「预览并应用」。已有 12 包，差额是 **18 包**。选「增加 30」则会变成 42 包。看清新占格数，再点「确认应用」。
 
-![农场场景配春季补给预览，防风草种子从 12 增至 30，金币另有变化](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-review.jpg)
+[![农场场景配春季补给预览，防风草种子从 12 增至 30，金币另有变化](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-review.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-review.jpg)
 
 这里的春季预览还包含一笔金币调整。**只想要种子，就点「返回修改」**，展开底部「待应用」撤掉金币这一项。回游戏核对背包后睡觉存盘。备份来自上一次存盘，不含当天尚未保存的劳动。
 
@@ -46,14 +46,14 @@ Steam Build **16826371** · GameGod **2.8.0** · 插件 **1.3.0**
 
 Grow crops, fish, explore mines and meet the villagers. On the second morning of spring you have 30 empty tiles. How many more parsnip seeds do you need?
 
-![Spring crops and a parsnip seed top-up](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-en.jpg)
+[![Spring crops and a parsnip seed top-up](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-en.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-en.jpg)
 
-Steam store gameplay paired with local captures of the earlier 1.0.0 adapter. The instructions use v2.8.0 labels.
+Steam store gameplay paired with local captures of the earlier 1.0.0 adapter. Steps use v2.8.0 labels. Open any image at full size.
 
 <details>
 <summary>Show the v2.8.0 entry screen</summary>
 
-![Show the v2.8.0 entry screen](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-window-en.jpg)
+[![Show the v2.8.0 entry screen](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-window-en.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-window-en.jpg)
 
 </details>
 
@@ -63,7 +63,7 @@ Steam store gameplay paired with local captures of the earlier 1.0.0 adapter. Th
 2. Under **Trip kits → Seasonal planting**, set parsnip seeds to **Top up to** 30 and add the row. Only backpack stacks of the same quality count. Chests are excluded.
 3. Choose **Review & apply**. Twelve seeds plus eighteen gives thirty. **Add** 30 would give you 42. Check free slots before confirming.
 
-![A farm scene and a spring preview with seeds increasing from 12 to 30 and a separate gold edit](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-review.jpg)
+[![A farm scene and a spring preview with seeds increasing from 12 to 30 and a separate gold edit](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-review.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-review.jpg)
 
 The preview also includes a gold edit. If you only want seeds, go back and remove the gold row from pending edits. Confirm, check the backpack and **sleep to save**. Backups cover the last disk save.
 

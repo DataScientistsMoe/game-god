@@ -2,7 +2,7 @@
 
 [下载 Mac 版 / Download](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与备份 / Setup](https://github.com/DataScientistsMoe/game-god/wiki/Setup) · [GitHub](https://github.com/DataScientistsMoe/game-god)
 
-![GameGod](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/gamegod.jpg)
+[![GameGod](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/gamegod.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/gamegod.jpg)
 
 点游戏画面查看操作步骤、确认示例和存盘方式。各页顶部可跳到英文版。
 

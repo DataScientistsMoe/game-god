@@ -11,7 +11,7 @@
 
 **打开后先看游戏状态。** 下图是 2.8.0 的角斗士页面。「离线可编辑」时可以改名册。上方战斗开关要启动模组版、连接游戏后才可用。
 
-![GameGod 2.8.0 · Gladiator Guild Manager](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-window.jpg)
+[![GameGod 2.8.0 · Gladiator Guild Manager](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-window.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-window.jpg)
 
 ## English
 
@@ -22,7 +22,7 @@
 
 **Check the game state first.** This v2.8.0 guild screen allows offline roster edits. Battle switches above the roster require an active mod connection.
 
-![GameGod 2.8.0 · Gladiator Guild Manager](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-window-en.jpg)
+[![GameGod 2.8.0 · Gladiator Guild Manager](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-window-en.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-window-en.jpg)
 
 ## 校验下载 · Verify your download
 

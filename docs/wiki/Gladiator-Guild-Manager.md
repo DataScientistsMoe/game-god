@@ -6,14 +6,14 @@ Steam Build **23600457** · GameGod **2.8.0** · 插件 **1.3.0**
 
 在自动战斗的竞技场里，站位和职业搭配决定了第一轮交锋。骑士顶在前面，弓箭手负责集火，第三人该带狂暴战士还是女祭司？
 
-![竞技场与锋矢突击、圣盾长弓两套三人阵容](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild.jpg)
+[![竞技场与锋矢突击、圣盾长弓两套三人阵容](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild.jpg)
 
-竞技场来自 Steam 商店，编队和流派来自 GameGod 2.8.0 的离线名册。以下步骤按 2.8.0 的界面整理。
+竞技场来自 Steam 商店，编队和流派来自 GameGod 2.8.0 的离线名册。以下步骤按 2.8.0 的界面整理。点图查看大图。
 
 <details>
 <summary>查看 2.8.0 实际入口</summary>
 
-![查看 2.8.0 实际入口](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-window.jpg)
+[![查看 2.8.0 实际入口](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-window.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-window.jpg)
 
 </details>
 
@@ -32,7 +32,7 @@ Steam Build **23600457** · GameGod **2.8.0** · 插件 **1.3.0**
 
 ## 宿舍满了，还能培养谁？
 
-![宿舍已满时，完美角斗士页仍可以选择已有成员强化](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-builds.jpg)
+[![宿舍已满时，完美角斗士页仍可以选择已有成员强化](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-builds.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-builds.jpg)
 
 图中宿舍已满，新增按钮不可用。到「完美角斗士」筛选定位，展开「属性、装备与取舍」。想保留老队员，选同职业成员再「强化」。可培养特质和配装会被替换，旧物品退回仓库。只想补预设缺项时，先查看「一键优化」的匹配结果。
 
@@ -49,14 +49,14 @@ Steam Build **23600457** · GameGod **2.8.0** · 插件 **1.3.0**
 
 In this auto-battler, the first clash starts with your lineup. With a knight up front and an archer behind, should you bring a berserker or a priestess?
 
-![Arena combat and two three-person lineups](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-en.jpg)
+[![Arena combat and two three-person lineups](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-en.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-en.jpg)
 
-Steam store gameplay paired with the v2.8.0 offline editor. The instructions use v2.8.0 labels.
+Steam store gameplay paired with the v2.8.0 offline editor. Steps use v2.8.0 labels. Open any image at full size.
 
 <details>
 <summary>Show the v2.8.0 entry screen</summary>
 
-![Show the v2.8.0 entry screen](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-window-en.jpg)
+[![Show the v2.8.0 entry screen](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-window-en.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-window-en.jpg)
 
 </details>
 
@@ -75,7 +75,7 @@ Under **Form a team → Campaign lineup**, check reuse and recruit counts. Choos
 
 ### When the dorm is full
 
-![Elite builds with recruitment disabled and existing-member upgrades available](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-builds-en.jpg)
+[![Elite builds with recruitment disabled and existing-member upgrades available](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-builds-en.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-builds-en.jpg)
 
 Explore 29 builds across 27 classes in **Elite builds**. Upgrade a matching fighter to replace trainable traits and loadout. Old equipment needs storage space. For smaller gaps, check the optimizer first. You can also raise levels, add stat points, upgrade stored gear and unlock facilities.
 
