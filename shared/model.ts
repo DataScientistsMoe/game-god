@@ -57,7 +57,31 @@ export interface ItemFilter {
   gradeId?: number | null
 }
 
+export interface FormationSeat {
+  build: number
+  name: string
+  current: string
+  currentBuild: string
+  match: string
+  complete: boolean
+  deploy: boolean
+  move: boolean
+}
+
+export interface Formation {
+  team: number
+  size: number
+  visible: number
+  state: string
+  guide: string
+  seats: FormationSeat[]
+  block?: string | null
+  returned: number
+  bagFree: number
+}
+
 export interface Row {
+  formation?: Formation
   filter?: ItemFilter | null
   parent?: string | null
   busy?: boolean

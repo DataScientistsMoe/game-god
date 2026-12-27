@@ -11,7 +11,7 @@ using MelonLoader;
 using UnityEngine;
 using UnityEngine.Events;
 
-[assembly: MelonInfo(typeof(PathOfIdleMac.GameEditor), "Path of Idle Game Editor", "2.4.0", "Local")]
+[assembly: MelonInfo(typeof(PathOfIdleMac.GameEditor), "Path of Idle Game Editor", "2.5.0", "Local")]
 
 namespace PathOfIdleMac;
 
@@ -507,6 +507,7 @@ public sealed partial class GameEditor : MelonMod
             "equipment" when request.Action == "gear.create" => CreateEquipment(request, Lord(season)),
             "inventory" when request.Action == "stack" => EditStack(request, Lord(season)),
             "gear" => EditGear(request, Lord(season)),
+            "perfect" when request.Action is "perfect.fill" or "perfect.upgrade" or "perfect.recruit" or "perfect.train" => ApplyFormation(request, season!),
             "perfect" when request.Action == "perfect.add" => AddPerfect(request.Row, season!),
             "heroes" => EditHero(request, Lord(season)),
             "lord" => EditLord(request, Lord(season)),
@@ -829,6 +830,8 @@ public sealed record BuildProfile(int JobId, string Role, string Description, st
 public sealed record Row(string Id, string Title, string Detail, string Value, RowAction[] Actions)
 {
     public bool Busy { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public FormationView? Formation { get; init; }
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public BuildProfile? Profile { get; init; }
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]

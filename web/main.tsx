@@ -15,6 +15,7 @@ import {
 import type { Game } from '../shared/model'
 import { api } from './api'
 import { Trainer } from './trainer'
+import { GladiatorTrainer } from './gladiator'
 import logo from './logo.svg'
 import './style.css'
 import './editing.css'
@@ -46,6 +47,7 @@ function App() {
   const dialog = useRef<HTMLDialogElement>(null)
   const main = useRef<HTMLElement>(null)
   const selected = games.find((game) => game.id === current)
+  const ActiveTrainer = selected?.id === '1043260' ? GladiatorTrainer : Trainer
   const shown = games.filter((game) => {
     if (filter === 'favorites' && !favorites.includes(game.id)) return false
     if (supportedOnly && !game.trainer) return false
@@ -195,7 +197,7 @@ function App() {
             </div>
           )}
           {selected && (
-            <Trainer
+            <ActiveTrainer
               key={current}
               game={selected}
               applying={setApplying}
@@ -213,14 +215,23 @@ function App() {
             <X />
           </button>
         </div>
-        {help ? (
+        {help && selected?.id === '1043260' ? (
+          <>
+            <h3>离线编辑公会</h3>
+            <p>从游戏内保存并退出，等待 Steam 同步结束。选择存档后预览修改，确认应用后再启动游戏并载入同一个槽位。</p>
+            <h3>旧版与备份</h3>
+            <p>旧版进度只供浏览和预览，可导入当前版本的空档。每次写入前会备份目标档和任务进度。恢复会覆盖该档，请先核对日期。</p>
+            <h3>阵容与布阵</h3>
+            <p>编队调整名册顺序和记忆位置。进入战斗时仍需按当前赛制确认出场人选及站位。</p>
+          </>
+        ) : help ? (
           <>
             <h3>连接游戏</h3>
             <p>登录 Steam，先退出普通版游戏和旧版面板。在游戏页点击「启动游戏」，进入存档后刷新所需分类。</p>
             <h3>应用修改</h3>
             <p>
               核对当前存档后，直接编辑多项，再点底部「一键应用」。修改按分类应用，角色与天赋只应用当前佣兵。点待应用项数可预览和撤销。
-              完美佣兵可直接添加，组建三支终局队需要确认。
+              在「完美佣兵」中选择 3、4、5 人方案，预览后补位或强化。超出出战上限的成员留在名册待命。
             </p>
             <h3>连接超时</h3>
             <p>检查游戏窗口和 Steam 云同步状态。模组版若卡在初始化，请退出游戏后重新启动。</p>

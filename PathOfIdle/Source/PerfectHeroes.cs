@@ -26,31 +26,6 @@ public sealed partial class GameEditor
             602,1700,1200,3100,51)
     };
     private static readonly Plan[] Plans = TeamPlans.Concat(ExtraPlans()).OrderBy(p => p.Build).ToArray();
-    private static readonly int[] Lineup = {105,202,602,401,301,602,201,502,602};
-
-    // Front to back. Each totem priest takes a distinct name for the squad.
-    private static readonly string[] TeamNames = {
-        "血誓·不烬", "穿云·逐星", "图腾·风歌",
-        "天罚·圣裁", "雷霆·夜枢", "图腾·星澜",
-        "霜狼·朔月", "巨弩·崩岳", "图腾·祖灵"
-    };
-
-    private static string? TeamBlock(SeasonData season)
-    {
-        var teams = season.advData?.advFieldList;
-        if (teams == null || teams.Count < 3) return "需先解锁三支冒险队。";
-        for (var i=0; i<3; i++)
-        {
-            var team = teams[i];
-            if (team.saveAdvFieldData.advFieldState != EAdvFieldState.prepare ||
-                team.GetVisibleHeroFieldCount()!=3 || team.heroFieldList.Count<3)
-                return "请将三支队伍切回三人冒险并返回备战状态。";
-            for (var slot=0; slot<3; slot++)
-                if (team.heroFieldList[slot].isLocked || team.heroFieldList[slot].heroData?.IsAdventureBusy()==true)
-                    return "有未解锁的位置或正在冒险的佣兵。";
-        }
-        return null;
-    }
 
     private static int Vacancies(LordData lord) => lord.tLordLevelData.fieldCount - lord.GetHeroCount();
 
@@ -58,14 +33,14 @@ public sealed partial class GameEditor
     {
         var lord = Lord(season);
         var free = Vacancies(lord);
-        var blocked = TeamBlock(season) ?? (free < 9 ? $"需要 9 个空位，还差 {9-free} 个。原佣兵和装备会保留。" : null);
         var builds = TBuilds.create();
         var jobs = THeroJob.create();
         var sets = TEquipSets.create();
         var words = TRunewords.create();
         RowAction[] Action(bool enabled, string label) => enabled ? new[] { Act("perfect.add",label) } : Array.Empty<RowAction>();
-        yield return new Row("teams", "三支终局队",
-            blocked ?? "新增 9 名佣兵并调整出战位置，原佣兵及装备保留。", $"佣兵 {lord.GetHeroCountText()} · 空位 {free}", Action(blocked==null,"组建三队"));
+        yield return new Row("teams", "终局编队", "只安排当前模式开放的位置，其余成员留在名册待命。",
+            $"佣兵 {lord.GetHeroCountText()} · 空位 {free}", Array.Empty<RowAction>());
+        foreach(var row in FormationRows(season)) yield return row;
         var items = TEquip.create();
         var skills = TTalent.create();
         var runesTable = TRune.create();
@@ -96,9 +71,7 @@ public sealed partial class GameEditor
                     set+" · "+string.Join("、",gearNames),"神话 24 孔 · "+summary)
             };
         }
-        if (season.advData?.advFieldList == null) yield break;
-        foreach (var team in season.advData.advFieldList)
-        foreach (var field in team.heroFieldList)
+        foreach(var field in lord.heroFieldList)
         {
             var hero=field.heroData;
             if(hero?.heroTalentData?.talentDic==null)continue;
@@ -127,7 +100,8 @@ public sealed partial class GameEditor
                     gear.Add(TEquip.create()[e.id].name+spell+(runes.Count==0?"":"（"+string.Join("、",runes)+"）"));
             }
             var line=$"{jobs[save.jobId].name} · 等级 {save.level} · 赐福 {save.blessLevel} · 天赋满级 {full}/{hero.heroTalentData.talentDic.Count} · 装备 {gear.Count}/8 · 神话散件 {mythGear} · 神话符文 {mythRunes}/{totalSlots}";
-            yield return new Row($"member/{team.saveAdvFieldData.index}/{field.saveHeroFieldData.index}/{save.uniqueId}",save.name,line,string.Join(" / ",gear),Array.Empty<RowAction>());
+            yield return new Row($"member/{(hero.IsAdventure()?save.advIndex:-1)}/{save.fieldIndex}/{save.uniqueId}",save.name,line,string.Join(" / ",gear),Array.Empty<RowAction>())
+                { Parent=Plans.FirstOrDefault(p=>HasSkills(save,p))?.Build.ToString() };
         }
     }
 
@@ -207,66 +181,35 @@ public sealed partial class GameEditor
         Require(target.heroData?.saveHeroData.uniqueId==hero.saveHeroData.uniqueId, "出战位置未生效。");
     }
 
+    private static void FinishHero(HeroData hero,Plan plan)
+    {
+        MaxTalents(hero);
+        int extras=plan.Word==0 ? 0 : plan.SecondWord==0 ? 1 : 2;
+        Require(hero.heroTalentData.talentDic.Count==21 && hero.heroTalentData.GetSkillList().Count==6+extras,
+            $"{plan.Name} 的技能数不符合预设。");
+        Require(IsComplete(hero,Upgrade(plan)), $"{plan.Name} 的属性、天赋或配装校验失败。");
+    }
+
     private static string AddPerfect(string row,SeasonData season)
     {
         Require(IsPlaying(season), "请进入城镇后添加佣兵。");
         var lord=Lord(season);
-        bool all=row=="teams";
-        var recipes=all ? Lineup : new[]{int.Parse(row)};
-        Require(Vacancies(lord)>=recipes.Length,"佣兵名册空位不足。");
-        if(all && TeamBlock(season) is string blocked) throw new InvalidOperationException(blocked);
-        var heroes=new List<HeroData>();
-        for(int i=0;i<recipes.Length;i++)
-        {
-            var plan=Plans.Single(p=>p.Build==recipes[i]);
-            var name=all ? TeamNames[i] : "神话·"+plan.Name;
-            var hero=MakeHero(plan,name);
-            heroes.Add(hero);
-        }
-        var previous=new List<HeroData?>();
-        var teams=season.advData.advFieldList;
+        Require(Vacancies(lord)>0,"佣兵名册空位不足。");
+        var plan=Plans.Single(p=>p.Build.ToString()==row);
+        var hero=MakeHero(plan,"神话·"+plan.Name);
         int before=lord.GetHeroCount();
-        int moved=0;
         try
         {
-            for(int i=0; i<heroes.Count; i++)
-            {
-                var hero=heroes[i];
-                lord.AddHero(hero);
-                MaxTalents(hero);
-                var plan = Plans.Single(p=>p.Build==recipes[i]);
-                int extras = plan.Word==0 ? 0 : plan.SecondWord==0 ? 1 : 2;
-                Require(hero.heroTalentData.talentDic.Count==21 && hero.heroTalentData.GetSkillList().Count==6+extras,
-                    $"{plan.Name} 的技能数不符合预设。");
-                foreach (var f in hero.saveHeroData.fieldList)
-                {
-                    var item = f.saveItemData;
-                    Require(item.slotCount==3 && item.slotRuneList.Count==3,"未能开启全部符文孔。");
-                    foreach (var socket in item.slotRuneList)
-                        Require(socket.quality==5 && socket.runeId>0 && socket.affixList.Count>0,"符文未完整生效。");
-                }
-            }
-            Require(lord.GetHeroCount()==before+heroes.Count, "佣兵名册数量异常。");
-            if(all)
-            {
-                for(int i=0;i<9;i++)
-                {
-                    var team=teams[i/3];
-                    previous.Add(team.heroFieldList[i%3].heroData);
-                    moved++;
-                    Place(team,i%3,heroes[i]);
-                }
-                season.advData.SyncHeronField();
-            }
+            lord.AddHero(hero);
+            FinishHero(hero,plan);
+            Require(lord.GetHeroCount()==before+1,"佣兵名册数量异常。");
             NativeSeasonData.isSave=true;
-            Require(season.nativeSeasonData.TrySaveData(true), "游戏保存校验失败，请核对存档。");
-            return all ? "已添加 9 名佣兵并完成三队编排。" : $"已添加 {heroes[0].saveHeroData.name}，请到名册查看。";
+            Require(season.nativeSeasonData.TrySaveData(true),"游戏保存校验失败，请核对存档。");
+            return $"已添加 {hero.saveHeroData.name}，请到名册查看。";
         }
         catch
         {
-            for(int i=moved-1;i>=0;i--) Place(teams[i/3],i%3,previous[i]);
-            foreach(var hero in heroes)
-                if(hero.saveHeroData.isRecruit) lord.RemoveHero(hero);
+            if(hero.saveHeroData.isRecruit)lord.RemoveHero(hero);
             throw;
         }
     }

@@ -10,7 +10,7 @@ export function pathOfIdle(builds: string): Adapter {
     title: '放置之路：古神复苏',
     name: 'Path of Idle: Old Gods Rising',
     trainer: {
-      version: '2.4.0',
+      version: '2.5.0',
       categories: [
         {
           id: 'play',
@@ -84,7 +84,7 @@ export function pathOfIdle(builds: string): Adapter {
           id: 'perfect',
           layout: 'perfect',
           title: '完美佣兵',
-          description: '添加已配装的终局佣兵，或组建三支终局队。',
+          description: '查看三至五人阵容，补齐空位或强化佣兵。',
         },
         { id: 'lord', title: '崇拜者与魔偶', description: '增加崇拜者经验，升级魔偶或分配属性点。' },
       ],

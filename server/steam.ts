@@ -18,7 +18,7 @@ function read(path: string) {
   }
 }
 
-export function scan() {
+export function scan(onInstall?: (id: string, directory: string, flags: number) => void) {
   const games = new Map<string, Game>()
   const folders = read(join(steam, 'steamapps/libraryfolders.vdf'))
   const libraries = new Set([steam])
@@ -41,6 +41,7 @@ export function scan() {
         !existsSync(join(apps, 'common', installdir))
       )
         continue
+      onInstall?.(id, join(apps, 'common', installdir), Number(stateflags))
       games.set(id, { id, name, build: buildid, installed: true, title: labels[id] || name, art: {} })
     }
   }

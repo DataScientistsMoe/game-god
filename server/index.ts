@@ -5,13 +5,15 @@ import { join, dirname, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { artwork, scan } from './steam'
 import { pathOfIdle } from './pathOfIdle'
+import { gladiator } from './ggm'
 import { applyBatch, parseChange } from './batch'
 import type { BatchResult, Edit, Result } from '../shared/model'
 
 const root = dirname(fileURLToPath(import.meta.url))
 const web = join(root, 'web')
 const builds = dirname(root)
-const adapters = [pathOfIdle(builds)]
+const guild = gladiator(builds)
+const adapters = [pathOfIdle(builds), guild]
 const files = new Map<string, string>([['/', join(web, 'index.html')]])
 for (const asset of readdirSync(join(web, 'assets')))
   files.set('/assets/' + asset, join(web, 'assets', asset))
@@ -86,7 +88,12 @@ const server = createServer(async (req, res) => {
         adapter.launch()
         return json(adapter.status())
       }
+      if (adapter === guild && post && op === 'guild' && !category) {
+        const input = await readInput(req, 131072)
+        return json(guild.command(input))
+      }
       if (
+        adapter !== guild &&
         post &&
         (op === 'list' || op === 'apply' || op === 'batch') &&
         adapter.trainer.categories.some((item) => item.id === category)

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>GameGod · 角斗士公会经理交互原型</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#77e8c6;--muted:#a2acbd;--panel:#191e27;--edge:#323a47;--warm:#ffce8a}
+body{margin:0;background:#0e1117;color:#edf2fa;font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--edge);background:#161b23;border-radius:9px;padding:8px 13px;min-height:38px}
+button,select{cursor:pointer}button:hover:enabled,button[aria-pressed=true]{border-color:#58bfa3;color:var(--mint);background:#1c3934}
+button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+h1,h2,h3,p{margin:0}h1{font-size:25px}h2{font-size:18px}h3{font-size:15px}p,small{color:var(--muted)}small{font-size:12px}
+.wrap{width:min(1120px,94%);margin:auto}.row,header,.identity,.line,.tools,.person,.tags{display:flex;align-items:center;gap:10px}.row,.line{justify-content:space-between;flex-wrap:wrap}
+header{padding:17px 0;border-bottom:1px solid var(--edge);flex-wrap:wrap}.logo{letter-spacing:-.6px;font-size:20px}.logo b{color:var(--mint);margin-right:8px}.badge{padding:4px 10px;border-radius:7px;background:#352d23;color:var(--warm);font-size:12px;margin-left:auto}
+.hero{padding:23px 0 18px}.hero small{font-size:13px}.hero p{margin-top:3px}
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 21px}.goal{text-align:left;display:flex;align-items:center;gap:13px;padding:16px}.goal b{display:block;font-size:16px}.goal small{display:block;margin-top:1px}.goal svg{width:31px;flex:none;color:var(--mint)}
+.grid{display:grid;grid-template-columns:minmax(320px, 2fr) minmax(0,3fr);gap:17px}
+.panel,dialog{background:var(--panel);border:1px solid #2c333f;border-radius:15px;padding:19px;min-width:0}
+.tools{margin:13px 0 8px}.tools input{width:100%;min-width:0;flex:1}.tools select{max-width:40%}
+.person{width:100%;text-align:left;padding:9px 8px;background:none;border:1px solid transparent;margin-top:4px}
+.person .right{margin-left:auto;color:var(--muted);font-size:12px}.person .good,.good{color:var(--mint)}.person .warn,.warn{color:var(--warm)}
+.initial{width:37px;height:37px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:#2c3a55;color:#b4ceff;flex:none}.initial.front{background:#44362c;color:#ffd19a}.initial.support{background:#423352;color:#e0b9ff}
+#roster{max-height:315px;overflow:auto;padding:3px}
+#detail .initial{width:48px;height:48px;font-size:22px}
+.note{background:#11171f;border-radius:10px;padding:12px 14px;margin:14px 0;color:#c5cedd}.line{padding:9px 0;border-bottom:1px solid var(--edge)}.line input[type=number]{width:84px;text-align:center}.line input[type=checkbox]{height:16px;width:16px;min-height:0;accent-color:var(--mint)}.line label{display:flex;align-items:center;gap:10px}
+.accent{background:var(--mint);color:#0d3027;font-weight:650;border-color:var(--mint)}.accent:hover:enabled{background:#a5ffdf;color:#102921}.quiet{background:transparent;border-color:transparent;color:var(--muted);padding:6px}
+.action{margin-top:15px}.bottom{position:sticky;bottom:10px;box-shadow:0 10px 28px #0007;background:#202833;padding:14px 18px;margin:17px 0;border:1px solid #414b59;border-radius:13px}.tags{flex-wrap:wrap}.tags button{font-size:12px;min-height:30px;color:var(--mint);padding:3px 8px}.bottom .tags:not(:empty){margin-top:9px;max-height:78px;overflow:auto}
+#status{color:var(--mint);margin:10px 0}dialog{width:min(545px,94%);color:inherit}dialog::backdrop{background:#03050acf}#review{max-height:52vh;overflow:auto}#review article{padding:12px 0;border-bottom:1px solid var(--edge)}#review p{font-size:14px;color:#d1d9e9}footer{text-align:center;padding-bottom:20px}
+@media(max-width:780px){.grid,.goals{grid-template-columns:1fr}.goals{gap:6px}.goal{padding:10px}.goal svg{width:24px}.goal b,.goal small{display:inline;margin-right:8px}#roster{max-height:210px}.panel{padding:14px}.hero{padding:14px 0}h1{font-size:21px}.bottom{bottom:4px;padding:10px}.bottom .tools{margin:0;flex-wrap:wrap}header .badge{margin-left:0}.bottom .row{gap:5px}.line{gap:5px}.line input[type=number]{width:66px}.tools{gap:6px}}
+#status{margin:0;font-size:13px}
+#status:not(:empty){margin-bottom:6px}
+@media(min-width:781px) and (max-height:900px){
+header{padding:9px 0}.hero{padding:12px 0}.goals{margin:7px 0 12px}.goal{padding:10px}
+.panel{padding:13px}.action{margin-top:9px}.note{margin:9px 0}.tools{margin:8px 0 5px}.person{padding:5px 8px}
+#roster{max-height:clamp(140px,calc(100vh - 595px),288px)}
+.bottom{padding:10px 15px;margin:10px 0;bottom:6px}.bottom .tools{margin:0}.bottom .tags:not(:empty){margin-top:6px}
+}
+@media(max-height:760px) and (min-width:781px){
+header{padding:5px 0}.hero{padding:7px 0}.hero p{margin:0}h1{font-size:21px}h2{font-size:16px}
+.line{padding:5px 0}.goal{padding:8px}.goals{margin:5px 0 10px}.note{padding:8px}.bottom{margin-top:8px}
+}
+</style>
+<main class="wrap">
+<header><strong class="logo"><b>◈</b>GameGod</strong><small>／　游戏库　／　角斗士公会经理</small><span class="badge">交互演示 · 不连接游戏</span></header>
+<div class="row hero"><div><h1>角斗士公会经理</h1><p>暮星公会　·　示例档 01　·　6 名角斗士</p></div><button id="reset">重置演示</button></div>
+<h2>想先改善什么？</h2>
+<div class="goals" id="goals"></div>
+<div class="grid">
+<section class="panel">
+<div class="row"><h2>公会成员</h2><small id="count"></small></div>
+<div class="tools"><input id="search" aria-label="搜索成员" type="search" placeholder="姓名、职业、定位"><select id="filter" aria-label="筛选成员"><option value="">全部成员</option><option>适合方案</option><option>可调整</option><option>前排</option><option>输出</option><option>支援</option></select></div>
+<div id="roster"></div>
+<div class="row action"><button id="all">选择当前结果中适合的人</button><button class="quiet" id="clearFilters">清除筛选</button></div>
+</section>
+<section class="panel" id="detail" tabindex="-1"></section>
+</div>
+<div class="bottom"><p role="status" id="status"></p><div class="row"><div><b id="summary"></b><p id="hiddenCount"></p></div><div class="tools"><button class="quiet" id="undo" hidden>撤销上次演示</button><button id="clear">清空草稿</button><button class="accent" id="preview">预览修改</button></div></div><div class="tags" id="tags"></div></div>
+<footer><small>所有人物、数值、装备与规则均为交互示例。刷新页面即可还原，全程不会读取或修改真实存档。</small></footer>
+</main>
+<dialog id="confirm" aria-labelledby="dialogTitle">
+<h2 id="dialogTitle">确认本次演示</h2><p>只应用已勾选的变化。原装备退回示例仓库，不会挪用他人的装备。</p>
+<div id="review"></div><div class="row action"><button id="cancel" autofocus>返回调整</button><button class="accent" id="apply">模拟应用</button></div>
+</dialog>
+<script>
+const $=id=>document.getElementById(id)
+const plans=[
+ ['补强前排','增强承伤，保护后排','前排','耐力',85,'守卫之盾','让前排在集火下站得更久。换盾后会失去原副手的加成。','M12 2 3 6v6q0 6 9 10 9-4 9-10V6Zm0 5v10m-4-6h8'],
+ ['提升输出','优先集火，缩短战斗','输出','精准',90,'猎鹰护腕','提高稳定命中的能力。换下旧护腕会牺牲它的防御效果。','M3 21 21 3m-9 0h9v9M4 14v6h6M8 10v6h6'],
+ ['稳住续航','持续支援，减少减员','支援','专注',80,'晨光护符','优先改善持续支援能力。护符偏向续航，放弃部分爆发。','M12 2v20M2 12h20M5 5l14 14M5 19 19 5']
+]
+const initial=[
+ ['伊岚','盾卫',0,24,61,'旧圆盾'],['索恩','重甲卫士',0,21,68,'铁盾'],['莱娅','弓手',1,28,76,'轻皮护腕'],['璃恩','医师',2,22,70,'铜护符'],['伊岚','游侠',1,19,59,'布护腕'],['赫克','先锋',0,26,71,'骨盾',true]
+]
+let people,goal,focus,drafts,undo
+const nameOf=i=>people[i][0]+' · '+people[i][1]
+const icon=i=>'<span class="initial '+['front','','support'][people[i][2]]+'">'+people[i][0][0]+'</span>'
+const announce=s=>$('status').textContent=s
+const suitable=i=>people[i][2]===goal&&!people[i][6]
+function visible(i){
+ const a=people[i],f=$('filter').value,role=plans[a[2]][2]
+ return (nameOf(i)+role).includes($('search').value.trim())&&(!f||f===role||(f==='可调整'&&!a[6])||(f==='适合方案'&&suitable(i)))
+}
+function changes(i,d){
+ const a=people[i],p=plans[a[2]],res=[]
+ if(d.stat!==null&&d.stat!==a[4])res.push(p[3]+'　'+a[4]+' → '+d.stat)
+ if(d.gear&&p[5]!==a[5])res.push('装备　'+a[5]+' → '+p[5])
+ return res
+}
+function store(i,d){
+ if(changes(i,d).length)drafts.set(i,d)
+ else drafts.delete(i)
+}
+function suggest(i){
+ const a=people[i],p=plans[a[2]]
+ if(!suitable(i)||drafts.has(i))return
+ store(i,{stat:Math.max(a[4],p[4]),gear:a[5]!==p[5]})
+}
+function renderList(){
+ const ids=people.map((_,i)=>i).filter(visible)
+ $('count').textContent='显示 '+ids.length+' / '+people.length+' 人'
+ $('roster').innerHTML=ids.map(i=>{
+  const a=people[i],label=a[6]?'战斗中':drafts.has(i)?'已选':suitable(i)?'适合方案':'其他定位'
+  return '<button class="person" data-id="'+i+'" aria-pressed="'+(i===focus)+'">'+icon(i)+'<span><b>'+a[0]+'</b><br><small>'+a[1]+' · 等级 '+a[3]+'</small></span><span class="right '+(a[6]?'warn':suitable(i)||drafts.has(i)?'good':'')+'">'+label+'</span></button>'
+ }).join('')||'<p class="note">没有匹配的成员。可以清除筛选，已选人员会保留。</p>'
+ $('all').disabled=!ids.some(i=>suitable(i)&&!drafts.has(i)&&changes(i,{stat:Math.max(people[i][4],plans[goal][4]),gear:true}).length)
+}
+function renderDetail(){
+ if(!people.some((_,i)=>visible(i))){$('detail').innerHTML='<p>请调整筛选条件后选择成员。</p>';return}
+ const a=people[focus],p=plans[a[2]],d=drafts.get(focus),ok=suitable(focus)
+ const reason=a[6]?'正在战斗，回到公会后才可调整。':'这名成员适合「'+p[0]+'」，可切换方案查看。'
+ $('detail').innerHTML='<div class="row"><div class="identity">'+icon(focus)+'<div><h2>'+nameOf(focus)+'</h2><small>等级 '+a[3]+' · '+p[2]+'</small></div></div><span class="'+(ok?'good':'warn')+'">'+(ok?'适合当前方案':a[6]?'战斗中':'定位不同')+'</span></div>'+
+ '<div class="note">'+(ok?p[6]:reason)+'</div>'+
+ (ok?'<div class="line"><label><input id="stat" type="checkbox" '+(d?.stat!=null?'checked':'')+'>'+p[3]+'　'+a[4]+' →</label><div><input id="value" type="number" min="1" max="100" aria-label="目标'+p[3]+'" value="'+(d?.stat??Math.max(a[4],p[4]))+'"> <small>/ 100</small></div></div>'+
+ '<div class="line"><label><input type="checkbox" id="gear" '+(a[5]===p[5]?'disabled':d?.gear?'checked':'')+'>装备</label><span>'+a[5]+(a[5]===p[5]?' · 已装备':' → '+p[5])+'</span></div>'+
+ '<p style="margin-top:10px">勾选要改的项目，或直接输入目标值。没有变化的项目会自动忽略。</p><div class="row action"><button id="pick">'+(d?'撤回此人修改':'选用推荐方案')+'</button><small>仅修改已选项目</small></div>':
+ '<p>当前装备　'+a[5]+'　·　'+p[3]+' '+a[4]+'</p>'+(a[6]?'':'<button class="action" id="switchPlan">切换到'+p[0]+'</button>'))
+ if(!ok){if($('switchPlan'))$('switchPlan').onclick=()=>setGoal(a[2],focus);return}
+ const upToDate=a[4]>=p[4]&&a[5]===p[5]
+ if(upToDate&&!d){$('pick').disabled=true;$('pick').textContent='已达到推荐目标'}
+ function edit(){
+  const selected=$('stat').checked
+  if(selected&&(!$('value').checkValidity()||!$('value').value)){
+   announce('请输入 1 到 100 的整数。修正后即可预览。')
+   $('preview').disabled=true
+   return
+  }
+  store(focus,{stat:selected?Number($('value').value):null,gear:$('gear').checked})
+  announce('')
+  $('pick').disabled=upToDate&&!drafts.has(focus)
+  $('pick').textContent=drafts.has(focus)?'撤回此人修改':upToDate?'已达到推荐目标':'选用推荐方案'
+  renderList();renderBar()
+ }
+ $('stat').onchange=edit;$('gear').onchange=edit
+ $('value').oninput=()=>{$('stat').checked=true;edit()}
+ $('value').onblur=()=>{if(!$('value').checkValidity()||!$('value').value){$('value').value=drafts.get(focus)?.stat??Math.max(a[4],p[4]);$('stat').checked=drafts.get(focus)?.stat!=null;renderBar();announce('无效数值已还原，其他选择保留。')}}
+ $('pick').onclick=()=>{if(drafts.has(focus))drafts.delete(focus);else suggest(focus);render()}
+}
+function renderBar(){
+ const ids=[...drafts.keys()],count=ids.reduce((n,i)=>n+changes(i,drafts.get(i)).length,0)
+ const hidden=ids.filter(i=>!visible(i)).length
+ $('summary').textContent='已选 '+ids.length+' 人 · '+count+' 项修改'
+ $('hiddenCount').textContent=hidden?'其中 '+hidden+' 人在筛选范围外，预览包含所有已选成员。':'仅在页面内模拟，随时可以撤销。'
+ $('tags').innerHTML=ids.map(i=>'<button data-remove="'+i+'" aria-label="移除'+nameOf(i)+'">'+nameOf(i)+'　×</button>').join('')
+ $('undo').hidden=!undo;$('undo').disabled=!!count
+ $('clear').disabled=$('preview').disabled=!count
+}
+function render(){
+ $('goals').innerHTML=plans.map((p,i)=>'<button class="goal" data-goal="'+i+'" aria-pressed="'+(goal===i)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+p[7]+'"/></svg><span><b>'+p[0]+'</b><small>'+p[1]+'</small></span></button>').join('')
+ renderList();renderDetail();renderBar()
+}
+function setGoal(i,id){
+ goal=i;focus=id??people.findIndex((_,j)=>suitable(j));$('search').value='';$('filter').value=''
+ announce('切换方案后已选修改会保留。');render()
+}
+$('goals').onclick=e=>{const b=e.target.closest('button');if(b)setGoal(+b.dataset.goal)}
+$('roster').onclick=e=>{const b=e.target.closest('button');if(b){focus=+b.dataset.id;announce('');render();$('detail').focus({preventScroll:innerWidth>780})}}
+$('tags').onclick=e=>{if(e.target.dataset.remove!=null){drafts.delete(+e.target.dataset.remove);render()}}
+function filterList(){
+ if(!visible(focus)){const next=people.findIndex((_,i)=>visible(i));if(next>=0)focus=next}
+ renderList();renderDetail();renderBar()
+
+}
+$('search').oninput=$('filter').onchange=filterList
+$('clearFilters').onclick=()=>{$('filter').value='';$('search').value='';filterList()}
+$('all').onclick=()=>{people.forEach((_,i)=>{if(visible(i))suggest(i)});announce('已保留手动设置，自动跳过战斗中和定位不同的成员。');render()}
+$('clear').onclick=()=>{drafts.clear();announce('草稿已清空。');render()}
+$('preview').onclick=()=>{
+ $('review').innerHTML=[...drafts].map(([i,d])=>'<article><h3>'+nameOf(i)+'</h3><p>'+changes(i,d).join('</p><p>')+'</p></article>').join('')
+ $('apply').textContent='模拟应用到 '+drafts.size+' 人';$('confirm').showModal()
+}
+$('cancel').onclick=()=>$('confirm').close()
+$('apply').onclick=()=>{
+ undo=people.map(a=>a.slice())
+ for(const [i,d] of drafts){if(d.stat!==null)people[i][4]=d.stat;if(d.gear)people[i][5]=plans[people[i][2]][5]}
+ announce('演示完成，已更新 '+drafts.size+' 人。可撤销上次演示。');drafts.clear();$('confirm').close();render()
+}
+$('undo').onclick=()=>{people=undo;undo=null;announce('已恢复上一次演示前的数值和装备。');render()}
+function reset(){people=initial.map(a=>a.slice());drafts=new Map();goal=focus=0;undo=null;$('filter').value='';$('search').value='';announce('');render()}
+$('reset').onclick=reset
+reset()
+</script>
+</html>

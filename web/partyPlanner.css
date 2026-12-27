@@ -1,0 +1,44 @@
+.partyPlanner,.partyCard,.partyMember,.partyConfirm { overflow-wrap:anywhere; min-width:0 }
+.partyPlanner p,.partyMember p,.partyConfirm p { color:#adb8c9; line-height:1.65; font-size:13px }
+.partyFlex { display:flex; align-items:center; flex-wrap:wrap; gap:8px }
+.partyFlex small,.partyButtons small,.partyCard li small,.partyConfirm small { color:#9caabf; line-height:1.6; font-size:12px; display:block }
+.partySizes { margin:16px 0 10px; gap:5px }
+.partySizes button { color:#bdc6d2; padding:8px 15px; background:#14171e; border:1px solid #393e49; font-size:13px; border-radius:8px }
+.partySizes button[aria-pressed=true] { background:#173632; border-color:#437869; color:var(--mint) }
+.partySizes small { margin-left:6px }
+.partyGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px; margin:16px 0 0 }
+.partyCard { display:flex; flex-direction:column; background:#12161d; border:1px solid #323a49; border-radius:12px; padding:15px; font-size:14px }
+.partyCard>.partyFlex,.partyAll { justify-content:space-between }
+.partyCard h3 { font-size:17px; margin:7px 0 4px }
+.partyCard>.partyFlex b { font-size:13px; color:#a8b9d0 }
+.partyStatus { display:inline-flex; gap:5px; align-items:center; background:#203633; padding:3px 7px; color:var(--mint); border-radius:5px; font-size:12px }
+.partyCurrent { margin:10px 0 6px; font-size:12px }
+.partyCurrent summary { color:#a8c8fc; cursor:pointer; display:flex; align-items:center; gap:4px }
+.partyCurrent[open] svg { transform:rotate(180deg) }
+.partyCard ol { padding:0; margin:4px 0 13px; list-style:none }
+.partyCard li { display:grid; grid-template-columns:22px minmax(0,1fr) auto; gap:8px; padding:10px 0; font-size:13px; align-items:center; border-top:1px solid #292e38 }
+.partyCard li>span { border-radius:7px; background:#262f3b; width:22px; height:23px; line-height:23px; text-align:center; color:#b1c7e3; font-size:12px }
+.partyCard li>small { color:var(--mint); text-align:right }
+.partyCard li>small span { display:block; color:#abb7ce }
+.partyCard li[data-gap=true]>span { color:#f3c980; background:#3c3123 }
+.partyPlanner .partyWarn,.partyCard li .partyWarn { color:#ffc17b }
+.partyButtons { margin-top:auto; display:grid; gap:6px }
+.partyPlanner .partyButtons button,.partyMember .secondary { font-size:13px; min-height:35px; padding-inline:11px; border-radius:8px }
+.partyAll { margin-top:14px; padding:15px; border-radius:10px; background:#192d2c; font-size:14px }
+.partyAll .partyButtons { margin-top:0 }
+.partyFilter { margin-top:14px }
+.partyMember .partyFlex { margin:10px 0 }
+.partyMember details { margin-top:6px }
+.partyMember details summary { font-size:12px }
+.partyFilter input { width:min(100%,250px); padding:9px; font-size:13px }
+.perfectRoster .partyFlex select { max-width:100%; width:auto; font-size:13px; padding-right:16px }
+.partyConfirm { width:min(92vw,540px); max-height:88dvh; overflow:auto }
+.partyPreview { overflow:auto; max-height:44vh; padding:2px 10px 2px 0 }
+.partyPreview div { padding:9px 0; display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between; font-size:13px; border-top:1px solid #353946 }
+.partyPreview span { color:var(--mint) }
+.partyPreview small { width:100% }
+.partyConfirm .perfectDialogActions { position:sticky; bottom:-26px; margin-top:12px; padding:12px 0; background:var(--surface) }
+@media (max-width:600px) { .partyGrid { grid-template-columns:minmax(0,1fr) } .partySizes small { margin-left:0 } }
+
+@media (min-width:900px) { .partyGuide { min-height:3.3em } }
+.partyConfirm .partyWarn { color:#ffc17b }

@@ -111,3 +111,24 @@ test('selecting multiple builds checks the updated roster and never repeats a re
   assert.equal(result.failedIndex, 2)
   assert.deepEqual(calls, ['105', '301'])
 })
+
+test('a three-party plan needs a current roster and an explicitly offered action, and submits once', async () => {
+  const { initial, calls } = setup()
+  const adapter = pathOfIdle('unused')
+  const fill = { row: 'squad/-1/5/current', action: 'perfect.fill', values: {} }
+  initial.rows = [{
+    id: fill.row, title: '三支队伍', detail: '缺 6 人', value: '',
+    actions: [{ id: fill.action, label: '按方案补齐', fields: [] }],
+  }]
+  adapter.request = async (_, edit) => {
+    calls.push(edit!)
+    return { ...initial, rows: [] }
+  }
+  const submit = (...edits: Change[]) => applyBatch({ token, edits }, adapter, 'perfect', initial)
+  for (const invalid of [[{ ...fill, row: 'squad/-1/5/previous' }], [{ ...fill, action: 'perfect.recruit' }], [fill, fill]]) {
+    assert.equal((await submit(...invalid)).completed, 0)
+  }
+  assert.equal(calls.length, 0)
+  assert.equal((await submit(fill)).completed, 1)
+  assert.equal(calls.length, 1)
+})

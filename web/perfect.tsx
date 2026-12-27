@@ -1,8 +1,9 @@
 import { CheckCircle2, Crosshair, Flame, LoaderCircle, Search, ShieldPlus, Sparkles, UserPlus, Users, Zap } from 'lucide-react'
-import { useRef, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { Change, Row } from '../shared/model'
 import type { Editor } from './editing'
 import './perfect.css'
+import { PartyPlanner } from './partyPlanner'
 
 const jobs = [
   { icon: Flame, color: 'damage' },
@@ -11,12 +12,6 @@ const jobs = [
   { icon: Sparkles, color: 'xp' },
   { icon: Crosshair, color: 'damage' },
   { icon: ShieldPlus, color: 'loot' },
-]
-
-const teams = [
-  { name: 'A 队', focus: '物理续航', lineup: ['血液沸腾战士', '穿透猎人', '图腾祭司'] },
-  { name: 'B 队', focus: '闪电爆发', lineup: ['天罚神官', '闪电法师', '图腾祭司'] },
-  { name: 'C 队', focus: '召唤削弱', lineup: ['霜狼猎人', '巨弩佣兵', '图腾祭司'] },
 ]
 
 const addAction = (row?: Row) =>
@@ -29,7 +24,6 @@ export function PerfectMercenaries({ editor, notice }: { editor: Editor; notice:
   const [search, setSearch] = useState('')
   const [job, setJob] = useState('')
   const [selected, setSelected] = useState<string[]>([])
-  const confirm = useRef<HTMLDialogElement>(null)
   const rows = new Map(editor.rows.map((row) => [row.id, row]))
   const teamsRow = rows.get('teams')
   const resume = rows.get('continue')
@@ -43,14 +37,12 @@ export function PerfectMercenaries({ editor, notice }: { editor: Editor; notice:
   const selectedRows = catalog.filter((row) => selected.includes(row.id))
   const slots = teamsRow?.value.match(/空位\s*(\d+)/)?.[1]
   const available = slots === undefined ? Infinity : Number(slots)
-  const canAddTeams = !!addAction(teamsRow) && available >= 9
   const canAddBatch = selectedRows.length > 0 && selectedRows.length <= available &&
     selectedRows.every((row) => addAction(row))
 
   async function add(entries: Row[], source: string) {
     if (editor.busy || !entries.length || entries.some((row) => !addAction(row))) return
-    const required = source === 'teams' ? 9 : entries.length
-    if (required > available) return
+    if (entries.length > available) return
     setActiveRow(source)
     const changes = entries.map(addChange)
     const outcome = await editor.submit(changes)
@@ -69,7 +61,7 @@ export function PerfectMercenaries({ editor, notice }: { editor: Editor; notice:
 
   return (
     <div className="perfect">
-      {!rows.has(activeRow) && activeRow !== 'batch' && feedback(activeRow)}
+      {!rows.has(activeRow) && activeRow !== 'formation' && activeRow !== 'batch' && feedback(activeRow)}
       {!rows.size && <div className="empty"><Users />进入游戏存档后可添加终局佣兵。</div>}
       {resume && (
         <section className="perfectTeams">
@@ -85,60 +77,11 @@ export function PerfectMercenaries({ editor, notice }: { editor: Editor; notice:
         </section>
       )}
       {teamsRow && (
-        <section className="perfectTeams" aria-labelledby="perfect-teams">
-          <div className="perfectTeamsHeading">
-            <div className="tile speed"><Users size={21} /></div>
-            <div>
-              <h2 id="perfect-teams">{teamsRow.title}</h2>
-              <p>阵容按前排到后排排列</p>
-            </div>
-            {teamsRow.value && <span className="perfectCapacity">{teamsRow.value}</span>}
-          </div>
-          <div className="perfectLineups">
-            {teams.map((team) => (
-              <div className="perfectLineup" key={team.name}>
-                <h3>{team.name} <span>{team.focus}</span></h3>
-                <ol>
-                  {team.lineup.map((member) => <li key={member}>{member}</li>)}
-                </ol>
-              </div>
-            ))}
-          </div>
-          <div className="perfectTeamFooter">
-            <p>{available === 0 && roster.length === 9 ? '当前 9 个出战位置均已安排。再次组建需另有 9 个空位。' : teamsRow.detail}</p>
-            <button type="button" className="primary" disabled={editor.busy || !canAddTeams} onClick={() => confirm.current?.showModal()}>
-              {editor.busy && activeRow === 'teams' ? <LoaderCircle className="spin" size={17} /> : <Users size={17} />}
-              {editor.busy && activeRow === 'teams' ? '正在组建…' : '组建三支队伍'}
-            </button>
-          </div>
-          {feedback(teamsRow.id)}
-          <dialog className="perfectDialog" ref={confirm} aria-labelledby="perfect-confirm" aria-describedby="perfect-confirm-detail">
-            <h2 id="perfect-confirm">组建三支终局队</h2>
-            <p id="perfect-confirm-detail">将新增 9 名佣兵并替换三支队伍的出战阵容。现有佣兵会保留在名册中。</p>
-            <div className="perfectDialogActions">
-              <form method="dialog">
-                <button type="submit" className="secondary" autoFocus>取消</button>
-              </form>
-              <button type="button" className="primary" disabled={editor.busy || !canAddTeams} onClick={() => {
-                confirm.current?.close()
-                void add([teamsRow], 'teams')
-              }}>确认组建</button>
-            </div>
-          </dialog>
-        </section>
-      )}
-      {!!roster.length && (
-        <section className="perfectRoster">
-          <details>
-            <summary>当前出战 · {roster.length} 人　查看实装与天赋</summary>
-            {roster.map((member) => (
-              <article key={member.id}>
-                <h3>{String.fromCharCode(65 + Number(member.id.split('/')[1]))} 队 · {member.title}</h3>
-                <div>{member.detail}</div><p>{member.value}</p>
-              </article>
-            ))}
-          </details>
-        </section>
+        <PartyPlanner editor={editor} capacity={teamsRow.value} members={roster}
+          feedback={feedback('formation')} onSubmit={(change) => {
+            setActiveRow('formation')
+            return editor.submit([change])
+          }} />
       )}
       {!!catalog.length && (
         <section aria-labelledby="perfect-catalog">
