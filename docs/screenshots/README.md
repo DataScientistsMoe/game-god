@@ -27,3 +27,15 @@ The new panels were captured in each GameGod locale. The game icons come from th
 | [Terraria](https://store.steampowered.com/app/105600/) | [职业](terra-zh.png) | [Kits](terra-en.png) |
 | [News Tower](https://store.steampowered.com/app/1649950/) | [员工](news-zh.png) | [Staff](news-en.png) |
 | [Stardew Valley](https://store.steampowered.com/app/413150/) | [快捷操作](farm-actions-zh.png) | [Actions](farm-actions-en.png) |
+
+## 2.10.0 · 2026-12-27
+
+中英文面板均在本地打包界面、隔离测试档中单独拍摄。图标来自 Steam 本地游戏库。游戏实测画面使用测试档，英文版不含中文界面。带有数量的图片展示测试方案，实际起始值取决于玩家的存档。
+
+The panels were captured in each language against isolated test saves. Steam library icons identify each game. Screenshots show example builds and in-game results.
+
+| Steam | 中文 | English | 游戏 / Gameplay |
+|---|---|---|---|
+| [Balatro](https://store.steampowered.com/app/2379780/) | [牌桌](balatro-zh.png) · [流派](balatro-build-zh.png) · [图鉴](balatro-progress-zh.png) | [Table](balatro-en.png) · [Builds](balatro-build-en.png) · [Collection](balatro-progress-en.png) | [11 cards](balatro-game.jpg) |
+| [Alliance](https://store.steampowered.com/app/2849080/) | [战斗](alliance-zh.png) · [编队](alliance-build-zh.png) · [进度](alliance-progress-zh.png) | [Battle](alliance-en.png) · [Lineups](alliance-build-en.png) · [Progress](alliance-progress-en.png) | [Twin dragons](alliance-game.jpg) |
+| [Vengeance](https://store.steampowered.com/app/1367550/) | [布防](vengeance-zh.png) · [编队](vengeance-build-zh.png) · [进度](vengeance-progress-zh.png) | [Defense](vengeance-en.png) · [Lineups](vengeance-build-en.png) · [Progress](vengeance-progress-en.png) | [五塔](vengeance-game.jpg) · [地图](vengeance-map-game.jpg) · [Veruk](vengeance-game-en.jpg) |

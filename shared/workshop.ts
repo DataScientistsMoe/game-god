@@ -7,11 +7,11 @@ export type Feature = {
 export type Section = {title:Pair; fields:Feature[]}
 export type Kit = {name:Pair; description:Pair; edits:Values}
 export type Workshop = {
-  id:string; build:string; folder:string; name:Pair; start:Pair
+  plan?:boolean; id:string; build:string; folder:string; name:Pair; start:Pair
   kits:Kit[]; groups:Section[]
 }
 export type Session = {
-  key:string; online:boolean; ready:boolean; active:Values; stats:Values
+  slots?:Record<string,string>; target?:number; key:string; online:boolean; ready:boolean; active:Values; stats:Values
   launchable:boolean; reason?:string; saved?:Values; lastBackup?:string
 }
 const flag=(key:string,zh:string,en:string,once=false,tip?:Pair):Feature=>({key,title:[zh,en],kind:once?'once':'toggle',max:1,initial:1,tip})
@@ -19,7 +19,7 @@ const num=(key:string,zh:string,en:string,max:number,initial:number,rate=false,t
 const group=(a:string,b:string,...fields:Feature[]):Section=>({title:[a,b],fields})
 const kit=(a:string,b:string,c:string,d:string,edits:Values):Kit=>({name:[a,b],description:[c,d],edits})
 const hades:Workshop={
- id:'1145360',build:'10929685',folder:'Hades',name:['哈迪斯','Hades'],
+ id:'1145360',plan:true,build:'10929685',folder:'Hades',name:['哈迪斯','Hades'],
  start:['退出游戏，保存启动方案，再启动模组版。只载入打算修改的槽位。进房时生效，重开前可清空。','Quit first. Save the loadout and launch with mods. Load only the intended slot. Effects apply on room entry. Clear before relaunching.'],
  kits:[
   kit('雷霆连击','Storm flurry','双拳或弩炮 · 宙斯普攻、暴击特攻与反弹冲刺。','Fists or rail · Lightning on attack, critical special and deflecting dash.',{storm:1,damage:2}),
@@ -60,7 +60,52 @@ const news:Workshop={
  group('员工与招聘','Staff & hiring',flag('focus','保持专注','Stay focused'),flag('food','保持饱足','Full nutrition'),flag('toilet','满足如厕需求','Toilet satisfaction'),flag('comfort','保持舒适','Comfort'),num('xp','技能经验倍率','Skill XP multiplier',20,2,true),flag('reroll','补充应聘刷新次数','Refill applicant rerolls'),flag('train','全员已学技能进阶','Max learned staff skills',true)),
  group('采编与设备','Production',flag('items','补满现有物料','Refill supplies'),flag('durability','设备耐久','Maintain equipment'),flag('lit','工位照明','Light workstations'),flag('instant','即时采访','Instant reporting'),num('newsTime','采访耗时 %','Reporting time %',100,25,true),num('speed','工序速度倍率','Production speed',20,3,true)),
  group('进度解锁','Progress',flag('build','开放建造目录','Unlock build catalog',true),flag('map','开放地图区域','Unlock map districts',true),flag('upgrades','开放地图升级','Unlock map upgrades',true))]}
-export const workshops: Record<string,Workshop>=Object.fromEntries([hades,terraria,news].map(game=>[game.id,game]))
+const balatro:Workshop={
+ id:'2379780',build:'17459173',folder:'Balatro',name:['小丑牌','Balatro'],plan:true,
+ start:['保存后启动模组版。进入可出牌阶段时补给，流派每局只发一次。切换档案前退出并清空方案。','Save, then launch with mods. Supplies arrive when you can play a hand. Builds deal once per run. Quit and clear before switching profiles.'],
+ kits:[
+ kit('王者留手','Kings in hand','蓝图复制男爵，默剧演员重触发。留 K 打高牌。','Blueprint copies Baron. Mime retriggers Kings held while playing High Card.',{kings:1,size:11,slots:8}),
+ kit('小牌成长','Little giants','蓝图复制斐波那契，配合烂脱口秀演员和小小丑反复打 2。','Copy Fibonacci with Blueprint. Hack retriggers 2s to grow Wee Joker.',{twos:1,slots:9,discards:1}),
+ kit('顺同花','Easy straights','四指、捷径和模糊小丑，放宽顺子与同花条件。','Four Fingers, Shortcut and Smeared Joker make straights and flushes easier.',{flush:1,slots:8,size:10}),
+ kit('慢慢选牌','Take your time','仅补出牌和弃牌，不改卡组、图鉴或筹码。','Refill hands and discards without changing your deck, collection or chips.',{hands:1,discards:1})],
+ groups:[
+ group('牌桌','Table',flag('hands','无限出牌','Unlimited hands'),flag('discards','无限弃牌','Unlimited discards'),num('money','资金保底','Cash floor',999999,500,true),flag('free','商店免费刷新','Free shop rerolls'),num('size','手牌上限保底','Minimum hand size',20,11,true),num('slots','小丑槽位保底','Minimum Joker slots',20,8,true),num('pockets','消耗牌槽位保底','Minimum consumable slots',12,5,true),num('blind','目标分数降至 %','Blind target %',100,50,true)),
+ group('流派与成长','Builds & growth',flag('kings','王者留手','Kings in hand',true),flag('twos','小牌成长','Little giants',true),flag('flush','顺同花','Easy straights',true),num('levels','全部牌型等级保底','Minimum hand level',100,10,true),flag('foil','新发小丑带多彩','Polychrome build Jokers',true,['仅限本次流派新增的卡。','Only newly dealt build cards.'])),
+ group('图鉴解锁','Collection',flag('collection','全部图鉴与牌组','Unlock all collections & decks',true,['沿用游戏全解锁标记，此档将停用成就。进入牌局后生效。','Uses the game’s Unlock All flag. Disables achievements on this profile. Applies during a run.']))]}
+const alliance:Workshop={
+ id:'2849080',build:'22337238',folder:'Alliance',name:['王国保卫战 5：联盟','Kingdom Rush 5: Alliance TD'],plan:true,
+ start:['保存后启动模组版。战斗辅助适用于本次启动，进度仅写入指定的已有槽位。','Save and launch with mods. Battle assists last for this session. Progress targets only the selected existing slot.'],
+ kits:[
+ kit('双龙守线','Twin dragon defense','推荐光龙与宝石龙，频繁释放大招，前线持续恢复。','Try Lumenir and Kosmyr. Reuse powers and keep your front line healthy.',{powers:1,heal:1,gold:1800}),
+ kit('箭塔速推','Fast siege','推荐维斯珀搭配蕾琳，前排拦截，箭塔集火。','Pair Vesper with Raelyn. Hold lanes while archers focus weakened enemies.',{gold:2600,fragile:4,speed:2}),
+ kit('无漏练习','No leaks','保住生命和金币，自由试塔，不改地图进度。','Protect lives and refill gold while testing towers. No map edits.',{hearts:1,gold:5000})],
+ groups:[
+ group('战斗','Battle',num('gold','金币保底','Gold floor',999999,3000,true),flag('hearts','锁定初始生命','Protect starting lives'),flag('powers','立即刷新主动技能','Refresh active powers'),flag('heal','英雄与士兵回血','Heal heroes & soldiers'),num('fragile','普通敌人生命除数','Regular enemy HP divisor',100,4,true),flag('one','普通敌人仅剩 1 血','Regular enemies at 1 HP'),num('speed','战斗速度倍率','Battle speed',3,2,true)),
+ group('一键编队','Lineups',
+ flag('wall','双龙守线','Twin dragons',true,['光龙与宝石龙 · 树灵、幽魂、奥术、射线与弩炮。含主线三星和满级英雄。','Lumenir & Kosmyr · Emissary, Ghost, Arcane, Channeler & Ballista. Includes campaign stars and max heroes.']),
+ flag('siege','王国先锋','Royal vanguard',true,['维斯珀与蕾琳 · 圣骑士挡路，射手、奥术、弩炮和喷火塔输出。含主线三星和满级英雄。','Vesper & Raelyn · Paladins, Archers, Arcane, Ballista & Flamespitter. Includes campaign stars and max heroes.'])),
+ group('补给','Supplies',num('gems','宝石保底','Gem floor',999999,10000),num('stock','已有道具数量保底','Minimum stock per item',999,30)),
+ group('进度解锁','Progress',flag('campaign','主线 16 关三星','Three stars on 16 campaign stages',true),flag('trials','主线英雄与钢铁挑战','Campaign Heroic & Iron',true),flag('heroes','现有英雄满级满技能','Max roster levels & skills',true),flag('tree','主线升级搭配','Campaign upgrade build',true,['含主线三星，保留援军互斥分支。','Includes campaign stars. Keeps a single reinforcement path.']))]}
+const vengeance:Workshop={
+ id:'1367550',build:'22944017',folder:'Vengeance',name:['王国保卫战：复仇','Kingdom Rush Vengeance'],plan:true,
+ start:['退出游戏后保存。战斗设置下次启动生效，指定槽位的进度会在确认时立即备份并写入。','Quit before saving. Battle settings apply at launch. Reviewed slot changes are backed up and written immediately.'],
+ kits:[
+ kit('兽人铁壁','Orc bulwark','维鲁克与兽人兵营扛线，增援补位。','Veruk and Orc Warriors hold the line with frequent reinforcements.',{guard:1,powers:1,gold:2000}),
+ kit('弓塔速攻','Archer rush','阿斯拉搭配暗影弓手，配合增伤与击杀赏金。','Asra and Shadow Archers pair with higher damage and bounties.',{damage:4,bounty:3,tempo:2}),
+ kit('自由建造','Free building','高额初始资金和低造价，方便对比塔位与组合。','Experiment with tower positions using a large budget and cheap construction.',{gold:99999,cheap:1,hearts:1}),
+ kit('英雄训练','Hero training','快速获得经验，提高友方生命，不更改通关记录。','Boost XP and ally health without editing completed stages.',{xp:20,guard:1})],
+ groups:[
+ group('布防','Defense',num('gold','开局金币保底','Minimum starting gold',999999,5000,true),num('bounty','击杀金币倍率','Bounty multiplier',100,5,true),flag('cheap','建塔与升级 1 金','Build & upgrade for 1 gold'),flag('hearts','常规漏怪不扣心','No hearts lost to normal leaks'),flag('powers','增援与灵魂冲击快速冷却','Fast reinforcements & Soul Impact'),num('tempo','刷怪间隔除数','Wave interval divisor',4,2,true)),
+ group('战力','Combat',flag('guard','英雄与士兵高生命','High hero & soldier HP'),num('damage','塔与友军伤害倍率','Tower & ally damage',100,5,true),flag('one','普通敌人 1 血','Regular enemies at 1 HP'),num('xp','英雄技能经验倍率','Hero skill XP multiplier',100,10,true),flag('points','技能与科技免点数','Free skills & upgrades')),
+ group('一键编队','Lineups',
+ flag('wall','兽人铁壁','Orc bulwark',true,['维鲁克 · 兽人、黑骑士、暗影弓手、炼狱法师和火箭。含基础战役三星、解锁塔与满级英雄。','Veruk · Orcs, Dark Knights, Archers, Infernal Mage & Rockets. Includes base campaign stars, towers and max heroes.']),
+ flag('siege','暗影猎场','Shadow hunt',true,['阿斯拉 · 暗影弓手、掷骨者、陵墓、火箭和黑骑士。含基础战役三星、解锁塔与满级英雄。','Asra · Shadow Archers, Bone Flingers, Mausoleum, Rockets & Dark Knights. Includes base campaign stars, towers and max heroes.'])),
+ group('存档补给','Save supplies',num('gems','宝石保底','Gem floor',999999,10000),num('stock','全部道具数量保底','Minimum stock per item',999,30)),
+ group('进度解锁','Progress',flag('campaign','基础战役三星','Base campaign three stars',true),flag('trials','英雄与钢铁挑战','Heroic & Iron challenges',true),flag('heroes','基础英雄满级满技能','Max base heroes & skills',true),flag('towers','基础防御塔与战役三星','Base towers & campaign stars',true),flag('tree','点亮科技树','Activate upgrades',true),flag('expert','开放不可能难度','Enable Impossible difficulty',true))]}
+export const buildsExclusive=['kings','twos','flush']
+export const slotFields=['wall','siege','campaign','trials','heroes','tree','gems','stock','towers','expert']
+export const needsSlot=(g:Workshop,v:Values)=>['Alliance','Vengeance'].includes(g.folder)&&slotFields.some(k=>v[k])
+export const workshops: Record<string,Workshop>=Object.fromEntries([hades,terraria,news,balatro,alliance,vengeance].map(game=>[game.id,game]))
 export function checkValues(game:Workshop,raw:unknown):Values{
  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Invalid settings')
  const allowed=new Map(game.groups.flatMap(g=>g.fields.map(f=>[f.key,f] as const)))
@@ -70,6 +115,14 @@ export function checkValues(game:Workshop,raw:unknown):Values{
   if(!f||!Number.isSafeInteger(v)||v<1||v>f.max)throw Error('Invalid option: '+k)
   result[k]=v
  }
+ if(buildsExclusive.filter(k=>result[k]).length>1 || (result.foil&&!buildsExclusive.some(k=>result[k])))throw Error('Choose one Joker build')
+ if(result.one && result.fragile)throw Error('Choose one enemy health rule')
+ if(result.wall&&result.siege)throw Error('Choose one lineup')
+ if(result.wall||result.siege){
+   result.campaign=result.heroes=1
+   if(game.folder==='Vengeance')result.towers=1
+ }
+ if(result.towers || result.trials || game.id==='2849080' && result.tree)result.campaign=1
  if(result.instant&&result.newsTime)throw Error('Choose one reporting speed')
  if(result.storm&&result.hunt)throw Error('Choose one boon build')
  if(result.count&&!result.item)throw Error('Choose an item first')

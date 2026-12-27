@@ -4,6 +4,16 @@
 
 ## 中文
 
+**2.10.0 · 2026-12-27**　《小丑牌》和两款《王国保卫战》需要与游戏大小相当的副本空间。退出原版，运行安装器，再从面板启动模组版。首次启动需要等待复制完成。战斗方案可以清空再保存，已写入存档的进度请用备份恢复。
+
+| 游戏 | 应恢复到的原目录 |
+|---|---|
+| 小丑牌 | `~/Library/Application Support/Balatro/` |
+| 联盟 | `~/Library/Application Support/kingdom_rush_alliance/` |
+| 复仇 | `~/Documents/Kingdom Rush Vengeance/` |
+
+启动时备份本地已有文件。《复仇》确认存档变更前也会备份，可能需要 macOS 的文稿目录访问权限。恢复时先退出游戏并等待云同步结束，保留当前进度副本，再从「本地备份」所示目录按原相对路径复制对应文件。没有本地存档时，请先在游戏内新建并退出。
+
 **2.9.0 · 2026-12-27**　《哈迪斯》《泰拉瑞亚》《新闻大厦》首次启动时，会在解压目录按 Steam 版本创建游戏副本。预留一份对应游戏的空间，保持 Steam 登录。游戏更新后版本不匹配会停止启动。
 
 这三款的存档仍由游戏管理。模组版会在启动前复制已有的本地存档，泰拉瑞亚和新闻大厦还会在应用前备份。展开面板下方的「本地备份」查看路径。恢复前退出游戏、等待云同步并另外保留当前存档。按相同相对路径从 `Backups/<游戏>/<时间>/` 复制对应文件回 `~/Library/Application Support/` 下的 `Supergiant Games/Hades`、`Terraria` 或 `com.Sparrow-Night.News-Tower`。备份不含未存盘的进度或仅存于云端的角色。
@@ -18,6 +28,16 @@
 [![GameGod 2.8.0 · Gladiator Guild Manager](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-window.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-window.jpg)
 
 ## English
+
+**2.10.0 · 2026-12-27**　Balatro and both Kingdom Rush games need space for a local game copy. Quit the originals, run setup and launch with mods. Allow time for the first copy. Clear and save to remove battle settings. Restore a backup for changes already written to a save.
+
+| Game | Original save folder |
+|---|---|
+| Balatro | `~/Library/Application Support/Balatro/` |
+| Alliance | `~/Library/Application Support/kingdom_rush_alliance/` |
+| Vengeance | `~/Documents/Kingdom Rush Vengeance/` |
+
+Existing local files are copied at launch. Vengeance also backs up before a slot edit and may require access to Documents. To restore, quit the game, wait for cloud sync, preserve the current files, then copy matching files from Local backup using their original relative paths. If no slot exists, create one in game and quit first.
 
 **2.9.0 · 2026-12-27**　Hades, Terraria and News Tower create local game copies by Steam build in the extracted folder on first launch. Allow space for another copy and sign in to Steam. An unrecognized build blocks launch.
 

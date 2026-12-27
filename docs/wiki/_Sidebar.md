@@ -1,5 +1,8 @@
-[GameGod · 2.9.0](https://github.com/DataScientistsMoe/game-god/wiki) · [Setup](https://github.com/DataScientistsMoe/game-god/wiki/Setup)
+[GameGod · 2.10.0](https://github.com/DataScientistsMoe/game-god/wiki) · [Setup](https://github.com/DataScientistsMoe/game-god/wiki/Setup)
 
+- [小丑牌 · Balatro](https://github.com/DataScientistsMoe/game-god/wiki/Balatro)
+- [王国保卫战 5：联盟 · Kingdom Rush 5: Alliance](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance)
+- [王国保卫战：复仇 · Kingdom Rush Vengeance](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance)
 - [哈迪斯 · Hades](https://github.com/DataScientistsMoe/game-god/wiki/Hades)
 - [泰拉瑞亚 · Terraria](https://github.com/DataScientistsMoe/game-god/wiki/Terraria)
 - [星露谷物语 · Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley)

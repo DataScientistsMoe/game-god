@@ -2,10 +2,13 @@
 
 [下载 Mac 版 / Download](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与恢复 / Setup](https://github.com/DataScientistsMoe/game-god/wiki/Setup) · [English](#english) · [GitHub](https://github.com/DataScientistsMoe/game-god)
 
-**2.9.0 · 2026-12-27**　点击图标或游戏名查看操作和存盘步骤。
+**2.10.0 · 2026-12-27**　点击图标或游戏名查看操作和存盘步骤。
 
 | 游戏 | 常用功能 |
 |:--|:--|
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/2379780.jpg" width="24" alt=""> 小丑牌](https://github.com/DataScientistsMoe/game-god/wiki/Balatro) | 出牌与弃牌 · 三套流派 |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/2849080.jpg" width="24" alt=""> 王国保卫战 5：联盟](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance) | 双英雄编队 · 五塔搭配 |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1367550.jpg" width="24" alt=""> 王国保卫战：复仇](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance) | 英雄与科技 · 波次节奏 |
 | [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1145360.jpg" width="24" alt=""> 哈迪斯](https://github.com/DataScientistsMoe/game-god/wiki/Hades) | 逃脱流派 · 圣镜与形态 |
 | [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/105600.jpg" width="24" alt=""> 泰拉瑞亚](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) | 四职业装备 · 地下勘探 |
 | [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/413150.jpg" width="24" alt=""> 星露谷物语](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) | 出行包 · 农场快捷操作 |
@@ -14,28 +17,27 @@
 | [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1043260.jpg" width="24" alt=""> 角斗士公会经理](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager) | 29 套流派 · 一键编队 |
 | [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/535930.jpg" width="24" alt=""> 双点医院](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital) | 科室补缺 · 培训与设备 |
 
-### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1145360.jpg" width="24" alt=""> 哈迪斯 · 雷霆连击，从第一个房间开始
+### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/2379780.jpg" width="24" alt=""> 小丑牌 · 出牌与弃牌 · 三套流派
 
-[![逃脱流派 · 圣镜与形态](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hades-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Hades)
+[![出牌与弃牌 · 三套流派](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/balatro-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Balatro)
 
-### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/105600.jpg" width="24" alt=""> 泰拉瑞亚 · 从一把铜镐，到天顶战士
+### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/2849080.jpg" width="24" alt=""> 王国保卫战 5：联盟 · 双英雄编队 · 五塔搭配
 
-[![四职业装备 · 地下勘探](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/terra-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Terraria)
+[![双英雄编队 · 五塔搭配](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/alliance-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance)
 
-### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/413150.jpg" width="24" alt=""> 星露谷物语 · 把早晨留给钓鱼
+### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1367550.jpg" width="24" alt=""> 王国保卫战：复仇 · 英雄与科技 · 波次节奏
 
-[![出行包 · 农场快捷操作](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-tools-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley)
-
-### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1649950.jpg" width="24" alt=""> 新闻大厦 · 截稿前，先解决哪个瓶颈？
-
-[![金牌编辑部 · 截稿冲刺](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/news-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower)
+[![英雄与科技 · 波次节奏](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/vengeance-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance)
 
 ## English
 
-**2.9.0 · 2026-12-27**　Select a title to see how to apply a build and save the result.
+**2.10.0 · 2026-12-27**　Select a title to see how to apply a build and save the result.
 
 | Game | Highlights |
 |:--|:--|
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/2379780.jpg" width="24" alt=""> Balatro](https://github.com/DataScientistsMoe/game-god/wiki/Balatro#english) | Hands · Joker builds |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/2849080.jpg" width="24" alt=""> Kingdom Rush 5: Alliance](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance#english) | Hero duos · Tower kits |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1367550.jpg" width="24" alt=""> Kingdom Rush Vengeance](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance#english) | Hero kits · Wave timing |
 | [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1145360.jpg" width="24" alt=""> Hades](https://github.com/DataScientistsMoe/game-god/wiki/Hades#english) | Boon builds · Mirror & aspects |
 | [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/105600.jpg" width="24" alt=""> Terraria](https://github.com/DataScientistsMoe/game-god/wiki/Terraria#english) | Four class kits · Cave survey |
 | [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/413150.jpg" width="24" alt=""> Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english) | Trip kits · Farm actions |
@@ -44,22 +46,14 @@
 | [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1043260.jpg" width="24" alt=""> Gladiator Guild Manager](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english) | 29 builds · Team presets |
 | [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/535930.jpg" width="24" alt=""> Two Point Hospital](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english) | Staffing · Training & repairs |
 
-### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1145360.jpg" width="24" alt=""> Hades · Bring lightning to the first chamber
+### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/2379780.jpg" width="24" alt=""> Balatro · Hands · Joker builds
 
-[![Boon builds · Mirror & aspects](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hades-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Hades#english)
+[![Hands · Joker builds](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/balatro-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Balatro#english)
 
-### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/105600.jpg" width="24" alt=""> Terraria · From copper tools to Zenith
+### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/2849080.jpg" width="24" alt=""> Kingdom Rush 5: Alliance · Hero duos · Tower kits
 
-[![Four class kits · Cave survey](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/terra-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Terraria#english)
+[![Hero duos · Tower kits](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/alliance-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance#english)
 
-### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/413150.jpg" width="24" alt=""> Stardew Valley · Save the morning for fishing
+### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1367550.jpg" width="24" alt=""> Kingdom Rush Vengeance · Hero kits · Wave timing
 
-[![Trip kits · Farm actions](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-tools-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english)
-
-### <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1649950.jpg" width="24" alt=""> News Tower · What’s holding up the next edition?
-
-[![Staff training · Deadline rush](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/news-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower#english)
-
-[画面来源 / Credits](https://github.com/DataScientistsMoe/game-god/blob/main/docs/screenshots/README.md) · [测试 / Tests](https://github.com/DataScientistsMoe/game-god/blob/main/docs/trainer-comparison.md) · [Blog](https://fly-zhaojiaqi.com/build/games/gamegod/)
-
-仅供个人研究及许可范围内的单机使用，请先备份。 / Personal research and permitted solo play only. Back up first.
+[![Hero kits · Wave timing](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/vengeance-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance#english)

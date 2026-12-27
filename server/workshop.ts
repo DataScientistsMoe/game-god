@@ -3,15 +3,18 @@ import { existsSync, readFileSync, statSync, renameSync, mkdirSync, writeFileSyn
 import {cp,rm} from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join, sep } from 'node:path'
-import { randomUUID } from 'node:crypto'
+import { randomUUID,createHash } from 'node:crypto'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { scan } from './steam'
-import { checkValues, type Session, type Values, type Workshop } from '../shared/workshop'
+import {prepareLove} from './strategy'
+import {prepareVengeance,saveVengeance} from './vengeance'
+import { checkValues, needsSlot, slotFields, type Session, type Values, type Workshop } from '../shared/workshop'
 
+const alliance='2849080',balatro='2379780',vengeance='1367550'
 const hades='1145360', terraria='105600'
-const apps:Record<string,string>={[hades]:'Game.macOS',[terraria]:'Terraria','1649950':'News Tower'}
-const payloads:Record<string,string>={[hades]:'Hades.lua',[terraria]:'GameGod.exe','1649950':'GameGod.News.dll'}
-const saves:Record<string,string>={[hades]:'Supergiant Games/Hades',[terraria]:'Terraria','1649950':'com.Sparrow-Night.News-Tower'}
+const apps:Record<string,string>={[alliance]:'Kingdom Rush Alliance',[balatro]:'Balatro',[vengeance]:'Kingdom Rush Vengeance',[hades]:'Game.macOS',[terraria]:'Terraria','1649950':'News Tower'}
+const payloads:Record<string,string>={[alliance]:'Alliance.lua',[balatro]:'Balatro.lua',[vengeance]:'.gamegod-ready',[hades]:'Hades.lua',[terraria]:'GameGod.exe','1649950':'GameGod.News.dll'}
+const saves:Record<string,string>={[alliance]:'kingdom_rush_alliance',[balatro]:'Balatro',[hades]:'Supergiant Games/Hades',[terraria]:'Terraria','1649950':'com.Sparrow-Night.News-Tower'}
 function pairs(s=''):Values {
   const values:Values={}
   for(const field of s.split(',')){
@@ -32,6 +35,32 @@ export function roomScript(game:Workshop,values:Values,source:string){
 export function workshop(builds:string,game:Workshop){
  const id=game.id, root=join(builds,game.folder), state=join(root,'state'), config=join(root,'loadout.json')
  const payload=join(root,payloads[id])
+ const saveDir=id===vengeance?join(homedir(),'Documents/Kingdom Rush Vengeance'):join(homedir(),'Library/Application Support',saves[id])
+ const slotPath=(i:number)=>join(saveDir,'slot_'+i+(id===alliance?'.lua':'.plist'))
+ function slots(){
+   const result:Record<string,string>={}
+   if(id===alliance||id===vengeance)for(let i=1;i<=3;i++){
+     const f=slotPath(i)
+     if(existsSync(f)&&realpathSync(f)===f){
+       const st=statSync(f)
+       if(st.isFile())result[i]=st.size+'-'+st.mtimeMs
+     }
+   }
+   return result
+ }
+ function plan(){
+   if(!game.plan||!existsSync(config))return {saved:{},target:0,stamp:''}
+   const {slot,stamp,...values}=JSON.parse(readFileSync(config,'utf8'))
+   const saved=checkValues(game,values)
+   if(needsSlot(game,saved) && (![1,2,3].includes(slot)||typeof stamp!=='string'||!stamp))throw Error('stale')
+   return {saved,target:needsSlot(game,saved)?slot:0,stamp:stamp||''}
+ }
+ function idle(){
+   const ps=execFileSync('/bin/ps',['-axo','comm='],{encoding:'utf8'}).split('\n')
+   if(starting||ps.some(x=>x.endsWith('/'+apps[id])||id===terraria&&/(Terraria|GameGod)\.bin\.osx$/.test(x)||
+     (id===balatro||id===alliance)&&x.endsWith('/'+apps[id]+'.app/Contents/MacOS/love')))throw Error('running')
+   return ps
+ }
  let lastBackup='',starting=false
  function install(){
    let dir='',flags=0
@@ -42,7 +71,7 @@ export function workshop(builds:string,game:Workshop){
    return {source,reason}
  }
  function snapshot(){
-   if(id!==hades && existsSync(state) && Date.now()-statSync(state).mtimeMs<4000){
+   if(!game.plan && existsSync(state) && Date.now()-statSync(state).mtimeMs<4000){
      const [key,ready,receipt,result,active,stats]=readFileSync(state,'utf8').split('\n')
      if(/^[a-f0-9]{32}$/.test(key)) return {key,ready:ready==='1',receipt,result,active:pairs(active),stats:pairs(stats)}
    }
@@ -50,12 +79,12 @@ export function workshop(builds:string,game:Workshop){
  function status():Session{
    const {reason}=install()
    const live=snapshot()
-   const saved=id===hades&&existsSync(config)?checkValues(game,JSON.parse(readFileSync(config,'utf8'))):{}
+   const {saved,target}=plan()
    return {key:live?.key||'',online:!!live,ready:!!live?.ready&&!reason,active:live?.active||{},stats:live?.stats||{},
-     launchable:!reason&&!live&&!starting,reason,saved,lastBackup}
+     launchable:!reason&&!live&&!starting,reason,saved,target,slots:slots(),lastBackup}
  }
  function backup(){
-   const source=join(homedir(),'Library/Application Support',saves[id])
+   const source=saveDir
    if(!existsSync(source)){lastBackup='';return}
    const base=join(builds,'Backups',game.folder)
    mkdirSync(base,{recursive:true,mode:0o700})
@@ -67,24 +96,43 @@ export function workshop(builds:string,game:Workshop){
    const env={...process.env,SteamAppId:id,SteamGameId:id,GG_WORKSHOP:root}
    let cwd=root,exe='',args:string[]=[]
    {
-     const app=join(root,game.build,apps[id]+'.app')
+     const love=id===alliance||id===balatro
+     const {saved,target,stamp}=plan()
+     const revision=love?createHash('sha256').update(readFileSync(payload)).digest('hex').slice(0,12):''
+     const directory=join(root,game.build,revision)
+     const app=join(directory,apps[id]+'.app')
+     const resources='Contents/Resources/'
      if(!existsSync(app)){
-       mkdirSync(join(root,game.build),{recursive:true})
+       mkdirSync(directory,{recursive:true})
        const temp=mkdtempSync(join(root,'.clone-'))
        try{
          await cp(source,join(temp,'copy.app'),{recursive:true,mode:constants.COPYFILE_FICLONE,verbatimSymlinks:true})
          if(install().reason || install().source!==source)throw Error('version')
+         if(love){
+           const rel=resources+(id===alliance?'game.love':'Balatro.love')
+           const path=join(temp,'copy.app',rel)
+           if(!realpathSync(path).startsWith(realpathSync(temp)+sep))throw Error('unsafe')
+           await prepareLove(join(source,rel),path,root,payload)
+           if(id===alliance)execFileSync('/usr/bin/codesign',['--force','--sign','-',join(temp,'copy.app')])
+         }
          renameSync(join(temp,'copy.app'),app)
        }finally{await rm(temp,{recursive:true,force:true})}
      }
-     const resources='Contents/Resources/'
      function safe(relative:string){
        const file=join(app,relative)
        if(!realpathSync(file).startsWith(realpathSync(root)+sep)) throw Error('unsafe')
        return file
      }
      cwd=safe('Contents/MacOS')
-     if(id===hades){
+     if(love){
+       if(needsSlot(game,saved)&&(!target||slots()[target]!==stamp))throw Error('stale')
+       const options=target?{...saved,slot:target}:saved
+       Object.assign(env,{GAMEGOD_PLAN:Object.entries(options).map(([k,v])=>k+'='+v).join(',')})
+       exe=safe('Contents/MacOS/love')
+     }else if(id===vengeance){
+       prepareVengeance(source,plan().saved,(file,buf)=>atomic(safe(file),buf))
+       exe=safe('Contents/MacOS/Kingdom Rush Vengeance')
+     }else if(id===hades){
        const file=resources+'Content/Scripts/RoomManager.lua'
        const script=roomScript(game,status().saved||{},readFileSync(payload,'utf8'))
        atomic(safe(file),readFileSync(join(source,file),'utf8')+'\n'+script)
@@ -121,21 +169,45 @@ export function workshop(builds:string,game:Workshop){
      child.once('spawn',()=>{child.unref();resolve()})
    })
  }
- async function command(body:{action:string;key:string;values:Values}){
+ async function command(body:{action:string;key:string;values:Values;slot?:number;stamp?:string}){
    const {reason,source}=install()
    if(reason)throw Error(reason)
    if(body.action==='launch'){
      if(!status().launchable)throw Error('running')
-     const processes=execFileSync('/bin/ps',['-axo','comm='],{encoding:'utf8'}).split('\n')
-     if(!processes.some(x=>/\bsteam_osx$/i.test(x))) throw Error('steam')
-     if(processes.some(x=>x.endsWith('/'+apps[id])||id===terraria&&/(Terraria|GameGod)\.bin\.osx$/.test(x)))throw Error('running')
+     if(!idle().some(x=>/\bsteam_osx$/i.test(x)))throw Error('steam')
      starting=true
-     try{backup();await launch(source)}catch(err){starting=false;throw err}
+     try{
+       backup()
+       await launch(source)
+       if(id===alliance && plan().target || id===balatro && plan().saved.collection){
+         const {saved}=plan()
+         if(id===balatro)delete saved.collection
+         else for(const k of slotFields)delete saved[k]
+         atomic(config,JSON.stringify(saved))
+       }
+     }catch(err){starting=false;throw err}
      return status()
    }
    if(body.action!=='apply')throw Error('invalid')
    const values=checkValues(game,body.values)
-   if(id===hades){
+   if(game.plan){
+     if(id!==hades)idle()
+     if(needsSlot(game,values)){
+       const {slot,stamp}=body
+       if(!slot||![1,2,3].includes(slot)||!stamp||slots()[slot]!==stamp)throw Error('stale')
+       if(id===vengeance){
+         const file=slotPath(slot)
+         const data=saveVengeance(file,values)
+         backup()
+         idle()
+         if(slots()[slot]!==stamp)throw Error('stale')
+         atomic(file,data)
+         for(const key of slotFields)delete values[key]
+       }else{
+         atomic(config,JSON.stringify({...values,slot,stamp}))
+         return status()
+       }
+     }
      atomic(config,JSON.stringify(values))
      return status()
    }

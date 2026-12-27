@@ -29,7 +29,10 @@ r="$games/News Tower/News Tower.app/Contents/Resources/Data/Managed"
 "${csc[@]}" -target:library -out:"$stage/NewsTower/GameGod.News.dll" -r:"$r"/{mscorlib.dll,System.dll,System.Core.dll,NewsTower.dll,UnityEngine.dll,UnityEngine.CoreModule.dll,netstandard.dll} Workshop/{Channel,NewsTower}.cs
 test -s "$stage/NewsTower/GameGod.News.dll" && test -s "$stage/Terraria/GameGod.exe" || exit 1
 cp Workshop/Hades.lua "$stage/Hades/"
-for name in Hades Terraria NewsTower; do
+mkdir -p "$stage/Balatro" "$stage/Alliance" "$stage/Vengeance"
+cp Workshop/Balatro.lua "$stage/Balatro/"
+cp Workshop/Alliance.lua "$stage/Alliance/"
+for name in Hades Terraria NewsTower Balatro Alliance Vengeance; do
   dest="$builds/$name"
   if [[ -e "$dest" || -L "$dest" ]]; then
     [[ ! -L "$dest" && -f "$dest/.gamegod-ready" ]] || exit 1

@@ -30,7 +30,7 @@ for spec in TwoPointHospital:Hospital GladiatorManager:Battle; do
   path="${spec%:*}/BepInEx/plugins/GameGod.${spec#*:}.dll"
   cp "$b/$path" "$ad/$path"
 done
-for file in Hades/Hades.lua Terraria/GameGod.exe NewsTower/GameGod.News.dll; do
+for file in Alliance/Alliance.lua Balatro/Balatro.lua Hades/Hades.lua Terraria/GameGod.exe NewsTower/GameGod.News.dll; do
   mkdir -p "$ad/$(dirname "$file")"
   cp "$b/$file" "$ad/$file"
 done

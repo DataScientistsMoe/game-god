@@ -40,3 +40,71 @@ test('farm controls negotiate pre-1.4 capabilities',()=>{
 test('reporting time and instant reporting are alternatives',()=>{
  assert.throws(()=>checkValues(workshops['1649950'],{newsTime:25,instant:1}))
 })
+
+import {needsSlot} from '../shared/workshop'
+import {upgradeSlot,tune} from '../server/vengeance'
+
+test('Joker sets are exclusive and require an active build for Polychrome',()=>{
+ const game=workshops['2379780']
+ assert.throws(()=>checkValues(game,{kings:1,flush:1}))
+ assert.throws(()=>checkValues(game,{foil:1}))
+ assert.deepEqual(checkValues(game,{foil:1,twos:1}),{foil:1,twos:1})
+ for(const kit of game.kits)assert.equal(kit.edits.collection,undefined)
+})
+for(const id of ['1367550','2849080'])test(id+' separates battle plans from targeted progress',()=>{
+ const g=workshops[id]
+ assert.equal(needsSlot(g,{gold:2500,hearts:1}),false)
+ assert.equal(needsSlot(g,{gems:500}),true)
+ assert.equal(checkValues(g,{trials:1}).campaign,1)
+ assert.throws(()=>checkValues(g,{wall:1,siege:1}))
+ const lineup=checkValues(g,{wall:1})
+ assert.equal(needsSlot(g,lineup),true)
+ assert.equal(lineup.heroes,1)
+ assert.equal(lineup.campaign,1)
+ assert.equal(lineup.towers,id==='1367550'?1:undefined)
+ for(const kit of g.kits)assert.equal(needsSlot(g,kit.edits),false)
+})
+test('Alliance disallows conflicting enemy HP rules',()=>{
+ assert.throws(()=>checkValues(workshops['2849080'],{one:1,fragile:2}))
+})
+function baseSave(){
+ const towers=['SHADOW_ARCHERS','DARK_KNIGHTS','ORC_DENTS','INFERNAL_ACOLYTE','ROCKET_RIDERS','BONE_FLINGERS','SPIRIT_MAUSOLEUM','TREMOR','OGRES']
+ const hero=()=>({level:1,xp:0,skills:[{level:0}],purchased:false,selected:false})
+ return {save_version:6,veznan:{gems:5},campaign:{dlc_purchased:{a:false},levels:Array.from({length:42},(_,i)=>({level_index:i,dif_campaign:3,stars:0,status:0}))},
+ heroes:{KR4_HERO_VERUK:hero(),KR4_HERO_ASRA:hero(),KR4_HERO_LUCERNA:hero(),KR4_HERO_ISFET:hero()},
+ towers:Object.fromEntries(towers.map(k=>['KR4_TOWER_'+k,{available:false,selected:false,purchased:false,position:0}]))}
+}
+test('Vengeance lineups keep DLC ownership and stage progress untouched',()=>{
+ for(const kit of ['wall','siege']){
+   const s=baseSave()
+   const v=checkValues(workshops['1367550'],{[kit]:1,gems:2})
+   upgradeSlot(s,v)
+   assert.equal(s.veznan.gems,5)
+   assert.equal(s.campaign.levels[31].dif_campaign,3)
+   assert.equal(s.campaign.levels[31].stars,3)
+   assert.equal(s.campaign.levels[31].status,3)
+   assert.equal((s as any).tutorial_viewed,true)
+   assert.equal(s.campaign.levels[32].stars,0)
+   assert.equal(s.heroes.KR4_HERO_LUCERNA.level,1)
+   assert.equal(s.heroes.KR4_HERO_VERUK.level,10)
+   assert.equal(s.heroes.KR4_HERO_ASRA.selected,kit==='siege')
+   assert.equal(s.towers.KR4_TOWER_TREMOR.available,false)
+   assert.deepEqual(Object.values(s.towers).filter(t=>t.selected).map(t=>t.position).sort(),[0,1,2,3,4])
+   assert.ok(Object.values(s.towers).every(t=>!t.purchased))
+   assert.deepEqual(s.campaign.dlc_purchased,{a:false})
+   const snapshot=structuredClone(s)
+   assert.deepEqual(upgradeSlot(s,v),snapshot)
+ }
+ assert.throws(()=>upgradeSlot({save_version:7},{campaign:1}))
+})
+test('Vengeance keeps bosses intact, buffs friendly hits and preserves spawn ordering',()=>{
+ const enemies={minion:{info:{type:'enemy'},skulls:1,health:31,gold:5},boss_a:{info:{type:'enemy'},health:300}}
+ const hero={is_hero:true,health:[10,20],skills:[{damage_min:6,xp_multiplier:5}]}
+ tune('units',{a:enemies,b:{hero}},{one:1,hearts:1,bounty:2,xp:3,guard:1,damage:4})
+ assert.deepEqual(enemies.minion,{info:{type:'enemy'},skulls:0,health:1,gold:10})
+ assert.equal(enemies.boss_a.health,300)
+ assert.deepEqual(hero.skills[0],{damage_min:24,xp_multiplier:15})
+ assert.deepEqual(hero.health,[100000,100000])
+ const level={gold:500,waves:[{interval:20,spawns:[{interval:0},{interval:1}]}]}
+ assert.deepEqual(tune('level',level,{gold:200,tempo:4}),{gold:500,waves:[{interval:5,spawns:[{interval:0},{interval:1}]}]})
+})

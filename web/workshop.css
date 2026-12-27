@@ -29,3 +29,8 @@
 .workshop dialog {padding:24px;max-height:80vh;overflow:auto}
 .workshop dialog p {margin:12px 0}
 @media(max-width:680px){.wkLine{gap:9px}.wkFoot button{padding:0 9px}.wkTabs button{padding:8px}.workshop .heroText{flex-wrap:wrap}}
+.wkSlot {display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#191f28;border-radius:12px;padding:12px 16px;margin:14px 0}
+.wkSlot button {padding:8px 11px;border:1px solid var(--line);border-radius:8px}
+.wkSlot button[aria-pressed=true] {color:var(--mint);border-color:var(--mint);background:#182e2c}
+.wkSlot small {margin-left:auto}
+.workshop .wkWarn {color:#f5d78f}

@@ -2,18 +2,21 @@
 
 ![GameGod · Steam 游戏的 Mac 单机修改器](docs/screenshots/gamegod.jpg)
 
-**在 Mac 上配好一套祝福、补齐一支队伍，或给农场放一天假。**
+**在 Mac 上试一手新牌，配一套塔阵，或给农场放一天假。**
 
 [**下载 Mac 版 ZIP**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与备份](#安装与备份) · [开发者博客](https://fly-zhaojiaqi.com/build/games/gamegod/) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [更新记录](https://github.com/DataScientistsMoe/game-god/releases) · [English](README.en.md)
 
-macOS 14+ / Apple 芯片 / 中文与 English / v2.9.0
+macOS 14+ / Apple 芯片 / 中文与 English / v2.10.0
 
 </div>
 
-**更新于 2026-12-27** · 支持 7 款 Mac 版 Steam 单机游戏。2.9.0 新增《哈迪斯》《泰拉瑞亚》《新闻大厦》，扩展《星露谷物语》。直接下载上方 ZIP 即可使用。点击游戏名查看图解、操作和存盘方式。
+**更新于 2026-12-27** · 支持 10 款 Mac 版 Steam 单机游戏。新版加入《小丑牌》和两款《王国保卫战》。点击游戏名查看搭配、实测截图和存档说明。
 
 | 游戏 | 常用功能 |
 |:--|:--|
+| [<img src="docs/screenshots/icons/2379780.jpg" width="24" alt=""> 小丑牌](https://github.com/DataScientistsMoe/game-god/wiki/Balatro) | 出牌与弃牌 · 三套流派 |
+| [<img src="docs/screenshots/icons/2849080.jpg" width="24" alt=""> 王国保卫战 5：联盟](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance) | 双英雄编队 · 五塔搭配 |
+| [<img src="docs/screenshots/icons/1367550.jpg" width="24" alt=""> 王国保卫战：复仇](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance) | 英雄与科技 · 波次节奏 |
 | [<img src="docs/screenshots/icons/1145360.jpg" width="24" alt=""> 哈迪斯](https://github.com/DataScientistsMoe/game-god/wiki/Hades) | 逃脱流派 · 圣镜与形态 |
 | [<img src="docs/screenshots/icons/105600.jpg" width="24" alt=""> 泰拉瑞亚](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) | 四职业装备 · 地下勘探 |
 | [<img src="docs/screenshots/icons/413150.jpg" width="24" alt=""> 星露谷物语](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) | 出行包 · 农场快捷操作 |
@@ -22,11 +25,40 @@ macOS 14+ / Apple 芯片 / 中文与 English / v2.9.0
 | [<img src="docs/screenshots/icons/1043260.jpg" width="24" alt=""> 角斗士公会经理](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager) | 29 套流派 · 一键编队 |
 | [<img src="docs/screenshots/icons/535930.jpg" width="24" alt=""> 双点医院](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital) | 科室补缺 · 培训与设备 |
 
-**首次启动**《哈迪斯》《泰拉瑞亚》或《新闻大厦》模组版时，会在解压目录创建对应的游戏副本。请预留一份游戏的空间，使用本地单人存档并先备份。
+**首次启动**本次新增三款游戏及《哈迪斯》《泰拉瑞亚》《新闻大厦》的模组版时，会在解压目录创建对应的游戏副本。请预留一份游戏的空间，使用本地单人存档并先备份。
 
 > **下一款想玩什么？** 我主要做有 Mac 版的 Steam 单机游戏，适配计划和实测进展会写在[个人博客](https://fly-zhaojiaqi.com/build/games/gamegod/)。欢迎[留言提名](https://github.com/DataScientistsMoe/game-god/issues/new?title=%5BMac%5D%20)，附上 Steam 链接和最想要的功能。价格合适我就自掏腰包买来试做插件，原价打不过的，等夏促再战。
 
 ## 想怎么玩？
+
+<img src="docs/screenshots/icons/2379780.jpg" width="24" alt=""> **[小丑牌](https://github.com/DataScientistsMoe/game-god/wiki/Balatro)** · 留住手里的 K，打一张高牌
+
+选「王者留手」后，蓝图复制右侧男爵，默剧演员让留在手中的 K 再次触发。手牌上限保底 11，小丑槽位保底 8。确认保存，启动模组版，在可出牌阶段查看新增卡。
+
+| 在 GameGod 中选择 | 实机效果 |
+|:--|:--|
+| [![出牌与弃牌 · 三套流派](docs/screenshots/balatro-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Balatro) | [![测试局中能看到 777 资金、11 张手牌、3 张流派小丑和 150 分小盲注。](docs/screenshots/balatro-game.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Balatro) |
+
+<img src="docs/screenshots/icons/2849080.jpg" width="24" alt=""> **[王国保卫战 5：联盟](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance)** · 前线缺人，还是火力不够？
+
+选「双龙守线」快速刷新技能并回复友军生命。只想试塔就用「无漏练习」，锁住初始生命，金币不足时自动补足。战斗预设不会更换英雄。
+
+| 在 GameGod 中选择 | 实机效果 |
+|:--|:--|
+| [![双英雄编队 · 五塔搭配](docs/screenshots/alliance-build-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance) | [![第 5 关测试档，双龙均为 10 级，金币保底 5,432。](docs/screenshots/alliance-game.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance) |
+
+<img src="docs/screenshots/icons/1367550.jpg" width="24" alt=""> **[王国保卫战：复仇](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance)** · 五座塔怎么分工？
+
+「兽人铁壁」用维鲁克、兽人和黑骑士挡住路口，弓手、法师与火箭补伤害。「暗影猎场」让阿斯拉搭配暗影弓手、掷骨者、陵墓、火箭和黑骑士。
+
+| 在 GameGod 中选择 | 实机效果 |
+|:--|:--|
+| [![英雄与科技 · 波次节奏](docs/screenshots/vengeance-build-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance) | [![第 18 关实测阿斯拉 10 级、3,500 金币和五座可选塔。](docs/screenshots/vengeance-game.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance) |
+
+> 《小丑牌》全图鉴会停用该档案成就。塔防编队会改写指定槽位的进度。请先备份。
+
+<details>
+<summary>哈迪斯、泰拉瑞亚、星露谷物语与新闻大厦</summary>
 
 | **哈迪斯** · 雷霆连击，从第一个房间开始 | **泰拉瑞亚** · 从一把铜镐，到天顶战士 |
 |:--|:--|
@@ -39,6 +71,8 @@ macOS 14+ / Apple 芯片 / 中文与 English / v2.9.0
 | [![出行包 · 农场快捷操作](docs/screenshots/farm-tools-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) | [![金牌编辑部 · 截稿冲刺](docs/screenshots/news-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower) |
 | 选「悠闲垂钓」，手动抛竿后快速咬钩、自动提竿并保持体力。想换个节奏，可以去「快捷操作」给空耕地播种、调整箱子里的数量，或给农夫换个发色。 | 采访太慢就缩短耗时，机器排队就加速工序。金牌编辑部按每人已学技能培训，并照顾专注、舒适、饮食与如厕需求。 |
 | [图解 →](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) · [Steam](https://store.steampowered.com/app/413150/?l=schinese) | [图解 →](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower) · [Steam](https://store.steampowered.com/app/1649950/?l=schinese) |
+
+</details>
 
 <details>
 <summary><img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> 放置之路 · 三人队怎么扩到五人？</summary>
@@ -85,6 +119,6 @@ macOS 14+ / Apple 芯片 / 中文与 English / v2.9.0
 
 ### 画面与使用说明
 
-新面板来自 2.9.0 本机测试，部分旧游戏图解保留历史画面。[图片来源与版本](docs/screenshots/README.md)
+新面板来自 2.10.0 本机测试，部分旧游戏图解保留历史画面。[图片来源与版本](docs/screenshots/README.md)
 
 仅供个人研究和获许可的单机使用。请遵守 [Steam 订户协议](https://store.steampowered.com/subscriber_agreement/#4)及游戏条款，勿用于联机、竞技或反作弊环境。项目与 Valve 及游戏厂商无关联，按现状提供，不保证兼容性或存档安全。请先独立备份。

@@ -1,5 +1,15 @@
 # 插件对照和验证记录
 
+## GameGod 2.10.0 · 2026-12-27
+
+| 游戏与对照 | 已接入 | Mac 实测与范围 |
+|---|---|---|
+| [Balatro · WeMod](https://www.wemod.com/cheats/balatro-trainers) · [DebugPlus](https://github.com/WilsontheWolf/DebugPlus) | 出牌、弃牌、资金、免费刷新、槽位、目标分数、牌型等级、流派发牌、多彩和图鉴 | Build 17459173。新档进入小盲注，目标 300 降至 150，手牌 11 张、资金 777，蓝图、男爵和默剧演员入场，弃牌后恢复次数。全解锁标志在测试档中回读成功。未逐一验证所有牌组和挑战规则。 |
+| [Alliance · WeMod](https://community.wemod.com/t/kingdom-rush-5-alliance-td-cheats-and-trainer-for-steam/321878) · [社区模组](https://www.nexusmods.com/kingdomrush5alliancetd/mods/1) | 金币保底、生命、主动技能、回血、普通敌人生命、战斗速度、编队、英雄技能、补给与主线 | Build 22337238。副本回读 19 份英雄记录，经验阈值 115,300，宝石 12,345，已有道具补至 38。第 5 关验证双龙和先锋两队，金币分别为 5,432 与 3,210。未遍历全部英雄技能和首领。 |
+| [Vengeance · WeMod](https://community.wemod.com/t/kingdom-rush-vengeance-tower-defense-cheats-and-trainer-for-steam/190142) · [Ironhide 官方恢复档](https://support.ironhidegames.com/support/solutions/articles/4000179442-lost-my-steam-save-game-) | 开局金、赏金、低造价、漏怪保护、高生命、经验与伤害倍率、技能和科技点、低冷却、普通敌人 1 血、刷怪节奏、编队、基础战役与挑战 | Build 22944017。新档核对 96 星、两类挑战各 31 关，第 18 关确认阿斯拉 10 级和五座塔都可选。再次启动已验证原配置不会叠乘。保留 DLC 购买状态和扩展关卡。 |
+
+《复仇》使用 Mac 版的配置和本地存档。金币由开局补足、低造价和赏金组合提供，生命强化仍可能受伤，波次控制调整出兵间隔，不改变全局时钟。未实测所有关卡、所有技能的倍率和极端数值。测试使用隔离用户目录，未覆盖云端同步。
+
 ## GameGod 2.9.0 · 2026-12-27
 
 采用各游戏可用的本地接口。下表对照公开功能分类，数值和触发时机可能与其他平台不同。
