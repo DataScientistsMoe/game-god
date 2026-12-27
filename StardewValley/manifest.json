@@ -1,0 +1,9 @@
+{
+  "Name": "GameGod Farm",
+  "Author": "GameGod",
+  "Version": "1.3.0",
+  "Description": "Local single-player backpack, farmer and progress editor for GameGod.",
+  "UniqueID": "GameGod.Farm",
+  "EntryDll": "GameGod.Farm.dll",
+  "MinimumApiVersion": "4.5.2"
+}

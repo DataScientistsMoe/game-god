@@ -13,7 +13,7 @@ export interface Category {
   title: string
   description: string
   scales?: Scale[]
-  layout?: 'heroes' | 'items' | 'equipment' | 'perfect'
+  layout?: 'heroes' | 'items' | 'equipment' | 'perfect' | 'progress'
   gearLink?: string
 }
 
@@ -40,6 +40,7 @@ export interface Action {
     id: string
     label: string
     defaultValue: string
+    min?: number
     max?: number | null
     options: { label: string; value: string; detail?: string | null }[]
   }[]
@@ -81,6 +82,7 @@ export interface Formation {
 }
 
 export interface Row {
+  progress?: import('./progress').ProgressView
   formation?: Formation
   filter?: ItemFilter | null
   parent?: string | null

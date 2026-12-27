@@ -293,6 +293,11 @@ export function makeTraits(ids: string[], _labels: Labels): string {
   return ids.map((id, slot) => id + '.' + slot + '.3-').join('')
 }
 
+export function gearCatalog(labels: Labels) {
+  return [...Object.keys(universal), ...Object.keys(ordinary)].map(id =>
+    parseGear(makeLoadout([id], labels), labels)[0])
+}
+
 export function makeLoadout(ids: string[], _labels: Labels): string {
   if (ids.length > maxGear || new Set(ids).size !== ids.length) throw Error('常规装备最多六件，同名装备不能重复。')
   return ids.map((id, slot) => {

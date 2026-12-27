@@ -1,0 +1,10 @@
+.sessionAssists .assistHead,.sessionAssists .assistGrid span {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sessionAssists .assistHead {margin-bottom:8px}
+.sessionAssists .assistHead button,.sessionAssists .assistGrid em {margin-left:auto}
+.sessionAssists .assistGrid {display:grid;gap:10px;margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+.content .sessionAssists .assistGrid button {border:1px solid var(--line);background:#131820;text-align:left;border-radius:10px;padding:12px;height:auto;display:grid;gap:6px;align-content:start;white-space:normal;font-size:14px}
+.sessionAssists .assistGrid span {width:100%}
+.sessionAssists .assistGrid em {font-size:12px;font-style:normal;color:#abb8ca}
+.content .sessionAssists .assistGrid button[aria-pressed=true] {background:#192e2d;border-color:#468d7b}
+.sessionAssists .assistGrid button[aria-pressed=true] em {color:var(--mint)}
+.content .sessionAssists .assistGrid button:hover:not(:disabled) {border-color:var(--mint)}

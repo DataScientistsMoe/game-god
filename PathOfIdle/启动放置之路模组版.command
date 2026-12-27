@@ -5,7 +5,7 @@ install_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
 cd "$install_dir"
 
 if [[ ! -x ./PathOfIdle.app/Contents/MacOS/PathOfIdle ]]; then
-    printf '%s\n' '找不到《放置之路》。请确认 WorkSDD 已连接，且游戏仍在原 Steam 安装位置。' >&2
+    printf '%s\n' '找不到《放置之路》。请检查 Steam 游戏库和外置盘。' >&2
     exit 1
 fi
 

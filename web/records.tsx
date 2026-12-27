@@ -3,6 +3,7 @@ import { ChevronDown, Plus, Search, X } from 'lucide-react'
 import type { Action, Row, Category } from '../shared/model'
 import { defaults, guardEnter, ReviewBar, type Editor } from './editing'
 
+import { JobLevels } from './jobLevels'
 import { CatalogFilters } from './catalogFilters'
 import {
   buildEntries,
@@ -165,7 +166,8 @@ export function Records({ editor, category, filters, onFilter, openGear }: Props
   const [onlyChanges, filter] = useState(false)
   const pendingOnly = onlyChanges && editor.pending.length > 0
   const catalog = category.layout === 'items' || category.layout === 'equipment'
-  const entries = useMemo(() => buildEntries(editor.rows), [editor.rows])
+  const jobs = category.id==='lord' ? editor.rows.find(r=>r.id.startsWith('jobs/')) : undefined
+  const entries = useMemo(() => buildEntries(jobs ? editor.rows.filter(r=>r!==jobs && r.actions.length) : editor.rows), [editor.rows,jobs])
   const pending = new Set(editor.pending.map((e) => e.row))
   const matches = selectEntries(entries, filters, pending, pendingOnly)
   const shown = matches.slice(0, limit)
@@ -180,7 +182,8 @@ export function Records({ editor, category, filters, onFilter, openGear }: Props
     setLimit(Math.max(40, editor.pending.length))
     filter(true)
   }
-  return (
+  return (<>
+    {jobs && <JobLevels key={jobs.id} row={jobs} editor={editor}/>}
     <form
       onKeyDown={guardEnter}
       onSubmit={(e) => {
@@ -266,5 +269,5 @@ export function Records({ editor, category, filters, onFilter, openGear }: Props
       </fieldset>
       <ReviewBar editor={editor} subject={category.title} hiddenCount={hidden} showChanges={showChanges} />
     </form>
-  )
+  </>)
 }

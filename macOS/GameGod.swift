@@ -11,6 +11,9 @@ final class GameGod: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         backing: .buffered, defer: false)
     private let browser = WKWebView()
     private var server: Process?
+    private func label(_ zh: String, _ en: String) -> String {
+        Locale.preferredLanguages.first?.hasPrefix("zh") == true ? zh : en
+    }
 
     static func main() {
         let app = NSApplication.shared
@@ -26,14 +29,14 @@ final class GameGod: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         }
         let menu = NSMenu()
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "关闭窗口", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
-        appMenu.addItem(withTitle: "退出 GameGod", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: label("关闭窗口", "Close Window"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+        appMenu.addItem(withTitle: label("退出 GameGod", "Quit GameGod"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         menu.addItem(withTitle: "GameGod", action: nil, keyEquivalent: "").submenu = appMenu
-        let edit = NSMenu(title: "编辑")
-        for (name, key, action) in [("剪切", "x", "cut:"), ("拷贝", "c", "copy:"), ("粘贴", "v", "paste:"), ("全选", "a", "selectAll:")] {
+        let edit = NSMenu(title: label("编辑", "Edit"))
+        for (name, key, action) in [(label("剪切", "Cut"), "x", "cut:"), (label("拷贝", "Copy"), "c", "copy:"), (label("粘贴", "Paste"), "v", "paste:"), (label("全选", "Select All"), "a", "selectAll:")] {
             edit.addItem(withTitle: name, action: NSSelectorFromString(action), keyEquivalent: key)
         }
-        menu.addItem(withTitle: "编辑", action: nil, keyEquivalent: "").submenu = edit
+        menu.addItem(withTitle: label("编辑", "Edit"), action: nil, keyEquivalent: "").submenu = edit
         NSApp.mainMenu = menu
         window.title = "GameGod"
         window.appearance = NSAppearance(named: .darkAqua)
@@ -65,9 +68,9 @@ final class GameGod: NSObject, NSApplicationDelegate, WKNavigationDelegate {
             return
         }
         let root = Bundle.main.bundleURL.deletingLastPathComponent()
-        let candidates = ["/opt/homebrew/bin/node", "/usr/local/bin/node"]
+        let candidates = [root.appendingPathComponent("node").path, "/opt/homebrew/bin/node", "/usr/local/bin/node"]
         guard let node = candidates.first(where: FileManager.default.isExecutableFile(atPath:)) else {
-            showError("找不到 Node.js，请安装 Node.js 22.14 或更高版本。")
+            showError(label("找不到 Node.js，请安装 Node.js 22.14 或更高版本。", "Node.js 22.14 or later is required. Keep the bundled node executable beside the app."))
             return
         }
         let process = Process()
@@ -85,7 +88,7 @@ final class GameGod: NSObject, NSApplicationDelegate, WKNavigationDelegate {
                 }
                 if !process.isRunning { break }
             }
-            showError("请检查 GameGod.app 同目录下的 server.mjs、web 文件夹及本机端口 42731。")
+            showError(label("请检查 GameGod.app 同目录下的 server.mjs、web 文件夹及本机端口 42731。", "Check server.mjs, the web folder beside GameGod.app and port 42731."))
         } catch {
             showError(error.localizedDescription)
         }
@@ -93,7 +96,7 @@ final class GameGod: NSObject, NSApplicationDelegate, WKNavigationDelegate {
 
     private func showError(_ detail: String) {
         let alert = NSAlert()
-        alert.messageText = "GameGod 启动失败"
+        alert.messageText = label("GameGod 启动失败", "GameGod could not start")
         alert.informativeText = detail
         alert.runModal()
         NSApp.terminate(nil)

@@ -1,6 +1,10 @@
+import { prepareFighters } from '../shared/ggm'
 import { useState } from 'react'
 import {
   Check,
+  Castle,
+  Square,
+  SquareCheck,
   ChevronRight,
   CirclePlus,
   Coins,
@@ -19,7 +23,7 @@ import {
 import type { Build, Change, Fighter, Guild, Stat } from '../shared/ggm'
 import { GuildDialog, GuildSearch, matches, NumberField } from './ggmControls'
 
-export const tabs = ['角斗士', '完美角斗士', '一键编队', '公会资源', '备份与恢复'] as const
+export const tabs = ['角斗士', '完美角斗士', '一键编队', '装备库', '公会资源', '进度解锁', '备份与恢复'] as const
 export type Tab = (typeof tabs)[number]
 type FighterEdit = Extract<Change, { kind: 'edit' }>
 type Plan = Extract<Change, { kind: 'build' }>
@@ -45,6 +49,11 @@ export function tabOf(c: Change): Tab {
       return '一键编队'
     case 'build':
       return '完美角斗士'
+    case 'progress':
+      return '进度解锁'
+    case 'refine':
+    case 'stock':
+      return '装备库'
     case 'resource':
       return '公会资源'
     default:
@@ -60,6 +69,12 @@ function nameOf(guild: Guild, id: string) {
 }
 export function describe(c: Change, guild: Guild, resources: Stat[]) {
   switch (c.kind) {
+    case 'progress':
+      return guild.progress.find((o) => o.id === c.id)?.name || c.id
+    case 'refine':
+      return (guild.inventory.find(o=>o.id===c.id)?.name || c.id)+' · 升至史诗'
+    case 'stock':
+      return (guild.stock.find(o=>o.id===c.id)?.name || c.id)+' · 补至 '+c.target+' 件'
     case 'resource':
       return resources.find((r) => r.id === c.id)?.name || c.id
     case 'squad': {
@@ -85,6 +100,8 @@ export function describe(c: Change, guild: Guild, resources: Stat[]) {
 export function isValid(c: Change, guild: Guild, resources: Stat[]) {
   const inRange = (s: Stat | undefined, n: number) =>
     s && Number.isSafeInteger(n) && n >= s.min && n <= s.max
+  if (c.kind === 'stock') return guild.stock.some(o=>o.id===c.id && c.target>o.owned) && Number.isInteger(c.target)
+  if (c.kind === 'progress') return guild.progress.some((o) => o.id === c.id && !o.done)
   if (c.kind === 'resource')
     return inRange(
       resources.find((r) => r.id === c.id),
@@ -125,13 +142,147 @@ type Editing = {
   stage: (change: Change, remove?: boolean) => void
 }
 
+export function Progress({ guild, drafts, stage, locked }: Editing) {
+  const [query, setQuery] = useState('')
+  const [pendingOnly, setPendingOnly] = useState(false)
+  const rows = guild.progress ?? []
+  const selected = new Set(drafts.flatMap((c) => c.kind === 'progress' ? [c.id] : []))
+  const filtered = rows.filter((o) => (!pendingOnly || !o.done) && matches(query, o.name, o.detail, o.group, o.id))
+  function bulk(items: typeof rows, label: string) {
+    const pending = items.filter((o) => !o.done)
+    if (!pending.length) return null
+    const reset = pending.every((o) => selected.has(o.id))
+    return (
+      <button className="ggmPill" disabled={locked}
+        onClick={() => pending.forEach(({ id }) => stage({ kind: 'progress', id }, reset))}>
+        {reset ? '撤回' : '全选'}{label} · {pending.length}
+      </button>
+    )
+  }
+  const buildings = filtered.filter((o) => o.group !== '战役规则')
+  const built = rows.filter((o) => o.group !== '战役规则')
+  return (
+    <div className="ggmProgress">
+      <div className="ggmHeading">
+        <Castle size={18} />
+        <h2>进度解锁</h2>
+        <span className="ggmTag">已完成 {rows.filter((o) => o.done).length} / {rows.length}</span>
+        <div className="ggmActions">{bulk(buildings, query.trim() ? '筛选建筑' : '建筑')}</div>
+      </div>
+      {built.length > 0 && built.every((o) => o.done)
+        ? <p className="ggmOk">本档可识别的建筑均已满级。若战役进度已开放所有候选，更改规则不会增加新内容。</p>
+        : <p>可单选或成组选择。建筑直接升到游戏允许的最高级，不消耗资源。应用后可去「完美角斗士」招募新职业。</p>}
+      <div className="ggmToolbar">
+        <GuildSearch value={query} hint="搜索建筑、职业或效果" update={setQuery} />
+        <button className="ggmPill" aria-pressed={pendingOnly} onClick={() => setPendingOnly(!pendingOnly)}>只看未完成</button>
+        {selected.size > 0 && <small className="ggmOk">待应用 {selected.size} 项</small>}
+      </div>
+      {(['战役规则', '公会设施', '招募建筑'] as const).map((group) => {
+        const items = filtered.filter((o) => o.group === group)
+        if (!items.length) return null
+        return (
+          <section className="ggmBlock" key={group}>
+            <div className="ggmHeading">
+              <h3>{group}</h3>
+              <small>{items.length} 项</small>
+              {bulk(items, group)}
+            </div>
+            <div className="ggmProgressGrid">
+              {items.map((o) => {
+                const active = selected.has(o.id)
+                const Icon = o.done ? Check : active ? SquareCheck : Square
+                return (
+                  <button className="ggmPill" key={o.id} aria-pressed={active} disabled={locked || o.done}
+                    onClick={() => stage({ kind: 'progress', id: o.id }, active)}>
+                    <Icon size={16} />
+                    <span>
+                      <b>{o.name}</b>
+                      <small>{o.detail}</small>
+                      <span>{o.before}{o.done ? ' · 已完成' : ' → ' + o.after}</span>
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </section>
+        )
+      })}
+      {!filtered.length && <p className="ggmNotice">{rows.length ? '没有匹配项，可清空搜索或切换筛选。' : '未读取到兼容的战役进度。'}</p>}
+      <p className="ggmMeta">只列出本档已识别的建筑和候选。战役最多开放 26 座招募建筑。不会跳过剧情、修改竞技场战绩或提高角色等级。</p>
+    </div>
+  )
+}
+
+export function Warehouse({guild,drafts,stage,locked}: Editing) {
+  const [query,search]=useState('')
+  const [quality,filter]=useState('')
+  const [missing,onlyMissing]=useState(false)
+  const targets=new Map(drafts.flatMap(c=>c.kind==='stock'?[[c.id,c.target] as const]:[]))
+  const upgrades=guild.inventory.filter(i=>['通用 · 基础','通用 · 稀有'].includes(i.quality||'') &&
+    !drafts.some(c=>c.kind==='equip' && c.item===i.id))
+  const pending=upgrades.filter(i=>!drafts.some(c=>c.kind==='refine' && c.id===i.id))
+  const count=guild.stock.reduce((n,g)=>n+((targets.get(g.id)??g.owned)-g.owned),0)
+  const items=guild.stock.filter(g=>(!quality || g.quality===quality) && (!missing || !g.owned) &&
+    matches(query,g.name,g.id,g.detail))
+  return <>
+    <div className="ggmHeading"><Package size={18}/><h2>装备库</h2>
+      <small>仓库空位 {guild.freeSlots} · 待补 {count} 件 · 换装后以预览为准</small>
+    </div>
+    <div className="ggmToolbar">
+      <GuildSearch value={query} update={search} hint="装备名称、效果或属性"/>
+      <select aria-label="装备品质" value={quality} onChange={e=>filter(e.target.value)}>
+        <option value="">全部品质</option>{options(guild.stock.map(g=>g.quality||''))}
+      </select>
+      <button className="secondary" aria-pressed={missing} onClick={()=>onlyMissing(!missing)}>只看仓库缺少</button>
+    </div>
+    {!!upgrades.length && <section className="ggmBlock">
+      <div className="ggmRow">
+        <b>仓库升品 · 不占空位</b>
+        <button className="secondary" disabled={locked||!pending.length}
+          onClick={()=>pending.forEach(i=>stage({kind:'refine',id:i.id}))}>全部升至史诗 · {pending.length} 件</button>
+      </div>
+      <details><summary>逐件选择 · 基础和稀有通用装备</summary>
+        <div className="ggmWrap">{upgrades.map(i=>{
+          const selected=drafts.some(c=>c.kind==='refine' && c.id===i.id)
+          return <button key={i.id} className="secondary" aria-pressed={selected} disabled={locked}
+            onClick={()=>stage({kind:'refine',id:i.id},selected)}>{selected?'✓ ':''}#{i.slot!+1} {i.name} · {i.quality}</button>
+        })}</div>
+      </details>
+    </section>}
+    <p>{guild.freeSlots===0?'仓库已满，可先在游戏内整理，或给空装备槽换装后再补入。':'只补入仓库，不动在身装备。应用后可在「角斗士」里换装。'}</p>
+    {!items.length && <p>没有符合条件的装备。</p>}
+    <div className="ggmCards">
+      {items.map(g=>{
+        const target=targets.get(g.id)??g.owned
+        const update=(n:number)=>stage({kind:'stock',id:g.id,target:n},n<=g.owned)
+        return <section className="ggmBlock ggmStock" key={g.id}>
+          <div className="ggmRow"><b>{g.name}</b><small>{g.quality}</small></div>
+          <p>{g.detail}</p>
+          <div className="ggmRow"><small>仓库 {g.owned} 件{target>g.owned?' → '+target+' 件':''}</small>
+            <div className="ggmWrap">
+              <button className="secondary" aria-label={'减少 '+g.name} disabled={locked||target===g.owned} onClick={()=>update(target-1)}>−</button>
+              <button className="secondary" aria-label={'补入 '+g.name} disabled={locked||count>=guild.freeSlots} onClick={()=>update(target+1)}>＋ 1</button>
+            </div>
+          </div>
+        </section>
+      })}
+    </div>
+  </>
+}
+
 export function Resources({ resources, drafts, stage }: Editing & { resources: Stat[] }) {
+  function restock(target:number) {
+    const needed=resources.filter(r=>r.value<target && target<=r.max && !drafts.some(c=>c.kind==='resource' && c.id===r.id))
+    return <button className="secondary" disabled={!needed.length} onClick={()=>needed.forEach(r=>
+      stage({kind:'resource',id:r.id,value:target}))}>全部补至 {target.toLocaleString('zh-CN')} · {needed.length} 项</button>
+  }
   return (
     <>
       <div className="ggmHeading">
         <Coins size={19} />
         <h2>公会资源</h2>
-        <small>输入目标总量，或使用快捷增加。</small>
+        <small>批量只补不足，保留已编辑项。</small>
+        {restock(10000)}{restock(1000000)}
       </div>
       <div className="ggmCards">
         {resources.map((r) => {
@@ -367,7 +518,7 @@ function FighterCard({ fighter, ...editing }: Editing & { fighter: Fighter }) {
         </div>
         <div>
           <h2>
-            {fighter.name} <small>#{fighter.slot + 1}</small>
+            <span translate="no">{fighter.name}</span> <small>#{fighter.slot + 1}</small>
           </h2>
           <p>
             {fighter.job} · 等级 {fighter.level} · 站位 {fighter.position}
@@ -451,6 +602,8 @@ export function Roster(editing: Editing) {
     return matches(query, identity(f), '等级'+f.level, f.role, f.position, ...f.gear.concat(f.traits).map((i) => i.name))
   })
   if (sort) visible.sort((a,b) => sort === 'high' ? b.level-a.level : a.level-b.level)
+  const points=prepareFighters(visible,drafts,'points',500)
+  const levels=prepareFighters(visible,drafts,'level',31)
   const selected = visible.find((f) => f.id === focus) ?? visible[0]
   return (
     <div className="ggmRoster">
@@ -484,12 +637,19 @@ export function Roster(editing: Editing) {
             <option value="low">等级从低到高</option>
           </select>
         </div>
+        <div className="ggmToolbar">
+          <small style={{gridColumn:'1/-1'}}>批量补足筛选结果，跳过不可用和已编辑项</small>
+          <button className="secondary" disabled={editing.locked||!points.length}
+            onClick={()=>points.forEach(c=>editing.stage(c))}>500 属性点 · {points.length} 人</button>
+          <button className="secondary" disabled={editing.locked||!levels.length}
+            onClick={()=>levels.forEach(c=>editing.stage(c))}>31 级 · {levels.length} 人</button>
+        </div>
         <div className="ggmList">
           {visible.map((f) => (
             <button key={f.id} aria-current={selected?.id === f.id} onClick={() => setFocus(f.id)}>
               <div>
                 <b>
-                  {f.name} <small>#{f.slot + 1}</small>
+                  <span translate="no">{f.name}</span> <small>#{f.slot + 1}</small>
                 </b>
                 <small>
                   {f.job} · 等级 {f.level} · 站位 {f.position}
@@ -630,6 +790,8 @@ function BuildCard({ build, guild, drafts, stage, free, locked }: Editing & { bu
 
 export function PerfectGladiators(editing: Editing) {
   const { guild, drafts } = editing
+  const ready = guild.fighters.filter(f => f.growth && !drafts.some(d =>
+    d.kind === 'squad' || affects(d,f.id)))
   const [query, setQuery] = useState('')
   const [job, setJob] = useState('')
   const [role, setRole] = useState('')
@@ -657,6 +819,18 @@ export function PerfectGladiators(editing: Editing) {
         <small>
           已选新增 {added} 人 · 还可新增 {free} 人
         </small>
+      </div>
+      <div className="ggmWrap ggmGrowth">
+        <div>
+          <b>优化已有角斗士</b>
+          {ready.length ? <details><summary>查看 {ready.length} 人待补项</summary>
+            {ready.map(f => <p key={f.id}>{identity(f)} · {f.growth?.detail}</p>)}</details> :
+            <small>暂无待补项。仅检查可识别的预设，跳过自定义搭配和已选成员。</small>}
+        </div>
+        <button type="button" className="secondary" disabled={editing.locked || !ready.length}
+          onClick={() => ready.forEach(f => editing.stage({kind:'build',build:f.growth!.build,target:f.id}))}>
+          <Sparkles size={15}/>一键优化{ready.length ? ' · '+ready.length+' 人' : ''}
+        </button>
       </div>
       <p>
         新增占用宿舍空位。强化补足属性并替换装备与可培养特质，换下的物品退回仓库。可跨职业多选后一起应用。

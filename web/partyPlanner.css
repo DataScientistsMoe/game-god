@@ -42,3 +42,15 @@
 
 @media (min-width:900px) { .partyGuide { min-height:3.3em } }
 .partyConfirm .partyWarn { color:#ffc17b }
+
+.partyGrowth {
+  padding: 14px 16px;
+  margin: 14px 0 8px;
+  background: #1b292a;
+  border: 1px solid #ffffff16;
+  border-radius: 12px;
+}
+.partyGrowth > div { flex: 1 1 260px; }
+.partyGrowth p { margin: 4px 0 0; font-size: 13px; }
+.content .partyGrowth select { width: auto; max-width: 100%; font-size: 13px; padding-right: 22px; }
+.partyGrowth > .primary { white-space: nowrap; }

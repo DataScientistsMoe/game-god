@@ -1,87 +1,56 @@
+<div align="center">
+
+<img src="web/logo.svg" alt="GameGod" width="76">
+
 # GameGod
 
-GameGod 是运行在 Mac 本机的 Steam 单机游戏修改器。浏览器显示游戏库和编辑表单，Node.js 服务读取 Steam 清单并调用各游戏的适配器。双击同级目录的 `Game-God-Builds/GameGod/GameGod.app` 或 `启动GameGod.command` 即可打开。更新后请先退出旧服务再重新打开。
+**为 Mac 上的 Steam 单机游戏准备的本地修改器**
 
-| 游戏 | 何时使用 | 主要功能 |
-|---|---|---|
-| [角斗士公会经理](docs/gladiator-manager.md) · 1043260 | 游戏保存退出、Steam 完成同步后 | 旧档导入、培养配装、29 套流派、5 套阵容、公会资源与备份恢复 |
-| [放置之路：古神复苏](#放置之路启动) · 4243990 | 通过模组版启动，进入城镇后 | 玩法倍率、背包、装备、角色与天赋、完美佣兵 |
+A local trainer and save editor for four Steam games on Apple silicon.
 
-## 放置之路启动
+[**下载 macOS 版 · Download**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip)　·　[English guide](README.en.md)　·　[Wiki](https://github.com/DataScientistsMoe/game-god/wiki)　·　[版本记录](https://github.com/DataScientistsMoe/game-god/releases)
 
-1. 登录 Steam，退出《放置之路》普通版和旧版综合面板。旧面板与网页共用一组请求文件，同一时间使用一个即可。
-2. 双击 `../Game-God-Builds/GameGod/启动GameGod.command`，或在仓库根目录执行 `npm start`。打开 [本机页面](http://127.0.0.1:42731)，保留终端窗口。按 Ctrl+C 停止网站。
-3. 在游戏页点击「启动游戏」。游戏显示主菜单后选择「继续游戏」，进入城镇，再刷新需要的分类。请在编辑前确认赛季与存档槽位。倍率可提前调整，连接后点击「一键应用」才写入游戏。
-4. 「角色与天赋」先选佣兵，在同一页修改经验、品级、属性、天赋点和天赋等级。切换佣兵或分类时保留草稿，底部只应用当前佣兵的修改。其他页面按当前分类应用。点待应用项数可逐项查看或撤销，搜索不会缩小应用范围。
-5. 批量修改按顺序执行，遇到失败会停止，已生效的修改不会回滚。连接中断或切换存档时会清除原草稿，请先刷新核对结果再继续。
-6. 如果加载器卡在启动阶段，退出该游戏后重试。写入超时时先刷新核对结果，避免重复增加数值。
+macOS 14+　/　Apple 芯片　/　中文 & English　/　v2.8.0
 
-## 完美佣兵
+</div>
 
-GameGod 2.5.0 和同版游戏插件支持《放置之路》2.0.2 流派菜单里的 6 个职业、32 个流派。首次使用前请备份存档。进入城镇后打开「完美佣兵」，确认上方赛季、槽位与名册空位。
+![GameGod 游戏库与放置之路的四项倍率](docs/screenshots/idle.png)
 
-- 按职业筛选，或搜索流派、定位、技能、装备和符文。展开「配装详情」可查看基础属性、优先词条和八件装备。点「添加佣兵」直接加入名册，不改变出战阵容。
-- 勾选多个流派后可以切换职业继续选择。点已选流派可取消，点「批量添加」按列表顺序逐个保存。遇到中断请先核对名册，避免重复添加。
-- 在「队伍配置」选择 3、4 或 5 人。每队的前 3 人是核心，第 4、5 人依次补强。同一关卡可出战的人数由游戏决定。目标人数只决定本次处理哪些位置，选择较小人数不会撤下其他位置。
-- 展开「当前出战」核对实际队员。「补齐」优先复用本队相同流派和可用的待命佣兵，缺什么补什么。流派按职业、基础技能及六个技能位识别。其他队的出战成员不会被挪用。确认前请核对调位、新招、统一命名和待命清单。可单队操作或点「三队一起」。
-- 「整队新招」会额外招募整队，原出战成员保留在名册。只想补人时用「补齐」。冒险结束后先在游戏内结算回城。换到能上更多人的关卡后刷新，再点「安排出战」。名册满时不会自动升级崇拜者或解雇佣兵。
-- 「一键完美」按所选方案强化已匹配的成员，保留原编号，已达标的沿用原配装。自定义技能组可在「佣兵名册」里选择同职业流派，单人强化并保留姓名。强化会替换属性、技能、天赋和装备，原装备连同符文退回装备背包，空间不足时需先整理背包。
+## 直接使用
 
-| 方案 | 3 人核心 | 第 4 人 | 第 5 人 |
-| --- | --- | --- | --- |
-| 一队 · 破晓 | 血誓战士、穿透猎人、图腾祭司 | 圣光神官 | 火力佣兵 |
-| 二队 · 惊雷 | 天罚神官、雷法、图腾祭司 | 迅雷佣兵 | 战吼战士 |
-| 三队 · 长夜 | 霜狼猎人、巨弩佣兵、图腾祭司 | 弓卫战士 | 祝福神官 |
+1. **[下载 GameGod-macOS-arm64.zip](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip)**，完整解压到可写目录。已包含桌面应用、Node.js 和四款插件，无需编译。GitHub 下方的 `Source code` 供开发者使用。
+2. 在 Steam 安装想玩的游戏，打开一次，保存后退出。双击解压目录里的 **`Setup.command`**。首次设置需联网，按本机游戏版本下载并校验加载器。部分游戏需要 Rosetta 2。
+3. 打开 **`GameGod/GameGod.app`**，右上角切换中英文。先看下表，确认游戏需要在何种状态下编辑。也可以用应用旁的 `.command` 打开浏览器版。
 
-- 每人等级 100、赐福 50，当前职业的 12 个专精、3 个基础和 6 个已选主动天赋加满。施法盈能流的满级精通会提高魔力消耗。
-- 每人配备 8 件 120 级、锻造 +50 的极品装备。优先保留套装和符文之语，最多升级两件同名神话散件。插件给每件装备扩至 3 孔并填入神话符文，部分装备在原版中没有这些孔。游戏升级后请先用副本确认兼容性。
+应用采用本地签名，未经 Apple 公证。请核实[发行页](https://github.com/DataScientistsMoe/game-god/releases/latest)与 [SHA-256 校验和](https://github.com/DataScientistsMoe/game-god/releases/latest/download/SHA256SUMS.txt)，保留系统安全保护。更新请解压到新目录，保留旧目录里的 `Backups`。安装包不含游戏本体、个人存档或备份。
 
-## 背包和物品库筛选
+## 四款游戏能做什么
 
-- 背包和物品库可切换奇物、符文、资源和道具，点衣服图标分别进入已有装备或装备库。符文可按攻击、防御和品质筛选。
-- 已有装备按实际品质、质量、部位和套装筛选。装备品质包括传说、神话等，装备质量包括普通的、优质的、极品的。装备库按模板支持的品质筛选，生成前可在行内确认品级。选项来自游戏表及当前列表。
-- 同一行多选可匹配其中任一项，不同行之间要同时满足。搜索框可用空格组合名称、套装、词条或 ID。已有装备的词条默认折叠，搜索命中时会展开。
-- 在同一存档中切换页面会保留各页筛选和草稿。当前页内筛选隐藏的修改仍会一起应用，底部可点「查看全部修改」核对。重置筛选不会撤销草稿。
+| 游戏与已核对的 Steam Build | 主要功能 | 什么时候用 |
+| --- | --- | --- |
+| [放置之路：古神复苏](PathOfIdle/README.md) · 27492202 | 倍率、装备与符文筛选、完美佣兵、3–5 人编队、进度解锁、魔偶升级、异界符石补给 | 模组版进入城镇，先结算冒险 |
+| [角斗士公会经理](docs/gladiator-manager.md) · 23600457 | 流派、编队、装备升品、公会建设、锁血、耐力、秒杀、变速、金币返还 | 名册编辑先退出，实时辅助用模组版 |
+| [星露谷物语](docs/stardew-valley.md) · 16826371 | 四季备种、自动钓鱼、机器加速、动物照料、六处瞬移、天气与村民好感 | 模组版载入单人农场，睡觉存盘 |
+| [双点医院](docs/two-point-hospital.md) · 20226401 | 批量培训、科室补缺、一次确诊、必定治愈、机器耐久、升级和 Kudosh | 进院保存，用速度栏暂停，关菜单后刷新 |
 
-## 从源码构建
+### 从这里找到功能
 
-使用 Node.js 22.14 或更高版本，在仓库根目录依次执行 `npm ci`、`npm run build`、`npm start`。构建脚本将网页和本机服务打包到同级的 `Game-God-Builds/GameGod/`。服务只监听 `127.0.0.1:42731`，从 Steam 默认目录及其 libraryfolders.vdf 发现已安装游戏，从本机缓存加载图片。
+| 角斗士 · 战斗和消费开关 | 星露谷 · 地图、天气与好感 |
+| --- | --- |
+| [![角斗士实时开关](docs/screenshots/guild.png)](docs/screenshots/guild.png) | [![地图与社交](docs/screenshots/farm.png)](docs/screenshots/farm.png) |
+| **双点医院 · 管理与诊疗** | **放置之路 · 倍率与批量应用** |
+| [![医院管理](docs/screenshots/hospital.png)](docs/screenshots/hospital.png) | [![玩法倍率](docs/screenshots/idle.png)](docs/screenshots/idle.png) |
 
-《放置之路》需要另行准备[游戏插件及其运行环境](PathOfIdle/README.md)。本机构建目录结构如下。
+截图来自实际界面，使用示例数据，点击可看大图。界面语言可以切换，游戏内名称和用户自定义名称可能保留原文。关闭局内辅助只停止后续效果。Kudosh 属于整个生涯，恢复医院槽位会影响其中的所有医院。
 
-```text
-Game-God-Builds/
-  GameGod/
-    启动GameGod.command
-    server.mjs
-    web/
-  PathOfIdle/
-    启动放置之路模组版.command
-    melonloader-launch.sh
-    PathOfIdle.app -> Steam 安装的游戏
-    Mods/PathOfIdleGameEditor.dll
-    MelonLoader.Bootstrap.dylib
-    MelonLoader/
-    runtime/
-    UserData/Loader.cfg
-```
+[完整中文指南](docs/guide.zh-CN.md) · [功能对照与验证范围](docs/trainer-comparison.md) · [安装与恢复](https://github.com/DataScientistsMoe/game-god/wiki/Setup) · [源码构建](docs/guide.zh-CN.md#从源码构建)
 
-## 分类筛选与批量编辑回归测试
+## 使用声明
 
-在仓库根目录执行以下命令。测试使用内存中的模拟适配器，不连接游戏。
+仅供个人研究和获得许可的单机使用。请遵守 [Steam 订户协议](https://store.steampowered.com/subscriber_agreement/#4)和各游戏条款，勿用于联机、竞技或反作弊环境。项目与 Valve 及游戏厂商无关联，按现状提供，不保证兼容性或存档安全。请先独立备份并自行评估风险。
 
-```sh
-./node_modules/.bin/esbuild tests/*.test.ts --bundle --platform=node --format=esm --outdir=../Game-God-Builds/tests --out-extension:.js=.mjs
-node --test ../Game-God-Builds/tests/*.test.mjs
-```
+## English
 
-## 接入其他游戏
+[Download the Mac app](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [English features, screenshots and setup](README.en.md) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki)
 
-查看[九款游戏接入计划](docs/multi-game-plan.md)和[逐款开发提示词](docs/game-prompts.md)。离线存档适配可参考[角斗士公会经理模块](server/ggm/index.ts)与[操作说明](docs/gladiator-manager.md)。早期[交互原型](docs/gladiator-preview.html)仅展示示例数据。
-
-1. 按 Steam AppID 新增模块，实现 [Adapter](server/adapter.ts)。参考 [pathOfIdle.ts](server/pathOfIdle.ts) 定义分类、倍率范围和启动入口，在 [server/index.ts](server/index.ts) 的 adapters 数组注册。
-2. 游戏端负责读取和修改游戏状态。实现 `status`、`launch`、`request`，把数据转换为 [Row、Action 和字段](shared/model.ts)。同一通信协议可复用 [JsonEditor](server/jsonEditor.ts)，其他协议可以单独实现。工具和依赖放在独立的游戏运行目录。
-3. 读取时返回当前会话和存档的 token。写入时由游戏端再次核对 token、操作及数值范围。测试新建会话、切换存档、断线与恢复，避免向旧存档重放指令。
-4. 重新构建并重启服务。游戏列表和编辑表单自动使用适配器返回的数据。
-
-游戏加载方案取决于引擎。当前项目使用 [MelonLoader](https://github.com/LavaGang/MelonLoader) 对接 Unity。若扩展到《星露谷物语》，可使用 [SMAPI](https://github.com/Pathoschild/SMAPI) 开发独立模组。
+Extract the entire ZIP, run `Setup.command` and open `GameGod/GameGod.app`. Requires macOS 14+ on Apple silicon and compatible Steam builds. For personal research and permitted solo play only. Follow platform and publisher terms. Back up your saves first.

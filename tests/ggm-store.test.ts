@@ -111,3 +111,22 @@ test('first-day market activity and aliased file names cannot be imported over',
     assert.ok(!get('slot-1')&&!get('slot-2'))
   }
 })
+
+test('progress previews do not write, apply refreshes capacity, and restore returns both files',t=>{
+  const {call,get,run}=fixture(t)
+  const imported=run(call({op:'read'}),{op:'import',destination:'slot-1'})
+  const original=get().raw
+  const changes:Command['changes']=[{kind:'progress',id:'Unit Storage'},{kind:'progress',id:'Tavern'}]
+  const preview=run(imported,{op:'preview',changes})
+  assert.equal(preview.guild?.capacity,36)
+  assert.equal(preview.changes?.length,2)
+  assert.deepEqual(get().raw,original)
+  const updated=run(imported,{op:'apply',changes})
+  assert.equal(updated.guild?.capacity,36)
+  assert.equal(get().data.guildBuildingsOwned,'Tavern,3')
+  assert.deepEqual(get().raw.quest,original.quest)
+  assert.throws(()=>run(imported,{op:'apply',changes}),/变化/)
+  const backup=updated.backups.find(b=>!imported.backups.some(old=>old.id===b.id))!
+  run(updated,{op:'restore',backup:backup.id})
+  assert.deepEqual(get().raw,original)
+})

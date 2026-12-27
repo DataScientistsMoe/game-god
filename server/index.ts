@@ -5,6 +5,9 @@ import { join, dirname, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { artwork, scan } from './steam'
 import { pathOfIdle } from './pathOfIdle'
+import { twoPointHospital } from './hospital'
+import { stardew } from './farm'
+import { battleChannel } from './ggm/battle'
 import { gladiator } from './ggm'
 import { applyBatch, parseChange } from './batch'
 import type { BatchResult, Edit, Result } from '../shared/model'
@@ -13,7 +16,10 @@ const root = dirname(fileURLToPath(import.meta.url))
 const web = join(root, 'web')
 const builds = dirname(root)
 const guild = gladiator(builds)
-const adapters = [pathOfIdle(builds), guild]
+const battle = battleChannel(builds)
+const farm = stardew(builds)
+const hospital = twoPointHospital(builds)
+const adapters = [pathOfIdle(builds), guild, farm, hospital]
 const files = new Map<string, string>([['/', join(web, 'index.html')]])
 for (const asset of readdirSync(join(web, 'assets')))
   files.set('/assets/' + asset, join(web, 'assets', asset))
@@ -88,6 +94,14 @@ const server = createServer(async (req, res) => {
         adapter.launch()
         return json(adapter.status())
       }
+      if (adapter === hospital && post && op === 'hospital' && !category) {
+        return json(await hospital.command(await readInput(req, 65536)))
+      }
+      if (adapter === farm && post && op === 'farm' && !category) {
+        return json(await farm.command(await readInput(req, 32768)))
+      }
+      if (adapter === guild && post && op === 'battle' && !category)
+        return json(await battle(await readInput(req,1024)))
       if (adapter === guild && post && op === 'guild' && !category) {
         const input = await readInput(req, 131072)
         return json(guild.command(input))

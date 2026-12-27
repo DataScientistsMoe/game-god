@@ -14,8 +14,11 @@ import {
   Swords,
 } from 'lucide-react'
 import type { BatchResult, Change, Game, Result, Row, Scale, Status } from '../shared/model'
+import { useContext } from 'react'
+import { LanguageContext } from './i18n/render'
 import { api } from './api'
 
+import { ProgressPanel } from './progress'
 import { Heroes } from './heroes'
 import { PerfectMercenaries } from './perfect'
 import { Records } from './records'
@@ -33,6 +36,7 @@ interface Props {
 }
 
 export function Trainer({ game, loved, favorite, offline, applying }: Props) {
+  const language=useContext(LanguageContext)
   const [status, setStatus] = useState(disconnected)
   const [categoryId, setCategoryId] = useState(game.trainer?.categories[0].id)
   const category = game.trainer?.categories.find((c) => c.id === categoryId)
@@ -117,7 +121,7 @@ export function Trainer({ game, loved, favorite, offline, applying }: Props) {
       })
       .catch((e) => {
         if (serial !== generation.current) return
-        const needsRestart = category.layout === 'perfect' && /^未知的编辑分类[。.]?$/.test(e.message)
+        const needsRestart = ['perfect','progress'].includes(category.layout ?? '') && /^未知的编辑分类[。.]?$/.test(e.message)
         setError(needsRestart ? '当前运行的游戏模组版本过旧。请退出游戏，再通过 GameGod 重新启动。' : e.message)
       })
       .finally(() => {
@@ -248,7 +252,7 @@ export function Trainer({ game, loved, favorite, offline, applying }: Props) {
             Steam <span /> macOS
           </div>
           <h1>{game.title}</h1>
-          {game.name !== game.title && <p>{game.name}</p>}
+          {language==='zh' && game.name !== game.title && <p>{game.name}</p>}
           <div className="actions">
             {game.trainer ? (
               <button
@@ -387,7 +391,9 @@ export function Trainer({ game, loved, favorite, offline, applying }: Props) {
               <p>启动游戏并进入存档后可用</p>
             </div>
           ) : result?.rows ? (
-            category.layout === 'heroes' ? (
+            category.layout === 'progress' ? (
+              <ProgressPanel key={editor.rows[0]?.id} editor={editor} />
+            ) : category.layout === 'heroes' ? (
               <Heroes key={result.token} editor={editor} />
             ) : category.layout === 'perfect' ? (
               <PerfectMercenaries key={result.token} editor={editor} notice={notice} />

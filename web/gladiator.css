@@ -225,3 +225,26 @@
   .ggm .ggmTop .ggmHeading h2 { font-size: 15px }
   .ggm .ggmTop .ggmHeading .ggmTag { font-size: 11px }
 }
+
+.ggm .ggmProgress .ggmBlock { margin-top: 14px }
+.ggm .ggmProgressGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(212px, 100%), 1fr)); gap: 8px }
+.ggm .ggmProgressGrid .ggmPill { justify-content: flex-start; align-items: flex-start; text-align: left; padding: 12px; gap: 10px }
+.ggm .ggmProgressGrid .ggmPill > svg { flex: none; margin-top: 2px }
+.ggm .ggmProgressGrid .ggmPill > span { display: grid; gap: 4px }
+.ggm .ggmProgressGrid b { font-size: 14px; color: #e7eef5 }
+.ggm .ggmProgressGrid small { font-size: 12px }
+.ggm .ggmProgressGrid .ggmPill:disabled { opacity: .8; background: #191e26 }
+.ggm .ggmProgressGrid .ggmPill:disabled svg { color: var(--mint) }
+.ggm .ggmProgress .ggmToolbar .search { width: min(100%, 320px) }
+
+.ggmGrowth { justify-content:space-between; padding:12px 0; }
+.ggmGrowth small,.ggmGrowth summary { display:block; margin-top:5px; font-size:13px; color:#a9b9ce; }
+.ggmGrowth summary { cursor:pointer; color:var(--mint); }
+
+.ggm .ggmStock {display:flex;flex-direction:column;gap:10px}
+.ggm .ggmStock .ggmRow:last-child {margin-top:auto}
+.ggm .ggmRoster .ggmToolbar .secondary {padding:6px 3px;font-size:12px;white-space:normal;height:auto}
+.ggm .ggmBattle {margin:12px 0}
+.ggm .ggmBattle fieldset.ggmWrap {display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ggm .ggmBattle select {width:auto}
+.ggm .ggmBattle button[aria-pressed=true] {color:var(--mint);border-color:#468d7b;background:#192e2d}

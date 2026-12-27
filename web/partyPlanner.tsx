@@ -1,3 +1,4 @@
+import { searchable } from './i18n'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { CheckCircle2, ChevronDown, LoaderCircle, Sparkles, Users } from 'lucide-react'
 import type { Change, Row, Formation, FormationSeat } from '../shared/model'
@@ -22,7 +23,7 @@ const line = (seat: FormationSeat, recruit: boolean) => {
 }
 const needsUpgrade = (s: FormationSeat) => s.match && !s.complete
 
-function Confirmation({ intent, rows, close, apply }: {
+export function Confirmation({ intent, rows, close, apply }: {
   intent: Intent; rows: Map<string, Row>; close: () => void; apply: () => void
 }) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -39,7 +40,14 @@ function Confirmation({ intent, rows, close, apply }: {
   return (
     <dialog ref={ref} className="perfectDialog partyConfirm" aria-labelledby="partyTitle" onCancel={close}>
       <h2 id="partyTitle">{label}</h2>
-      {view ? <>
+      {action === 'perfect.optimize' ? <>
+        <p>{row.title} · {row.detail}</p>
+        <div className="partyPreview">{row.value.split('\n').map((line,i) => {
+          const [name,detail] = line.split('　')
+          return <div key={i}><b>{name}</b><span className={detail?.startsWith('跳过')?'partyWarn':undefined}>{detail}</span></div>
+        })}</div>
+        <p>仅提升等级、补齐已开放的技能和专精，保留已有技能、专精、装备和站位。确认后先备份再保存，新增技能可能增加魔力消耗。</p>
+      </> : view ? <>
         <p>{view.team === -1 ? '全部三队' : row.title} · 每队 {view.size} 人　新增 {view.seats.filter(s => newTeam || !s.match).length} 人
          　出战 {view.seats.filter(s => s.deploy).length} 人　待命 {view.seats.filter(s => !s.deploy).length} 人</p>
         {newTeam && <p className="partyWarn">整队新招会为每个位置创建新人，即使名册中已有相同流派。原成员会保留，可能出现同名佣兵。</p>}
@@ -70,16 +78,22 @@ function Member({ member, rows, options, busy, ask }: {
 }) {
   const [picked,setPicked]=useState('')
   const [,team,index,id]=member.id.split('/')
+  const growth = Array.from(rows.values()).find(r=>r.id.startsWith('growth/hero'+id+'/'))
   const current = options.find(r => r.detail === '已完美')
   const chosen = options.find(r=>r.id.split('/')[2] === picked) ?? current ??
     options.find(r=>r.id.split('/')[2] === member.parent)
   const label = (r: Row) => rows.get(r.id.split('/')[2])?.value
   return <article className="partyMember">
     <div className="partyFlex">
-      <b>{member.title}</b><small>#{id} · {Number(team)<0?'待命':teamName(Number(team))+' / '+(Number(index)+1)+' 号位'}</small>
+      <b translate="no">{member.title}</b><small>#{id} · {Number(team)<0?'待命':teamName(Number(team))+' / '+(Number(index)+1)+' 号位'}</small>
       {current && <span className="partyStatus">{label(current)} · 已完美</span>}
     </div>
     <p>{member.detail}</p>
+    {growth && allowed(growth,'perfect.optimize') && <div className="partyFlex">
+      <button type="button" className="secondary" disabled={busy}
+        onClick={()=>ask({row:growth,action:'perfect.optimize',label:'优化当前流派'})}>优化等级与天赋</button>
+      <small>{growth.detail}</small>
+    </div>}
     <details><summary>查看装备和符文</summary><p>{member.value}</p></details>
     {!!options.length && <div className="partyFlex">
       <select aria-label={member.title+' 的目标流派'} value={chosen?.id.split('/')[2]??''} disabled={busy} onChange={e=>setPicked(e.target.value)}>
@@ -87,24 +101,28 @@ function Member({ member, rows, options, busy, ask }: {
         {options.map(r=><option key={r.id} value={r.id.split('/')[2]}>{label(r)}{r.detail==='已完美'?' · 已完美':''}</option>)}
       </select>
       <button type="button" className="secondary" disabled={!chosen || busy || !allowed(chosen,'perfect.train')}
-        onClick={()=>chosen && ask({row:chosen,action:'perfect.train',label:'强化单名佣兵'})}>强化为完美</button>
+        onClick={()=>chosen && ask({row:chosen,action:'perfect.train',label:'重配单名佣兵'})}>重配流派</button>
       {chosen?.detail && chosen.detail!=='已完美' && <small>{chosen.detail}</small>}
     </div>}
   </article>
 }
 
 export function PartyPlanner({editor,capacity,members,feedback,onSubmit}:Props) {
+  const [scope,setScope]=useState('all')
+  const scopes=editor.rows.filter(r=>r.id.startsWith('growth/') && !r.id.startsWith('growth/hero'))
+  const growth=scopes.find(r=>r.id.split('/')[1]===scope) ?? scopes[0]
   const [size,setSize]=useState(5)
   const [intent,setIntent]=useState<Intent>()
   const [filter,setFilter]=useState('all')
   const [query,setQuery]=useState('')
   const [pending,setPending]=useState('')
+  const [growthFeedback,showGrowthFeedback]=useState(false)
   const map=new Map(editor.rows.map(r=>[r.id,r]))
   const proposals=editor.rows.filter((r):r is Proposal=>r.formation?.size===size)
   const group=proposals.find(r=>r.formation.team===-1)
   const cards=proposals.filter(r=>r.formation.team>=0)
   const visible=members.filter(m=>(filter==='all'||filter===m.id.split('/')[1]) &&
-    (m.title+' '+m.detail+' '+m.value).toLowerCase().includes(query.trim().toLowerCase()))
+    searchable((m.title+' '+m.detail+' '+m.value)).toLowerCase().includes(query.trim().toLowerCase()))
   function actions(row:Proposal) {
     const v=row.formation
     const all=v.team===-1
@@ -126,7 +144,7 @@ export function PartyPlanner({editor,capacity,members,feedback,onSubmit}:Props) 
       {!!rank && !v.block && v.returned>v.bagFree && <small className="partyWarn">强化还需 {v.returned-v.bagFree} 格装备背包空间。</small>}
       <div className="partyFlex">
         {(fill||need>0||shift>0) && button('perfect.fill',need?'补齐 '+need+' 人':shift?'安排出战':'统一命名',true)}
-        {rank>0 && button('perfect.upgrade', (need?'补齐并强化':'一键完美')+' · '+rank+' 人',!fill)}
+        {rank>0 && button('perfect.upgrade', (need?'补齐并重配':'重配流派')+' · '+rank+' 人',!fill)}
         {!fill && !need && !rank && !shift && !v.block && <span className="partyStatus"><CheckCircle2 size={14}/> 已配齐</span>}
         {!all && button('perfect.recruit','整队新招')}
       </div>
@@ -140,12 +158,23 @@ export function PartyPlanner({editor,capacity,members,feedback,onSubmit}:Props) 
         <h2>队伍配置</h2>
         <span className="perfectCapacity">{capacity}</span>
       </div>
+      {growth && <div className="partyFlex partyGrowth">
+        <div><b>随进度优化佣兵</b><p>{growth.detail}</p></div>
+        <select aria-label="优化范围" disabled={editor.busy} value={growth.id.split('/')[1]} onChange={e=>setScope(e.target.value)}>
+          {scopes.map(r=><option key={r.id} value={r.id.split('/')[1]}>{r.title}</option>)}
+        </select>
+        <button className="primary" type="button" disabled={editor.busy||!allowed(growth,'perfect.optimize')}
+          onClick={()=>setIntent({row:growth,action:'perfect.optimize',label:'优化当前流派'})}>
+          <Sparkles size={15}/>一键优化</button>
+      </div>}
+      {growth && <p>按当前流派补齐跨职业技能和启发专精。保留原装和站位，冒险结束后请先结算再刷新。</p>}
+      {growthFeedback && feedback}
       <div className="partyFlex partySizes" role="group" aria-label="目标人数">
         {[3,4,5].map(n=><button type="button" key={n} aria-pressed={size===n} onClick={()=>setSize(n)} disabled={editor.busy}>{n} 人队</button>)}
         <small>{['先配齐前排、输出与增益','保留三人核心，再补一名关键队员','补齐两名扩展队员，应对后期关卡'][size-3]}</small>
       </div>
-      <p>先看各队当前阵容，再按目标人数补缺。优先沿用已有流派，超出当前上场限制的成员留在名册。切换关卡后刷新，点「安排出战」调入待命成员。选择较小人数不会撤下其余位置。</p>
-      {!cards.length && <p className="partyWarn">暂无可读取的队伍，请解锁冒险队，或重启模组版加载 2.5.0 插件。</p>}
+      <p>补缺优先沿用已有流派，未开放的位置留在名册待命。切换关卡后刷新，点「安排出战」调入。</p>
+      {!cards.length && <p className="partyWarn">暂无可读取的队伍，请解锁冒险队，或重启模组版加载最新插件。</p>}
       <div className="partyGrid">
         {cards.map(row=>{
           const v=row.formation
@@ -174,7 +203,7 @@ export function PartyPlanner({editor,capacity,members,feedback,onSubmit}:Props) 
         })}
       </div>
       {group && <div className="partyAll partyFlex"><div><b>三队一起 · 每队 {size} 人</b><p>{group.detail} · 计划上场 {group.formation.seats.filter(s=>s.deploy).length} 人</p></div>{actions(group)}</div>}
-      {feedback}
+      {!growthFeedback && feedback}
     </section>
     {!!members.length && <details className="perfectRoster">
       <summary>佣兵名册 · {members.length} 人　查看实装或单人强化</summary>
@@ -193,6 +222,7 @@ export function PartyPlanner({editor,capacity,members,feedback,onSubmit}:Props) 
     {intent && <Confirmation intent={intent} rows={map} close={()=>setIntent(undefined)} apply={async()=>{
       if(editor.busy)return
       setIntent(undefined)
+      showGrowthFeedback(intent.action==='perfect.optimize')
       setPending(intent.row.id+intent.action)
       try{await onSubmit({row:intent.row.id,action:intent.action,values:{}})}finally{setPending('')}
     }}/>}

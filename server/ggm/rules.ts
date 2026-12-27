@@ -1,13 +1,12 @@
 import type { Build, Diff, Fighter, Guild, GuildChange, Item, Stat } from '../../shared/ggm'
+import { progress, type Buildings } from './progress'
 import { builds, squads, type Recipe } from './builds'
-import { listTraits, makeLoadout, makeTraits, maxGear, maxTraits, parseGear, parseTraits, traitAllowed, traitTier } from './items'
+import { gearCatalog, listTraits, makeLoadout, makeTraits, maxGear, maxTraits, parseGear, parseTraits, traitAllowed, traitTier } from './items'
 
 type Labels = Record<string, string>
-type Player = {
+type Player = Buildings & {
   inventoryUnits: string
   inventoryGlyphs: string
-  specialGuildBuildings: string
-  guildBuildingsOwned: string
   totalDays: number
 }
 type Unit = { fields: string[]; name: string; job: string; level: number; slot: number }
@@ -87,13 +86,42 @@ function statList(u: Unit): Stat[] {
 function slotted(items: Item[], count: number): Item[] {
   return Array.from({length: count}, (_, slot) => items.find(i=>i.slot===slot) || {id:'', slot, name:'空槽', detail:''})
 }
+// Only offer automatic top-ups for an unambiguous preset. A different
+// item, rarity or trait in any occupied slot belongs to the player's build.
+function growth(u: Unit, labels: Labels, candidates: Recipe[]): Fighter['growth'] {
+  if (blocked(u) || !candidates.length) return
+  const gear = pieces(u.fields[F.gear]).filter(g => g.slot !== maxGear)
+  const traits = parseTraits(u.fields[F.traits],labels)
+  if (!slotsUnique(gear,maxGear) || new Set(traits.map(t=>t.slot)).size !== traits.length ||
+      (gear.length < 3 && traits.length < 2)) return
+  const matches = candidates.filter(p => {
+    const expected = pieces(makeLoadout(p.gear,labels))
+    return gear.every(g => {
+      const target = expected[g.slot]
+      return target.key === g.key && (target.data.split('_')[5] || 'Ordinary') === (g.data.split('_')[5] || 'Ordinary')
+    }) && traits.every(t => p.traits[t.slot!] === t.id)
+  })
+  if (matches.length !== 1) return
+  const [p] = matches
+  const stats = u.fields[F.stats].split('.').map(Number)
+  const low = stats.filter((n,i) => n < p.stats[i]).length
+  const missing = maxTraits - traits.length + tokens(u.fields[F.traits],'-').filter(v=>v!=='none' && !v.endsWith('.3')).length
+  const detail = [
+    u.level < presetLevel && '等级升至 ' + presetLevel,
+    low && '补强 ' + low + ' 项属性',
+    gear.length < maxGear && '补 ' + (maxGear-gear.length) + ' 件装备',
+    missing && '完善 ' + missing + ' 项特质',
+  ].filter(Boolean).join(' · ')
+  if (detail) return { build:p.id,detail }
+}
+
 function fighter(u: Unit, labels: Labels, selectable: Item[] = []): Fighter {
   const matching = builds.filter(b => b.job === u.job)
   const gear = slotted(parseGear(u.fields[F.gear], labels), gearCount(u.level))
   const loadout = matching.find(b => b.gear.length === gear.length && gear.every(item=>b.gear.includes(item.id)))
   return {
     id: fighterId(u), name: u.name, level: u.level, job: jobLabel(labels, u.job), slot: u.slot,
-    role: loadout?.role || matching[0]?.role || '其他', blocked: blocked(u), builds: matching.map(p=>p.id),
+    growth: growth(u,labels,matching), role: loadout?.role || matching[0]?.role || '其他', blocked: blocked(u), builds: matching.map(p=>p.id),
     stats: statList(u),
     gear,
     traits: slotted(parseTraits(u.fields[F.traits], labels), traitCount(u.level)),
@@ -167,13 +195,17 @@ function squadPlan(id: string, units: Unit[], root: Player, labels: Labels, free
 }
 
 export function describe(root: Player, labels: Labels): Guild {
-  const { units, bag, capacity } = read(root)
+  const { units, bag, capacity, bagSize } = read(root)
   const traits = listTraits(labels)
   const free = capacity - units.length
   const inventory = parseGear(root.inventoryGlyphs,labels)
     .filter(item=>!bag.find(g=>g.slot===item.slot)?.data.endsWith('_Consumable'))
     .map(item=>({...item,id:item.slot+':'+item.id}))
   return {
+    freeSlots: bagSize-bag.length,
+    stock: gearCatalog(labels).map(item=>({...item, owned:inventory.filter(g=>
+      g.id.split(':')[1]===item.id && g.quality===item.quality).length})),
+    progress: progress(root, labels),
     fighters: units.map(u=>fighter(u,labels,traits)), capacity, inventory, traits,
     builds: builds.map(p=>profile(p,root,free,labels)),
     squads: squads.map(({id})=>{
@@ -274,7 +306,7 @@ export function mutate(root: Player, changes: GuildChange[], labels: Labels): Di
   const returned: Gear[] = []
   const allocated = new Set<string>()
   const original = new Map(units.map(u=>[fighterId(u),u]))
-  const manual = new Set(changes.flatMap(c=>'id' in c ? [c.id] : []))
+  const manual = new Set(changes.flatMap(c=>c.kind!=='stock' && 'id' in c ? [c.id] : []))
   const changedGear = new Set<Unit>()
   const changedTraits = new Set<Unit>()
   const find = (id:string)=>{
@@ -302,6 +334,7 @@ export function mutate(root: Player, changes: GuildChange[], labels: Labels): Di
   }
 
   for(const c of changes) {
+    if (c.kind==='stock'||c.kind==='refine') continue
     if (c.kind==='squad') {
       requireRule(changes.length===1,'请将编队与其他角斗士修改分开应用。')
       requireRule(c.allNew===undefined || typeof c.allNew==='boolean','请重新选择招募方式。')
@@ -405,16 +438,44 @@ export function mutate(root: Player, changes: GuildChange[], labels: Labels): Di
     requireRule(new Set(ids).size===ids.length,'同一名角斗士不能重复学习相同特质。')
   }
   const inventory=bag.filter(g=>!allocated.has(pieceId(g)))
-  const deficit=inventory.length+returned.length-bagSize
-  requireRule(deficit<=0,'替换的装备需要退回仓库，还缺 '+deficit+' 个空位。请先整理或减少替换。')
-  for(const piece of returned){
+  for(const c of changes){
+    if(c.kind!=='refine')continue
+    once('refine/'+c.id)
+    const held=inventory.find(g=>pieceId(g)===c.id)
+    requireRule(held,'需要升品的装备已移出仓库，请刷新或取消对应换装。')
+    const fields=held.data.split('_')
+    const before=parseGear(held.data,labels)[0]
+    requireRule(fields.length===6 && ['Universal Basic','Universal Rare'].includes(fields[5]) &&
+      makeLoadout([held.key],labels).endsWith('_Universal Epic'),'只可将仓库的基础或稀有通用装备升至史诗。')
+    fields[5]='Universal Epic'
+    held.data=fields.join('_')
+    diff.push({label:'仓库 #'+(held.slot+1)+' · '+before.name,before:before.quality!,after:'通用 · 史诗'})
+  }
+  // Count after swaps, including gear that will return to the warehouse.
+  const additions: Gear[]=[]
+  for(const change of changes){
+    if(change.kind!=='stock')continue
+    const {id,target}=change
+    requireRule(typeof id==='string' && Number.isInteger(target) && target>=1 && target<=bagSize,'装备目标数量无效。')
+    once('stock/'+id)
+    const gear=pieces(makeLoadout([id],labels))[0]
+    const item=parseGear(gear.data,labels)[0]
+    const have=[...inventory,...returned].filter(g=>g.key===id &&
+      (g.data.split('_')[5]||'Ordinary')===gear.data.split('_')[5]).length
+    if(have>=target)continue
+    for(let i=have;i<target;i++)additions.push(gear)
+    diff.push({label:'仓库 · '+item.name+' · '+item.quality,before:have+' 件',after:target+' 件'})
+  }
+  const deficit=inventory.length+returned.length+additions.length-bagSize
+  requireRule(deficit<=0,'装备入库还缺 '+deficit+' 个空位。请先整理或减少替换。')
+  for(const piece of [...returned,...additions]){
     let slot=0
     while(inventory.some(g=>g.slot===slot))slot++
     inventory.push(move(piece,slot))
   }
   requireRule(slotsUnique(units,capacity),'编队与现有名册冲突。')
-  const nextUnits=units.sort((a,b)=>a.slot-b.slot).map(u=>u.fields.join(',')+'|').join('')
-  const nextGear=allocated.size||returned.length ? writePieces(inventory) : root.inventoryGlyphs
+  const nextUnits=changes.every(c=>c.kind==='stock'||c.kind==='refine')?root.inventoryUnits:units.sort((a,b)=>a.slot-b.slot).map(u=>u.fields.join(',')+'|').join('')
+  const nextGear=allocated.size||returned.length||additions.length||changes.some(c=>c.kind==='refine') ? writePieces(inventory) : root.inventoryGlyphs
   if(nextUnits===root.inventoryUnits && nextGear===root.inventoryGlyphs)return []
   root.inventoryUnits=nextUnits
   root.inventoryGlyphs=nextGear

@@ -40,6 +40,7 @@ public sealed partial class GameEditor
         RowAction[] Action(bool enabled, string label) => enabled ? new[] { Act("perfect.add",label) } : Array.Empty<RowAction>();
         yield return new Row("teams", "终局编队", "只安排当前模式开放的位置，其余成员留在名册待命。",
             $"佣兵 {lord.GetHeroCountText()} · 空位 {free}", Array.Empty<RowAction>());
+        foreach(var batch in GrowthBatches(season))yield return batch.Row;
         foreach(var row in FormationRows(season)) yield return row;
         var items = TEquip.create();
         var skills = TTalent.create();
@@ -116,12 +117,18 @@ public sealed partial class GameEditor
         var build=TBuilds.create()[plan.Build];
         var job=plan.Build/100;
         Require(build.jobId==job && Game.dataMgr.nowVersionData.heroMaxLevel>=100, "当前版本不支持该流派。");
-        var s=SaveHeroData.Create(0,100,job,5,false);
-        Require(s.jobId==job && s.quality==5 && s.level==100, "未能创建神话佣兵。");
+        int target=Math.Max(100,Inspiration().Level);
+        var s=SaveHeroData.Create(0,target,job,5,false);
+        Require(s.jobId==job && s.quality==5 && s.level==target, "未能创建神话佣兵。");
         s.recruitLevel=s.level;
         s.name=name;
         s.blessLevel=50;
         s.baseSkillId=job*100000+1000+plan.Basic;
+        // Only a newly generated hero may have random cross-job skills replaced.
+        foreach(var row in s.GetAlienSkillRows()){
+            var generated=s.GetAlienSkillOnRow(row);
+            if(generated!=null)s.talentDic.Remove(generated.id);
+        }
         var old = new List<int>();
         foreach(var pair in s.talentDic)
             if (pair.Value.posId/100 == job*10+1 && !pair.Value.isAlien) old.Add(pair.Key);
@@ -183,9 +190,9 @@ public sealed partial class GameEditor
 
     private static void FinishHero(HeroData hero,Plan plan)
     {
-        MaxTalents(hero);
+        Grow(Inspect(hero,plan,Inspiration(),true));
         int extras=plan.Word==0 ? 0 : plan.SecondWord==0 ? 1 : 2;
-        Require(hero.heroTalentData.talentDic.Count==21 && hero.heroTalentData.GetSkillList().Count==6+extras,
+        Require(hero.heroTalentData.GetSkillList().Count==plan.Skills.Length+extras+hero.heroTalentData.GetAlienSkillCount(),
             $"{plan.Name} 的技能数不符合预设。");
         Require(IsComplete(hero,Upgrade(plan)), $"{plan.Name} 的属性、天赋或配装校验失败。");
     }

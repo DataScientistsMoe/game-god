@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { describe, mutate } from '../server/ggm/rules'
 import { builds, squads } from '../server/ggm/builds'
+import { prepareFighters } from '../shared/ggm'
 import type { GuildChange } from '../shared/ggm'
 
 function player() {
@@ -169,4 +170,71 @@ test('junior fighters unlock gear and traits with their level, respecting class 
   reject(root,{...learn,slot:2})
   mutate(root,[{...learn,trait:''}],{})
   assert.equal(inspect().traits[3].id,'')
+})
+
+test('existing builds can fill empty slots and recover stats without replacing custom gear', () => {
+  for (const p of builds) {
+    const root = recruit(p.id)
+    assert.equal(describe(root,{}).fighters[0].growth,undefined)
+    const fields = root.inventoryUnits.slice(0,-1).split(',')
+    fields[1]='35.7000000'
+    fields[2]='1.1200.1.5000.600.30'
+    fields[6]=fields[6].split('-').slice(0,5).join('-')+'-'
+    fields[46]=fields[46].split('-').slice(0,3).join('-').replace('.3-','.1-')+'-'
+    root.inventoryUnits=fields.join(',')+'|'
+    const fighter = describe(root,{}).fighters[0]
+    assert.equal(fighter.growth?.build,p.id)
+    mutate(root,[{kind:'build',target:fighter.id,build:fighter.growth!.build}],{})
+    const after = describe(root,{}).fighters[0]
+    assert.equal(after.growth,undefined)
+    assert.equal(after.level,35)
+    assert.equal(after.stats.find(s=>s.id==='agility')?.value,1200)
+    assert.equal(after.position,fighter.position)
+    assert.equal(root.inventoryGlyphs,'')
+    fields[6]='OtherItem_0_275_0_0_Universal Epic-'+fields[6].split('-').slice(1).join('-')
+    root.inventoryUnits=fields.join(',')+'|'
+    assert.equal(describe(root,{}).fighters[0].growth,undefined)
+  }
+})
+
+test('warehouse tops up exact qualities and rejects malformed orders, overflow and duplicate rows atomically',()=>{
+  const root=player()
+  root.inventoryGlyphs='OrbOfFrost_2_50_0_0_Universal Rare'
+  const view=describe(root,{})
+  assert.equal(view.freeSlots,20)
+  assert.equal(view.stock.find(g=>g.id==='OrbOfFrost')?.owned,0)
+  const stock={kind:'stock' as const,id:'OrbOfFrost',target:2}
+  mutate(root,[stock],{})
+  assert.equal(describe(root,{}).stock.find(g=>g.id===stock.id)?.owned,2)
+  assert.match(root.inventoryGlyphs,/OrbOfFrost_2_50_0_0_Universal Rare/)
+  assert.deepEqual(mutate(root,[stock],{}),[])
+  reject(root,stock,stock)
+  for(const target of [-1,0,1.5,21,10000])reject(root,{...stock,target})
+  reject(root,{...stock,id:'__proto__'})
+  for(const item of view.stock){
+    const copy=player()
+    mutate(copy,[{...stock,id:item.id,target:1}],{})
+    assert.equal(describe(copy,{}).stock.find(g=>g.id===item.id)?.owned,1)
+  }
+})
+test('quick training keeps other draft fields and skips explicitly edited, unavailable and stronger fighters',()=>{
+  const root=recruit(builds[0].id)
+  const [f]=describe(root,{}).fighters
+  const visible=[f,{...f,id:'skip',blocked:'阵亡'},{...f,id:'manual'},{...f,id:'high',stats:f.stats.map(s=>({...s,value:600}))}]
+  assert.deepEqual(prepareFighters(visible,[{kind:'edit',id:'manual',stats:{points:5}},
+    {kind:'edit',id:f.id,name:'甲',stats:{strength:20}}],'points',500),
+    [{kind:'edit',id:f.id,name:'甲',stats:{strength:20,points:500}}])
+})
+
+test('in-place refinement preserves slot and instance data in a full warehouse',()=>{
+  const root=player()
+  root.specialGuildBuildings='Item Storage,1/Unit Storage,2'
+  root.inventoryGlyphs='OrbOfFrost_0_10_0_0_Universal Rare-OrbOfFireAoE_1_15_0_0_Universal Basic-MythriliumDagger_2_10_0_0_Ordinary'
+  const refine={kind:'refine' as const,id:'0:OrbOfFrost'}
+  reject(root,refine,refine)
+  reject(root,{...refine,id:'2:MythriliumDagger'})
+  mutate(root,[refine,{kind:'stock',id:'OrbOfFrost',target:1}],{})
+  assert.equal(describe(root,{}).freeSlots,0)
+  assert.match(root.inventoryGlyphs,/OrbOfFrost_0_10_0_0_Universal Epic/)
+  reject(root,refine)
 })

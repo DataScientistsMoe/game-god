@@ -1,3 +1,4 @@
+import { BattlePanel } from './battle'
 import { useEffect, useRef, useState } from 'react'
 import {
   AlertTriangle,
@@ -23,7 +24,9 @@ import {
   isValid,
   keyOf,
   PerfectGladiators,
+  Progress,
   Resources,
+  Warehouse,
   Roster,
   tabs,
   tabOf,
@@ -209,7 +212,7 @@ export function GladiatorTrainer({ game, applying, loved, favorite, offline }: P
       setRunning(!!next.run)
       setStale(true)
       if (next.error) setError(next.error)
-      else setNotice('已请求 Steam 启动。请在游戏中选择对应存档。')
+      else setNotice('已启动战斗模组版。请在游戏中选择对应存档。')
     } catch (e) {
       setLaunching(false)
       setError((e as Error).message)
@@ -280,6 +283,7 @@ export function GladiatorTrainer({ game, applying, loved, favorite, offline }: P
         blocked={busy}
         launch={() => navigate('launch')}
       />
+      <BattlePanel running={running}/>
       <div className="ggmTop">
         <div className="ggmHeading">
           <h2>存档编辑</h2>
@@ -430,6 +434,10 @@ export function GladiatorTrainer({ game, applying, loved, favorite, offline }: P
                 <section hidden={tab !== '一键编队'}>
                   <Formations {...editing} />
                 </section>
+                <section hidden={tab !== '进度解锁'}>
+                  <Progress {...editing} />
+                </section>
+                <section hidden={tab !== '装备库'}><Warehouse {...editing}/></section>
                 <fieldset disabled={blocked} hidden={tab !== '公会资源'}>
                   <Resources {...editing} resources={data.resources} />
                 </fieldset>

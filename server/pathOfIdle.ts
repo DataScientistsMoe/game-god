@@ -1,4 +1,6 @@
 import { join } from 'node:path'
+import { runeSupply } from '../shared/progress'
+import { scan } from './steam'
 import type { Adapter } from './adapter'
 import type { Row } from '../shared/model'
 import { EditorRequestError, JsonEditor } from './jsonEditor'
@@ -10,7 +12,7 @@ export function pathOfIdle(builds: string): Adapter {
     title: '放置之路：古神复苏',
     name: 'Path of Idle: Old Gods Rising',
     trainer: {
-      version: '2.5.0',
+      version: '2.7.1',
       categories: [
         {
           id: 'play',
@@ -52,6 +54,7 @@ export function pathOfIdle(builds: string): Adapter {
             },
           ],
         },
+        { id: 'progress', layout: 'progress', title: '进度解锁', description: '调整征程、探索和神塔，完成异界与终焉，升级城镇建筑。' },
         { id: 'currency', title: '货币', description: '设置金币、血液和白骨数量，或补到游戏上限。' },
         {
           id: 'inventory',
@@ -84,19 +87,44 @@ export function pathOfIdle(builds: string): Adapter {
           id: 'perfect',
           layout: 'perfect',
           title: '完美佣兵',
-          description: '查看三至五人阵容，补齐空位或强化佣兵。',
+          description: '随进度优化已有流派，补齐三至五人阵容。',
         },
-        { id: 'lord', title: '崇拜者与魔偶', description: '增加崇拜者经验，升级魔偶或分配属性点。' },
+        { id: 'lord', title: '崇拜者与魔偶', description: '一键升级所有魔偶、指定等级或分配属性点。' },
       ],
     },
     status: () => editor.status(),
     launch: () => editor.launch(),
     validate({ action, values: fields }, selected, snapshot) {
+      if (action === 'progress.apply') {
+        const view = selected.progress
+        if (!view || Object.values(fields).some(v => !/^(0|[1-9]\d{0,4})$/.test(v)) ||
+            +fields.chapters > view.names.length || +fields.stages > view.stageCap || +fields.lord > view.lordCap ||
+            view.houses.some(h => +fields['h'+h.id] > 2)) throw Error('解锁目标无效，请刷新。')
+        if (fields.outlandRunes && fields.outlandRunes !== '0' &&
+            !runeSupply(view.runeSlots ?? [], +fields.outlandRunes, +fields.outlands > 0).valid)
+          throw Error('异界符文目标无效或已备齐，请刷新。')
+        for (const g of view.adventures ?? []) {
+          const value = Number(fields[g.key])
+          if (value === 0) continue
+          const clear = g.key === 'outlands' || g.key === 'doom'
+          if (g.block || !Number.isInteger(value) || value < 1 || value > g.max ||
+              Math.max(view.chapters, +fields.chapters) < g.chapter ||
+              (clear ? g.complete || value !== g.max : value === g.current))
+            throw Error(g.name + ' · ' + (g.block || '请检查目标与章节前置。'))
+        }
+      }
       const parent =
         action === 'hero.talent' ? snapshot.rows?.find((r) => r.id === selected.id.split('/')[0]) : selected
       if (parent?.busy) throw Error('该角色正在冒险，请先返回城镇。')
       const operation = selected.actions.find((a) => a.id === action)!
-      for (const f of operation.fields) validateRange(action, f.id, f.label, fields[f.id], selected)
+      for (const f of operation.fields) {
+        validateRange(action, f.id, f.label, fields[f.id], selected)
+        if (action === 'lord.jobs' && (!/^[1-9]\d{0,2}$/.test(fields[f.id]) ||
+            +fields[f.id] < (f.min ?? 1) || +fields[f.id] > (f.max ?? 100)))
+          throw Error(f.label + '的魔偶目标等级无效。')
+        if (action === 'hero.talent' && Number(fields[f.id]) < (f.min ?? 0))
+          throw Error('不能低于启发专精的基础等级。')
+      }
       if (action === 'lord.attributes') {
         const budget = Number(selected.detail.match(/属性点上限 (\d+)$/)?.[1])
         if (Object.values(fields).reduce((sum, value) => sum + Number(value), 0) > budget)
@@ -133,7 +161,15 @@ export function pathOfIdle(builds: string): Adapter {
         if (Number(actual) !== Number(change.values.level)) throw Error(next.message + '未达到目标等级。')
       }
     },
-    request: (category, edit) => editor.request(category, edit),
+    async request(category, edit) {
+      if (category === 'progress' || edit?.action === 'perfect.optimize' || edit?.action === 'lord.jobs') {
+        let flags = 0
+        const game = scan((id, _, f) => { if (id === '4243990') flags = f }).get('4243990')
+        if (game?.build !== '27492202' || flags !== 4)
+          throw Error('游戏更新中或版本未验证，此操作仅支持 Build 27492202。')
+      }
+      return editor.request(category, edit)
+    },
   }
 }
 

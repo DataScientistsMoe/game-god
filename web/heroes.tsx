@@ -1,3 +1,5 @@
+import { searchable } from './i18n'
+import { Confirmation } from './partyPlanner'
 import { useState } from 'react'
 import { ChevronsUp, Crown, Gem, Minus, Plus, Search, Sparkles, UserRound, Users } from 'lucide-react'
 import type { Change, Row } from '../shared/model'
@@ -49,7 +51,7 @@ function HeroFields({ hero, editor }: { hero: Row; editor: Editor }) {
     <>
       <div className="identity">
         <div>
-          <h3>{hero.title}</h3>
+          <h3 translate="no">{hero.title}</h3>
           <span>Lv. {level(hero)}</span>
           <span className="rank" data-grade={gradeField(hero).defaultValue}>
             {gradeName(hero)}
@@ -186,13 +188,14 @@ function Talent({ row, editor }: { row: Row; editor: Editor }) {
         <button
           type="button"
           aria-label={'降低' + row.title}
-          disabled={Number(value) <= 0}
+          disabled={Number(value) <= (f.min ?? 0)}
           onClick={() => update(String(Number(value) - 1))}
         >
           <Minus size={14} />
         </button>
         <NumberBox
           label={row.title + '等级'}
+          min={f.min}
           max={entry ? f.max : undefined}
           value={value}
           onChange={update}
@@ -227,11 +230,12 @@ export function Heroes({ editor }: { editor: Editor }) {
   const [chosen, choose] = useState('')
   const [query, search] = useState('')
   const [talentQuery, searchTalent] = useState('')
+  const [confirmGrowth, setConfirmGrowth] = useState('')
   const [onlyChanges, filter] = useState(false)
 
   const heroes = editor.rows.filter((row) => row.actions.some((a) => a.id === 'hero.quality'))
   const visible = heroes.filter((h) =>
-    [h.title, h.id, h.detail, gradeName(h)].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
+    searchable([h.title, h.id, h.detail, gradeName(h)].join(' ')).toLowerCase().includes(query.trim().toLowerCase()),
   )
   const hero = visible.find((h) => h.id === chosen) ?? visible[0]
   if (!heroes.length) return <p className="empty">暂无可编辑的角色，请进入城镇后刷新。</p>
@@ -248,6 +252,8 @@ export function Heroes({ editor }: { editor: Editor }) {
       editor.stage([...editor.pending.filter((e) => !owns(hero, e.row)), ...changes])
     },
   }
+  const growth = hero && editor.rows.find(row=>row.id.startsWith('growth/hero'+hero.id+'/') &&
+    row.actions.some(a=>a.id==='perfect.optimize'))
   const hasTalentDraft = current.pending.some((edit) => edit.action === 'hero.talent')
   const pendingOnly = onlyChanges && hasTalentDraft
   const talents = hero
@@ -256,7 +262,7 @@ export function Heroes({ editor }: { editor: Editor }) {
   const matches = talents.filter(
     (r) =>
       (!pendingOnly || current.pending.some((e) => e.row === r.id)) &&
-      (r.title + ' ' + r.id).toLowerCase().includes(talentQuery.trim().toLowerCase()),
+      searchable((r.title + ' ' + r.id)).toLowerCase().includes(talentQuery.trim().toLowerCase()),
   )
   return (
     <div className="party">
@@ -300,7 +306,7 @@ export function Heroes({ editor }: { editor: Editor }) {
               }}
             >
               <div>
-                <b>{h.title}</b>
+                <b translate="no">{h.title}</b>
                 <small>
                   Lv. {level(h)}
                   <span className="rank" data-grade={gradeField(h).defaultValue}>
@@ -314,6 +320,12 @@ export function Heroes({ editor }: { editor: Editor }) {
           ))}
         </div>
       </section>
+      {growth && confirmGrowth===growth.id && !current.pending.length && <Confirmation
+        intent={{row:growth,action:'perfect.optimize',label:'优化当前流派'}} rows={new Map()}
+        close={()=>setConfirmGrowth('')} apply={()=>{
+          setConfirmGrowth('')
+          void editor.submit([{row:growth.id,action:'perfect.optimize',values:{}}])
+        }}/>}
       {hero ? (
         <form
           onKeyDown={guardEnter}
@@ -330,6 +342,11 @@ export function Heroes({ editor }: { editor: Editor }) {
             <section className="profile">
               <HeroFields hero={hero} editor={current} />
             </section>
+            {growth && <div className="partyFlex partyGrowth">
+              <div><b>优化当前流派</b><p>{current.pending.length ? '先应用或撤销本人的草稿，再优化。' : growth.detail}</p></div>
+              <button type="button" className="secondary" disabled={!!current.pending.length}
+                onClick={()=>setConfirmGrowth(growth.id)}><Sparkles size={15}/>一键优化</button>
+            </div>}
             <div className="talentHeader">
               <h3>
                 天赋 <small>{talents.length}</small>

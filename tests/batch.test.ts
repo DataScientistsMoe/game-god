@@ -132,3 +132,15 @@ test('a three-party plan needs a current roster and an explicitly offered action
   assert.equal((await submit(fill)).completed, 1)
   assert.equal(calls.length, 1)
 })
+
+test('inspired talents respect the innate level and stale optimization IDs cannot be replayed', async () => {
+  const { initial, calls, run } = setup()
+  initial.rows![1].actions[0].fields[0].min=2
+  assert.match((await run([{...skill,values:{level:'1'}}])).error,/基础等级/)
+  const growth = {row:'growth/hero1/old',action:'perfect.optimize',values:{}}
+  initial.rows!.push({id:'growth/hero1/new',title:'优化',detail:'',value:'',
+    actions:[{id:growth.action,label:'一键优化',fields:[]}]})
+  assert.match((await run([growth])).error,/失效/)
+  assert.equal(calls.length,0)
+  assert.equal((await run([{...skill,values:{level:'3'}}])).completed,1)
+})

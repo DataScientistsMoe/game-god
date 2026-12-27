@@ -1,3 +1,4 @@
+import { searchable } from './i18n'
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { Gamepad2, Heart, LoaderCircle, Play, RotateCcw, Search, X } from 'lucide-react'
 import type { Game } from '../shared/model'
@@ -42,7 +43,7 @@ export function GuildBanner({
             ) : (
               <Play size={16} fill="currentColor" />
             )}
-            {!game.installed ? '未安装' : launching ? '启动中…' : running ? '游戏运行中' : '启动游戏'}
+            {!game.installed ? '未安装' : launching ? '启动中…' : running ? '游戏运行中' : '启动模组版'}
           </button>
           <button
             className="heart"
@@ -87,7 +88,7 @@ export function GuildSearch({
 }
 
 export function matches(query: string, ...content: string[]) {
-  const text = content.join(' ').normalize('NFKC').toLowerCase()
+  const text = content.map(searchable).join(' ').normalize('NFKC').toLowerCase()
   return query
     .trim()
     .normalize('NFKC')

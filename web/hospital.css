@@ -1,0 +1,173 @@
+.tph {
+  --muted:#acb8c9;
+  --border:#313946;
+  --pad:clamp(13px,1.5vw,22px);
+  container-type:inline-size;
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+  font-size:13px;
+}
+.tph :is(button,input,select,summary) { scroll-margin-block:125px 100px }
+.tph :is(button,input,select):disabled { opacity:.55 }
+.tph button:is(.primary,.secondary) { font-size:13px; min-height:35px; padding-inline:13px }
+.tph .compact .heroText { padding:18px 23px }
+.tph .compact .primary:enabled { color:#0d2924; background:var(--mint) }
+.tph .compact .primary:enabled:hover { background:#92f5da }
+.tph .compact .primary:disabled { color:var(--mint); opacity:1 }
+.tphVersion { margin-top:6px; font-size:12px; color:#dbe3ee }
+.tph :is(h2,h3) { font-size:16px; font-weight:600 }
+.tph :is(p,small) { color:var(--muted); line-height:1.6 }
+.tph small { font-size:12px }
+.tph .tphWarn { color:#ffca85 }
+.tph .tphMint { color:var(--mint) }
+.tphRow,.tphRow>span,.tphNote,.tph .ggmModal>.ggmRow {
+  display:flex; min-width:0; align-items:center; flex-wrap:wrap; gap:8px;
+}
+.tphRow>span { gap:5px }
+.tphRow>svg,.tphRow>span>svg { color:var(--mint) }
+.tphPush,.tph .ggmModal>.ggmRow button { margin-left:auto }
+.tphHeader { position:sticky; top:0; z-index:2; background:#0f1117; padding-top:12px; margin-bottom:14px; border-bottom:1px solid var(--line) }
+.tphHeader .tphRow { gap:6px 14px; color:#c8d2df }
+.tphHeader .status,.tphTag { padding:4px 8px; border-radius:6px; background:#3c2f23; color:#ffcd94; font-size:12px }
+.tphHeader .status[data-on=true],.tphTag[data-tone=ready] { color:var(--mint); background:#1c3531 }
+.tphHeader strong { font-size:15px; color:white; max-width:30%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.tphHeader nav { font-size:14px; box-shadow:none; gap:clamp(16px,2.4vw,32px) }
+.tphHeader nav button { height:44px }
+.tphBox,.tphNote,.tphCard { border-radius:13px; border:1px solid var(--border); background:var(--surface); padding:var(--pad); min-width:0 }
+.tphBox+.tphBox { margin-top:14px }
+.tphBox>p,.tphLine small { margin-top:5px; display:block }
+.tphNote { margin-bottom:14px; padding:11px 14px; line-height:1.6; background:#1b2736; border-color:#25364b; color:#d1deee; scroll-margin-block:130px 85px }
+.tphNote[data-success=true] { color:var(--mint); background:#1a312d; border-color:#2d5146 }
+.tphNote span { min-width:0; flex:1 }
+.tphLine { border-top:1px solid var(--border); margin-top:12px; padding-top:12px }
+.tphSteps,.tphTiles { display:grid; gap:12px; grid-template-columns:repeat(3,minmax(0,1fr)) }
+.tphSteps { margin:14px 0 0; padding:0; list-style:none; counter-reset:guide }
+.tphSteps li { padding:16px; background:#11161f; border-radius:10px }
+.tphSteps li:before { counter-increment:guide; content:"0" counter(guide); display:inline-block; margin-right:8px; font-weight:650; color:var(--mint) }
+.tphSteps p { margin-top:7px }
+.tph .ggmModal { width:min(565px,94vw); max-height:90dvh; padding:20px }
+.tphDialogActions { justify-content:flex-end; margin-top:14px }
+.tphDialogActions .primary { width:auto; margin:0 }
+.tph .ggmModal p { margin:10px 0; font-size:13px }
+.tph .ggmModal .tphQueue { max-height:45dvh }
+.tphQueue { max-height:28dvh; overflow:auto; margin-bottom:10px; scrollbar-width:thin }
+.tphQueue>.tphRow { border-top:1px solid #394352; padding:10px 3px }
+.tphQueue button { color:#b3bfd0; width:24px; height:24px }
+.tphQueue small { display:block; margin-top:2px }
+.tphReview { bottom:9px; z-index:1 }
+.tphReview>p { margin-bottom:8px }
+.tphReview .tphToggle { color:var(--mint); font-weight:600 }
+.tphReview .tphToggle[aria-expanded=false] svg,.tph details[open] summary svg { transform:rotate(180deg) }
+.tph .tphRole,.tphTag[data-tone=owned],.tphTag[data-tone=role] { display:inline-flex; align-items:center; padding:3px 7px; border-radius:5px; background:#282f3b; color:#becbdf; font-size:12px; line-height:1.45 }
+.tph .tphStars { color:#f6cb79; font-size:12px }
+.tph .tphStars svg { color:inherit }
+.tphPills { margin:12px 0; gap:6px }
+.tphPills button { border-radius:8px; border:1px solid #323d4d; font-size:13px; min-height:31px; padding-inline:12px; color:#c7d1df; gap:6px }
+.tphPills button span { font-size:11px; opacity:.8 }
+.tphPills button[aria-pressed=true],.tphPills button:enabled:hover { background:#1d3733; border-color:#3d7366; color:var(--mint) }
+.tph .tphFilter .search { flex:1 1 148px; min-width:0 }
+.tph .tphFilter select,.tph .tphTarget select { flex:1 1 99px; padding-inline:8px; max-width:100%; font-size:13px }
+.tph .tphTarget select { flex:0 1 305px; background:#111821; border-color:#3c5b5d }
+.tphTarget,.tphTips { margin-top:13px; border-radius:9px; padding:12px 14px; background:#131821 }
+.tphTarget p,.tphTips p { font-size:12px }
+.tphTarget p { margin-top:7px }
+.tphTips p+p { margin-top:4px }
+.tphTips { border-left:2px solid #455d6c; border-radius:0 8px 8px 0 }
+.tphBulk { margin:13px 0; gap:9px }
+.tphBreakdown { margin:0 0 12px }
+.tphPerson { border-top:1px solid var(--border) }
+.tphPerson[data-marked=true] { background:#1a292b }
+.tphPersonMain { display:grid; align-items:center; grid-template-columns:16px minmax(0,1fr) minmax(0,1fr) minmax(100px,20%); gap:12px; padding:13px 4px }
+.tphPerson input[type=checkbox] { width:16px; height:16px; margin:0; accent-color:var(--mint); cursor:pointer }
+.tphWho { text-align:left; justify-content:space-between; color:#e4eaf4; min-width:0; gap:6px }
+.tphWho:hover b,.tphWho[aria-expanded=true] b { color:var(--mint) }
+.tphWho>svg { color:#a3b1c5 }
+.tphWho[aria-expanded=true]>svg { transform:rotate(180deg) }
+.tphWho b { font-size:14px }
+.tphWho small,.tphSkills small,.tphOutcome small,.tphChoices small { display:block; margin-top:4px }
+.tphWho .tphRow,.tphSkills .tphRow { gap:5px }
+.tphOutcome { text-align:right }
+.tphOutcome .secondary { color:var(--mint); border-color:#33665b; padding-inline:9px; gap:5px }
+.tphOutcome .secondary:hover:enabled { background:#234841; color:var(--mint) }
+.tphOutcome small { font-size:11px }
+.tphChoices,.tphCourse { border-radius:10px; background:#12171f; padding:11px 14px; margin-top:9px }
+.tphChoices { margin:0 4px 12px 29px }
+.tphChoices .tphCourse { margin:0; background:none; border-top:1px solid var(--border); border-radius:0; padding:10px 0 }
+.tphChoices .tphRow:first-child { margin-bottom:7px }
+.tphChoices>p,.tphChoices>small:last-of-type { margin:6px 0 10px }
+.tphCourse>div { flex:1 1 195px; min-width:0 }
+.tphCourse p,.tphCourse small { font-size:12px; margin-top:4px }
+.tphCourse button.secondary { gap:4px }
+.tphBox .tphEmpty { text-align:center; padding:20px 0 }
+.tph .tphMore { width:100%; margin-top:12px }
+.tphFlex { min-width:0; flex:1 1 245px }
+.tphFlex p { margin-top:5px }
+.tphTiles { margin-bottom:14px }
+.tphCard {
+  --accent:#76e7c7; --edge:#3f776a; --wash:#173630;
+  flex-direction:column; text-align:left; align-items:flex-start; padding:16px;
+}
+.tphCard:nth-child(2) { --accent:#96c6ff; --edge:#47698f; --wash:#1b3048 }
+.tphCard:nth-child(3) { --accent:#f3c676; --edge:#89683b; --wash:#372b1b }
+.tphCard .tphRow { font-size:16px }
+.tphCard .tphRow svg,.tphCard[aria-pressed=true] b { color:var(--accent) }
+.tphCard[aria-pressed=true],.tphCard:hover:enabled { border-color:var(--edge); background:linear-gradient(135deg,var(--wash),var(--surface)) }
+.tphCard>span { font-size:12px; color:#c2cfe0 }
+.tphTotals { display:grid; grid-template-columns:minmax(265px,1.4fr) repeat(2,minmax(0,1fr)); gap:12px; margin-top:15px }
+.tphTotals>div { display:grid; gap:12px; align-content:start; padding:16px; background:#121721; border-radius:11px }
+.tphTotals strong { font-size:22px; font-weight:650 }
+.tphTotals .tphPills { margin:0 }
+.tphTotals .tphPills button { font-size:12px; padding:0 7px }
+@container (max-width:790px) {
+  .tph .tphFilter .search { flex-basis:100% }
+  .tphPersonMain { grid-template-columns:16px minmax(0,1fr) minmax(0,1fr) minmax(104px,19%); gap:9px }
+  .tphHeader .tphRow { gap:5px 10px; font-size:12px }
+}
+@container (max-width:625px) {
+  .tph .compact .heroText { flex-wrap:wrap; padding:15px }
+  .tphHeader nav { font-size:13px; gap:14px }
+  .tphHeader nav button { height:40px }
+  .tphHeader strong { font-size:14px }
+  .tphPills button { font-size:12px; padding-inline:9px }
+  .tph .tphFilter select { flex-basis:110px }
+  .tphTarget .tphRow small { display:none }
+  .tphPersonMain { grid-template-columns:16px minmax(0,1fr) minmax(95px,31%); align-items:start; gap:6px 9px }
+  .tphPerson input[type=checkbox] { margin-top:4px }
+  .tphSkills { grid-column:2; grid-row:2 }
+  .tphSkills .tphRole { font-size:11px }
+  .tphOutcome { grid-column:3; grid-row:1/3; align-self:center }
+  .tphOutcome button.secondary { gap:4px; font-size:12px; padding-inline:7px }
+  .tphChoices { margin-left:0 }
+  .tphTiles { gap:6px }
+  .tphCard { justify-content:flex-start; padding:10px 8px; gap:5px }
+  .tphCard .tphRow { gap:5px; font-size:13px }
+  .tphCard .tphRow svg { width:16px }
+  .tphCard>span { font-size:11px }
+  .tphSteps { grid-template-columns:1fr }
+  .tphTotals { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .tphTotals>div:first-child { grid-column:1/-1 }
+  .tphReview .tphRow>small { order:1; width:100% }
+  .tphReview button.primary { padding-inline:10px; font-size:12px }
+  .tphCourse button.secondary { margin-left:auto }
+  .tphTarget .tphRow select { flex:1 1 145px }
+}
+@container (max-width:365px) {
+  .tphHeader nav { font-size:12px; gap:12px }
+  .tphCard .tphRow svg { display:none }
+  .tph .tphReview { padding-inline:10px }
+  .tphBox { padding:12px }
+  .tphRow.tphBulk { gap:6px }
+  .tphRow.tphBulk button { font-size:12px; padding-inline:8px }
+  .tphReview>div { gap:6px }
+  .tphWho .tphRow { gap:4px }
+  .tphWho .tphRole { padding-inline:4px }
+}
+
+.tphHeader nav { overflow-x:auto; scrollbar-width:thin }
+.tphHeader nav button { flex:none; white-space:nowrap }
+.tphProgress .tphLine>div { flex:1 1 155px; min-width:0; overflow-wrap:anywhere }
+.tphProgress .tphLine>small { max-width:16em; margin:0 }
+.tphProgress .tphLine>span { font-variant-numeric:tabular-nums }
+.tphProgress button[aria-pressed=true] { color:var(--mint); border-color:#3d7366 }
+.tphProgress .tphFilter>button { min-height:36px }
+.tphProgress .tphFilter>select { width:auto }

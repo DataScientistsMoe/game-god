@@ -1,0 +1,174 @@
+.farm {
+  --muted: #acb7ca;
+  --border: #323845;
+  --pad: clamp(14px,1.55vw,22px);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+.farm :is(button,input,select,summary) { scroll-margin-block: 118px 112px }
+.farm button:disabled { opacity: .5 }
+.farm button:is(.primary,.secondary) { min-height: 36px; padding-inline: 14px; font-size: 13px }
+.farm .compact .heroText { padding: 18px 24px }
+.farm .farmVersion { font-size: 12px; color: #d5ddeb; margin-top: 6px }
+.farm .compact .primary:enabled { color: #08261e; background: var(--mint) }
+.farm .compact .primary:enabled:hover { background: #92f5da }
+.farm .compact .primary:disabled { opacity: 1; color: #8fe9cc }
+.farm :is(h2, h3) { font-size: 17px }
+.farm p, .farm small { color: var(--muted); font-size: 13px; line-height: 1.65 }
+.farm small { font-size: 12px }
+.farm em { color: var(--mint); font-style: normal }
+.farm .farmWarn { color: #ffc387 }
+.farmRow, .farmRow > span, .farmPills, .farmDialogActions, .farmFilters, .farmNote {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 9px; min-width: 0;
+}
+.farmRow > span { gap: 6px }
+.farmRow > svg { color: var(--mint) }
+.farmRow button.refresh, .farmLine button, .farmDialogActions, .farmPackTitle > button { margin-left: auto }
+.farmTop { z-index: 2; position: sticky; top: 0; background: #0f1117; padding: 12px 0 0; margin-bottom: 14px }
+.farmTop > .farmRow { gap: 6px 14px; color: #bdc7d7; font-size: 13px }
+.farmTop .status, .farmTag { color: #ffcf9c; background: #372d24; padding: 4px 8px; border-radius: 6px; font-size: 12px }
+.farmTop .status[data-on=true], .farmTag { color: var(--mint); background: #1b3430 }
+.farmTop .farmName { display: block; text-overflow: ellipsis; max-width: 28%; overflow: hidden; white-space: nowrap }
+.farmName svg { vertical-align: -2px; margin-right: 5px }
+.farmTop strong { color: #f2f4f8; font-size: 15px }
+.farmTop nav button { height: 45px }
+.farm .farmNote { background: #1d2837; color: #c4d7ee; padding: 12px 14px; border-radius: 10px; margin-bottom: 14px; line-height: 1.6; font-size: 13px }
+.farmNote[data-success=true] { background: #1a322e; color: var(--mint) }
+.farmNote span { flex: 1; min-width: 0 }
+.farmNote { scroll-margin-block: 130px 90px }
+.farmNote button { margin-left: auto }
+.farmPanel { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: var(--pad); min-width: 0 }
+.farmPanel + .farmPanel, .farmPanel .farmNote { margin-top: 14px }
+.farmPanel > p, .farmPanel .farmLine small { margin-top: 6px; display: block }
+.farmLine { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px }
+.farmSteps, .farmKits, .farmStats { display: grid; gap: 12px; grid-template-columns: repeat(3,minmax(0,1fr)) }
+.farmSteps { margin: 16px 0 0; padding: 0; list-style: none; counter-reset: guide }
+.farmSteps li, .farmStats > div, .farmSlots > div { border-radius: 10px; background: #12161e; padding: 15px; min-width: 0 }
+.farmSteps li:before { counter-increment: guide; content: counter(guide); display: inline-block; margin-right: 9px; color: var(--mint); font-weight: 600 }
+.farmSteps p { margin-top: 10px }
+.farmKits { margin-bottom: 14px }
+.farmKits button {
+  --tone: #76e4bb; --highlight: #19362e; --edge: #438672;
+  background: var(--surface); border: 1px solid #303642; padding: 15px 17px;
+  border-radius: 12px; flex-direction: column; align-items: flex-start; text-align: left;
+}
+.farmKits button:nth-child(2) { --tone: #ffcf83; --highlight: #392e21; --edge: #917044 }
+.farmKits button:nth-child(3) { --tone: #8eccff; --highlight: #1b3148; --edge: #4e7ca7 }
+.farmKits button:is([aria-pressed=true],:hover:enabled) { border-color: var(--edge); background: linear-gradient(135deg,var(--highlight),var(--surface)) }
+.farmKits button[aria-pressed=true] b, .farmKits button .farmRow svg { color: var(--tone) }
+.farmKits b { font-size: 16px }
+.farmKits .farmRow:last-child { margin-top: auto; font-size: 12px; color: var(--tone) }
+.farmPackTitle > div { flex: 1 1 280px }
+.farmPackTitle p { margin-top: 4px }
+.farmRods { margin-top: 12px }
+.farmRods label { font-size: 13px }
+.farm .farmRods select { margin-left: 9px; width: auto; font-size: 13px }
+.farmTip { margin: 10px 0; padding: 9px 13px; border-left: 2px solid #425b67; background: #141a23; border-radius: 0 8px 8px 0 }
+.farmTip p { font-size: 12px }
+.farmTip p:first-child { color: #e0c190 }
+.farmPackStats { justify-content: space-between; padding-bottom: 10px }
+.farmProduct {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 15px;
+  border-top: 1px solid var(--border); padding: 13px 0;
+}
+.farmProduct:last-child { padding-bottom: 0 }
+.farmProductText { min-width: 0 }
+.farmProduct .farmRow { gap: 5px 8px }
+.farmProduct[data-selected=true] b { color: var(--mint) }
+.farmProduct .farmTag { background: #282d38; color: #bcc6d7; padding: 2px 5px; font-size: 11px }
+.farmProduct summary {
+  display: inline-flex; cursor: pointer; align-items: center; gap: 4px;
+  margin-top: 5px; font-size: 12px; color: var(--muted); line-height: 1.6;
+}
+.farmProduct summary::-webkit-details-marker { display: none }
+.farmProduct summary:hover, .farmProduct details[open] summary { color: var(--mint) }
+.farmProduct details[open] svg, .farmCount[aria-expanded=false] svg { transform: rotate(180deg) }
+.farmProduct details p { font-size: 12px; margin-top: 3px }
+.farmQuantity { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; width: 300px }
+.farm .farmQuantity select, .farm .farmBulk select, .farm .farmFilters select { width: auto; padding-inline: 7px; font-size: 13px; max-width: 100% }
+.farm .farmQuantity select { width: 68px }
+.content .farm :is(.farmQuantity,.farmBulk) input[type=number] { width: 62px; text-align: center; padding: 0 4px; font-size: 13px }
+.farm .farmQuantity button.secondary { padding-inline: 10px; min-height: 35px; font-size: 13px; gap: 5px }
+.farmQuantity small { text-align: right; width: 100% }
+.farmPills { gap: 6px }
+.farmPills button, .farmBulk button[aria-pressed] { color: #bac5d7; border: 1px solid #343c4a; border-radius: 7px; min-height: 30px; padding: 0 9px; font-size: 12px; gap: 5px }
+.farmPills button span { font-size: 11px; opacity: .8 }
+.farm .farmPanel button[aria-pressed=true], .farmPills button:hover:enabled { border-color: #3f7968; background: #1c3731; color: var(--mint) }
+.farmFilters { margin: 15px 0; gap: 8px }
+.farmFilters .search { flex: 1 1 170px; min-width: 0 }
+.farm .farmFilters select { max-width: min(175px,100%); flex: 1 1 94px }
+.farmFilters button { font-size: 12px }
+.farmBulk { padding: 10px 0; justify-content: space-between; border-top: 1px solid var(--border); font-size: 13px }
+.farmBulk .farmRow { margin-left: auto; gap: 6px }
+.farmQuantityHint { display: block; margin: 0 0 10px }
+.farmStats { margin-top: 14px; grid-template-columns: minmax(235px,1.4fr) repeat(2,minmax(0,1fr)) }
+.farmStats > div { display: grid; gap: 10px; align-content: start }
+.farmStats .farmRow > button { margin-left: auto }
+.farmStats .farmPills button { padding-inline: 6px }
+.farmStats p b { font-size: 20px; color: white }
+.farmSkill { display: grid; align-items: start; grid-template-columns: auto auto 1fr; gap: 9px; padding-top: 12px }
+.farmSkill b { line-height: 24px }
+.farmSlots { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(150px,100%),1fr)); gap: 8px; margin-top: 14px }
+.farmSlots > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; padding: 12px }
+.farmSlots small { flex: none }
+.farmReview { z-index: 1; bottom: 10px }
+.farmReview > p { margin-bottom: 8px }
+.farmReview .farmCount { color: var(--mint); font-size: 13px; font-weight: 600 }
+.farm .ggmModal { width: min(550px,94vw); max-height: 90dvh; padding: 20px }
+.farm .ggmModal > .ggmRow { display: flex; align-items: center; justify-content: space-between }
+.farmDialogActions { justify-content: flex-end }
+.farmDialogActions button.primary { margin: 0; width: auto }
+.farmRows { overflow-y: auto; max-height: 28dvh; margin-bottom: 8px; scrollbar-width: thin }
+.farm .ggmModal .farmRows { max-height: 43dvh }
+.farmRows .farmRow { border-top: 1px solid #353d49; padding: 10px 4px; font-size: 13px }
+.farmRows .farmRow small { display: block; margin-top: 3px }
+.farmRows .farmRow span { margin-left: auto }
+.farmRows .farmRow button { width: 28px; height: 28px; color: #a9bdd0 }
+@container (max-width: 645px) {
+  .farm .compact .heroText { padding: 14px; flex-wrap: wrap }
+  .farmTop > .farmRow { gap: 5px 9px; font-size: 12px }
+  .farmTop .farmName { max-width: 38%; font-size: 13px }
+  .farmTop nav { font-size: 12px; gap: 14px }
+  .farmTop nav button { height: 39px }
+  .farmPanel { padding: 12px }
+  .farmProduct { grid-template-columns: minmax(0,1fr); gap: 7px }
+  .farmQuantity { justify-content: flex-start; width: 100% }
+  .farmQuantity small { text-align: left }
+  .farmSteps { grid-template-columns: 1fr }
+  .farmStats { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .farmStats > div:first-child { grid-column: 1/-1 }
+  .farmKits { gap: 6px }
+  .farmKits button { padding: 10px 8px; justify-content: flex-start; gap: 5px }
+  .farmKits b { font-size: 13px }
+  .farmKits button .farmRow:first-child { gap: 5px }
+  .farmKits button .farmRow:last-child svg { display: none }
+  .farmKits button small { font-size: 11px }
+  .farmKits button svg { width: 16px }
+  .farmReview .farmRow > small { order: 1; width: 100% }
+  .farmBulk .farmRow { margin-left: 0 }
+  .farmFilters .search { flex-basis: 100% }
+  .farm .farmFilters select { max-width: 100%; flex-basis: 110px }
+}
+@container (max-width: 380px) {
+  .farm .compact .heroText { padding: 12px }
+  .farmTop nav { gap: 12px }
+  .farmTop .farmName { max-width: 32% }
+  .farmQuantity { gap: 4px }
+  .farm .farmQuantity select { width: 63px; padding-inline: 3px }
+  .farm .farmQuantity button.secondary { padding-inline: 6px }
+  .farm .farmReview button.primary { padding-inline: 8px; font-size: 12px }
+  .farmKits button { padding: 8px 6px }
+  .farmKits button .farmRow { gap: 3px }
+  .farmKits button .farmRow:first-child svg { display: none }
+}
+
+.farmProgress { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr)); gap:9px; margin-top:12px }
+.farmProgress>.farmRow { padding:13px; background:#12161e; border:1px solid transparent; border-radius:10px; font-size:13px }
+.farmProgress>.farmRow[data-picked=true] { border-color:#438672; background:#182c2c }
+.farmProgress>.farmRow>div { flex:1; min-width:125px }
+.farmProgress>.farmRow>div small { display:block; margin-top:4px }
+.farmProgress select { max-width:100%; background:#202634; color:white; padding:8px; border:1px solid var(--border); border-radius:8px }
+.farmProgress button[aria-pressed=true], .farmProgress [data-picked=true] select { color:var(--mint); border-color:#438672 }
+.farmTop nav { overflow-x:auto; scrollbar-width:thin; max-width:100% }
+.farmTop nav button { white-space:nowrap; flex-shrink:0 }

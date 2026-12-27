@@ -52,9 +52,7 @@ public sealed partial class GameEditor
         var s=hero.saveHeroData;
         if(!HasSkills(s,p)||s.level<100||s.blessLevel<50||s.quality!=5||s.fieldList.Count!=8||
            s.baseAttrDic[EAttrType.STR]<p.Strength||s.baseAttrDic[EAttrType.DEX]<p.Dexterity||
-           s.baseAttrDic[EAttrType.INT]<p.Intelligence||hero.heroTalentData.talentDic.Count!=21)return false;
-        foreach(var t in hero.heroTalentData.talentDic)
-            if(t.Value.GetLevel()<t.Value.GetTalentLevelCap())return false;
+           s.baseAttrDic[EAttrType.INT]<p.Intelligence||!TalentSlotsFull(hero,Inspiration()))return false;
         int baseCount=0;
         foreach(var f in s.fieldList){
             var item=f.saveItemData;
@@ -199,7 +197,7 @@ public sealed partial class GameEditor
             if(block==null && missing>free)block=$"名册还缺 {missing-free} 个空位。";
             var actions=new List<RowAction>();
             if(block==null && changes)actions.Add(Act("perfect.fill","按方案补齐"));
-            if(block==null && improve>0 && returned<=bagFree)actions.Add(Act("perfect.upgrade","一键完美"));
+            if(block==null && improve>0 && returned<=bagFree)actions.Add(Act("perfect.upgrade","重配流派"));
             if(block==null && size*(every?3:1)<=free)actions.Add(Act("perfect.recruit","全员新招"));
             var state=every?"":teams[i].saveAdvFieldData.advFieldState switch{
                 EAdvFieldState.prepare=>"备战",EAdvFieldState.end=>"待结算",_=>"冒险中"};

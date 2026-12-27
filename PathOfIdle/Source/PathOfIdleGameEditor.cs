@@ -11,7 +11,7 @@ using MelonLoader;
 using UnityEngine;
 using UnityEngine.Events;
 
-[assembly: MelonInfo(typeof(PathOfIdleMac.GameEditor), "Path of Idle Game Editor", "2.5.0", "Local")]
+[assembly: MelonInfo(typeof(PathOfIdleMac.GameEditor), "Path of Idle Game Editor", "2.7.1", "Local")]
 
 namespace PathOfIdleMac;
 
@@ -195,6 +195,7 @@ public sealed partial class GameEditor : MelonMod
             MultiplierRow("damage", "己方伤害", "调整冒险中的己方战斗伤害加成"),
             MultiplierRow("xp", "击杀经验", "角色击败普通敌人和首领获得的经验")
         },
+        "progress" => ProgressRows(season),
         "currency" => CurrencyRows(Town(season)).ToArray(),
         "inventory" => InventoryRows(Lord(season), false).ToArray(),
         "items" => ItemTemplates().ToArray(),
@@ -204,8 +205,11 @@ public sealed partial class GameEditor : MelonMod
             new[] { new Row("continue","继续游戏",$"赛季 {season!.seasonId} · 槽位 {season.saveSlotId}", "", new[]{Act("perfect.continue","继续游戏")}) },
         "perfect" when IsPlaying(season) => PerfectRows(season!).ToArray(),
         "perfect" => throw new InvalidOperationException("请在主菜单选择继续游戏，进入城镇后刷新。"),
-        "heroes" => HeroRows(Lord(season)).ToArray(),
-        "lord" => LordRows(Lord(season)).ToArray(),
+        "heroes" => HeroRows(Lord(season)).Concat(IsPlaying(season)
+            ? GrowthBatches(season!).Where(b=>b.Row.Id.StartsWith("growth/hero")).Select(b=>b.Row)
+            : Array.Empty<Row>()).ToArray(),
+        "lord" when IsPlaying(season) => LordRows(Lord(season)).Append(JobLevels(season!)).ToArray(),
+        "lord" => throw new InvalidOperationException("请先进入游戏城镇。"),
         _ => throw new InvalidOperationException("未知的编辑分类。")
     };
 
@@ -445,9 +449,13 @@ public sealed partial class GameEditor : MelonMod
             {
                 var talent = pair.Value;
                 if (talent?.saveTalentData == null) continue;
-                var level = talent.saveTalentData.level;
-                var levelField = FieldOf("level", "目标技能等级", level) with { Max = talent.GetTalentLevelCap() };
-                yield return new Row($"{id}/{pair.Key}", talent.tTalentData?.name ?? $"技能 #{pair.Key}", $"{name} · 天赋 #{pair.Key}", $"等级 {level}", new[] { Act("hero.talent", "调整已存在的技能等级", levelField) });
+                var data = talent.saveTalentData;
+                var level = data.isInspired ? talent.GetLevel() : data.level;
+                var levelField = FieldOf("level", "目标技能等级", level) with {
+                    Min = data.isInspired ? talent.baseLevel : 0, Max = talent.GetTalentLevelCap()
+                };
+                var prefix = data.isInspired ? "启发 · " : data.isAlien ? "跨职 · " : "";
+                yield return new Row($"{id}/{pair.Key}", prefix+(talent.tTalentData?.name ?? $"技能 #{pair.Key}"), $"{name} · 天赋 #{pair.Key}", $"等级 {level}", new[] { Act("hero.talent", "调整已存在的技能等级", levelField) });
             }
         }
     }
@@ -470,7 +478,7 @@ public sealed partial class GameEditor : MelonMod
             var job = pair.Value;
             if (job?.saveLordJobData == null) continue;
             var budget = JobAttributeBudget(job.saveLordJobData);
-            var actions = new List<RowAction> { Act("lord.job", "提升一级魔偶") };
+            var actions = new List<RowAction>();
             if (budget > 0) actions.Add(Act("lord.attributes", "分配魔偶属性点", JobStatFields(job.saveLordJobData)));
             yield return new Row(pair.Key.ToString(), job.tHeroJobData?.name ?? $"魔偶 #{pair.Key}", $"职业魔偶 · 属性点上限 {budget}", $"等级 {job.saveLordJobData.level}", actions.ToArray());
         }
@@ -502,14 +510,18 @@ public sealed partial class GameEditor : MelonMod
             throw new InvalidOperationException("请先继续游戏，等城镇加载后再修改。");
         return request.Category switch
         {
+            "progress" when request.Action == "progress.apply" => ApplyProgress(request,season!),
             "currency" => EditCurrency(request, Town(season)),
             "items" when request.Action == "item.add" => AddItem(request, Lord(season)),
             "equipment" when request.Action == "gear.create" => CreateEquipment(request, Lord(season)),
             "inventory" when request.Action == "stack" => EditStack(request, Lord(season)),
             "gear" => EditGear(request, Lord(season)),
             "perfect" when request.Action is "perfect.fill" or "perfect.upgrade" or "perfect.recruit" or "perfect.train" => ApplyFormation(request, season!),
+            "heroes" when request.Action == "perfect.optimize" && request.Row.StartsWith("growth/hero") => Optimize(request,season!),
+            "perfect" when request.Action == "perfect.optimize" => Optimize(request,season!),
             "perfect" when request.Action == "perfect.add" => AddPerfect(request.Row, season!),
             "heroes" => EditHero(request, Lord(season)),
+            "lord" when request.Action == "lord.jobs" => SetJobLevels(request,season!),
             "lord" => EditLord(request, Lord(season)),
             _ => throw new InvalidOperationException("当前操作不可用。")
         };
@@ -723,11 +735,12 @@ public sealed partial class GameEditor : MelonMod
                 if (keys.Length != 2) throw new InvalidOperationException("请选择一项现有天赋。");
                 var talentId = int.Parse(keys[1]);
                 var talent = hero.heroTalentData.talentDic[talentId];
-                var desired = request.Int("level", 0, talent.GetTalentLevelCap());
-                var delta = desired - talent.saveTalentData.level;
+                int DisplayLevel() => talent.saveTalentData.isInspired ? talent.GetLevel() : talent.saveTalentData.level;
+                var desired = request.Int("level", talent.saveTalentData.isInspired ? talent.baseLevel : 0, talent.GetTalentLevelCap());
+                var delta = desired - DisplayLevel();
                 if (delta > 0) hero.heroTalentData.AddTalentPoint(talent, delta);
                 if (delta < 0) hero.heroTalentData.RemoveTalentPoint(talent, -delta);
-                return $"天赋实际等级：{talent.saveTalentData.level}。";
+                return $"天赋实际等级：{DisplayLevel()}。";
             default: throw new InvalidOperationException("未知的角色操作。");
         }
     }
@@ -764,14 +777,6 @@ public sealed partial class GameEditor : MelonMod
                 throw;
             }
             return "已重新分配魔偶属性点。";
-        }
-        if (request.Action == "lord.job")
-        {
-            var job = lord.jobDic[int.Parse(request.Row)];
-            var previous = job.saveLordJobData.level;
-            job.LevelUp();
-            if (job.saveLordJobData.level <= previous) throw new InvalidOperationException("游戏拒绝升级，请检查前置条件与材料。");
-            return $"魔偶当前等级 {job.saveLordJobData.level}。";
         }
         throw new InvalidOperationException("未知的崇拜者操作。");
     }
@@ -822,13 +827,15 @@ public sealed class Request
 }
 
 public sealed record Option(string Value, string Label, string? Detail = null);
-public sealed record Field(string Id, string Label, string DefaultValue, Option[] Options, int? Max = null);
+public sealed record Field(string Id, string Label, string DefaultValue, Option[] Options, int? Max = null, int Min = 0);
 public sealed record RowAction(string Id, string Label, Field[] Fields);
 public sealed record ItemFilter(string Group, string? Subtype, string? Quality, int QualityId,
     string? Part = null, int? PartId = null, string? Set = null, string? Grade = null, int? GradeId = null);
 public sealed record BuildProfile(int JobId, string Role, string Description, string Skills, string Equipment, string Runes);
 public sealed record Row(string Id, string Title, string Detail, string Value, RowAction[] Actions)
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public ProgressView? Progress { get; init; }
     public bool Busy { get; init; }
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public FormationView? Formation { get; init; }

@@ -1,2 +1,17 @@
 node_modules/
 .DS_Store
+
+# Local runners, downloads and saves belong beside the source tree.
+Game-God-Builds/
+Backups/
+Releases/
+*.app/
+*.zip
+*.dmg
+*.tar.gz
+*.dll
+*.dylib
+*.sav
+*.csav
+*.ggm
+*.log

@@ -1,10 +1,11 @@
-import { execFileSync, spawnSync } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import type { Adapter } from '../adapter'
 import { scan } from '../steam'
 import type { Change, Command, Diff, GuildChange, Snapshot, Stat } from '../../shared/ggm'
+import { applyProgress } from './progress'
 import { describe, mutate } from './rules'
 import { clone, encode } from './nrbf'
 import { catalog, commit, fingerprint, history, inspect, migrate, recover, type Paths } from './store'
@@ -29,15 +30,18 @@ function resources(data:Data):Stat[] {
   })
 }
 
-export function edit(data:Data,changes:Change[],labels:Record<string,string>) {
+export function edit(original:Data,changes:Change[],labels:Record<string,string>) {
   if (!Array.isArray(changes) || !changes.length || changes.length>128) throw Error('一次请选择 1 到 128 项修改。')
+  const data={...original}
+  const progress:string[]=[]
   const stats=resources(data)
   const changed=new Set<string>()
   const guild: GuildChange[]=[]
   const diffs: Diff[]=[]
   for (const change of changes) {
     if (!change || typeof change!=='object') throw Error('修改指令无效。')
-    if(change.kind==='resource') {
+    if(change.kind==='progress') progress.push(change.id)
+    else if(change.kind==='resource') {
       const field=stats.find(f=>f.id===change.id)
       const value=change.value
       if (!field || changed.has(field.id) || !Number.isInteger(value) || value<field.min || value>field.max)
@@ -48,13 +52,15 @@ export function edit(data:Data,changes:Change[],labels:Record<string,string>) {
         data[field.id]=value
       }
     } else {
-      if(!['edit','equip','trait','build','squad'].includes(change.kind)) throw Error('未知的公会操作。')
+      if(!['refine','stock','edit','equip','trait','build','squad'].includes(change.kind)) throw Error('未知的公会操作。')
       guild.push(change)
     }
   }
   if(guild.some(c=>c.kind==='squad') && changes.length!==1) throw Error('编队会改变名册顺序，请单独提交。')
+  if(progress.length) diffs.push(...applyProgress(data,progress,labels))
   if(guild.length) diffs.push(...mutate(data,guild,labels))
   if(!diffs.length) throw Error('没有可应用的变化。')
+  Object.assign(original,data)
   return diffs
 }
 
@@ -157,7 +163,7 @@ export function gladiator(builds:string): Adapter & {command(input:unknown):Snap
   env.state=()=>{const s=state();return {...s,running:s.running||Date.now()<until}}
   return {
     id, title:'角斗士公会经理',name:'Gladiator Guild Manager',
-    trainer:{version:'1.0.0',categories:[{id:'guild',title:'角斗士',description:'离线编辑公会、打造流派和编队。'}]},
+    trainer:{version:'1.3.0',categories:[{id:'guild',title:'角斗士',description:'离线编辑公会、流派与编队，模组版可用战斗与消费辅助。'}]},
     status(){
       const active=running()
       if(active)until=0
@@ -165,8 +171,16 @@ export function gladiator(builds:string): Adapter & {command(input:unknown):Snap
     },
     launch(){
       if(this.status().run || Date.now()<until) throw Error('游戏已在运行或启动中。')
-      if(!scan().has(id)) throw Error('请先安装游戏。')
-      execFileSync('/usr/bin/open',['steam://rungameid/'+id],{timeout:5000})
+      const game=state()
+      if(game.blocked || game.build!==supported)throw Error(game.blocked || '当前版本不支持战斗模组。')
+      const script=join(builds,'GladiatorManager','启动角斗士模组版.command')
+      const check=spawnSync('/bin/bash',[script,'--check-install',join(builds,'GladiatorManager','Gladiator Manager.app')],{encoding:'utf8',timeout:5000})
+      if(check.status!==0)throw Error(check.stderr?.trim()||'请检查角斗士模组安装。')
+      if(spawnSync('/usr/bin/pgrep',['-ix','steam_osx|Steam']).status!==0)throw Error('请先打开 Steam 并登录。')
+      const child=spawn('/bin/bash',[script],{detached:true,stdio:'ignore'})
+      child.on('error',()=>{until=0})
+      child.on('exit',()=>{until=0})
+      child.unref()
       until=Date.now()+30000
     },
     command: input=>guildCommand(env,input as Command),

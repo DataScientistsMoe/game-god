@@ -1,3 +1,4 @@
+import { searchable } from './i18n'
 import { CheckCircle2, Crosshair, Flame, LoaderCircle, Search, ShieldPlus, Sparkles, UserPlus, Users, Zap } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import type { Change, Row } from '../shared/model'
@@ -32,7 +33,7 @@ export function PerfectMercenaries({ editor, notice }: { editor: Editor; notice:
   const classes = Array.from(new Set(catalog.map((row) => row.title)))
   const query = search.normalize('NFKC').trim().toLocaleLowerCase()
   const matches = catalog.filter((row) =>
-    (!job || row.title === job) && [row.value, row.title, row.profile?.role, row.profile?.skills, row.profile?.equipment, row.profile?.runes].join(' ').normalize('NFKC').toLocaleLowerCase().includes(query),
+    (!job || row.title === job) && searchable([row.value, row.title, row.profile?.role, row.profile?.skills, row.profile?.equipment, row.profile?.runes].join(' ')).normalize('NFKC').toLocaleLowerCase().includes(query),
   )
   const selectedRows = catalog.filter((row) => selected.includes(row.id))
   const slots = teamsRow?.value.match(/空位\s*(\d+)/)?.[1]
@@ -86,7 +87,7 @@ export function PerfectMercenaries({ editor, notice }: { editor: Editor; notice:
       {!!catalog.length && (
         <section aria-labelledby="perfect-catalog">
           <h2 id="perfect-catalog">佣兵流派</h2>
-          <p className="perfectGuide">神话佣兵 · 等级 100 · 赐福 50 · 21 项天赋全满 · 8 件极品装备 +50 · 每件扩至 3 孔并镶满神话符文</p>
+          <p className="perfectGuide">神话佣兵 · 赐福 50 · 按当前进度提升等级并补满天赋 · 8 件极品装备 +50 · 每件扩至 3 孔并镶满神话符文</p>
           {available === 0 && <p className="perfectGuide">名册已满。升级崇拜者解锁更多空位后即可添加，原佣兵会保留。</p>}
           <div className="perfectToolbar">
             <div className="perfectFilters">

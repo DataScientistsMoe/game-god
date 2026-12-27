@@ -1,3 +1,4 @@
+import { searchable } from './i18n'
 import type { Row, ItemFilter } from '../shared/model'
 
 export type Facet = 'part' | 'quality' | 'grade' | 'subtype'
@@ -52,7 +53,7 @@ export function buildEntries(rows: Row[]) {
       : info.quality
         ? [{ label: info.quality, value: String(info.qualityId ?? 0) }]
         : []
-    const search = normalize(
+    const search = normalize(searchable(
       [
         rowText(row),
         info.group,
@@ -61,8 +62,8 @@ export function buildEntries(rows: Row[]) {
         info.subtype,
         info.set,
         ...qualities.map((q) => q.label),
-      ].join(' '),
-    )
+      ].filter(Boolean).map(String).join(' '),
+    ))
     entries.push({ row, info, qualities, search, children: [] })
   }
   for (const e of entries) e.children = children.get(e.row.id) ?? []
@@ -116,7 +117,7 @@ export function selectEntries(
     }
     if (pendingOnly && !pending.has(row.id) && !children.some((c) => pending.has(c.id))) return false
     return terms.every(
-      (term) => search.includes(term) || children.some((c) => normalize(rowText(c)).includes(term)),
+      (term) => search.includes(term) || children.some((c) => normalize(searchable(rowText(c))).includes(term)),
     )
   })
 }

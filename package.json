@@ -1,12 +1,18 @@
 {
   "name": "game-god",
   "private": true,
+  "version": "2.8.0",
   "type": "module",
   "engines": {
     "node": ">=22.14"
   },
   "scripts": {
     "build": "tsc --noEmit && vite build web --outDir ../../Game-God-Builds/GameGod/web && esbuild server/index.ts --bundle --platform=node --format=esm --outfile=../Game-God-Builds/GameGod/server.mjs && cp 启动GameGod.command ../Game-God-Builds/GameGod/",
+    "build:idle": "bash PathOfIdle/build.sh",
+    "build:hospital": "bash TwoPointHospital/build.sh",
+    "build:battle": "bash GladiatorManager/build.sh",
+    "build:farm": "bash StardewValley/build.sh",
+    "release:mac": "npm run build:mac && bash release/package.sh",
     "build:mac": "npm run build && bash macOS/build.sh",
     "start": "node ../Game-God-Builds/GameGod/server.mjs"
   },

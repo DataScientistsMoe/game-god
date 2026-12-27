@@ -6,7 +6,7 @@
 
 ## 一、范围与顺序
 
-本机 Steam 清单共 10 款。《放置之路》AppID 4243990、Build 27492202 已有 GameGod 2.4.0 适配器，作为回归基准。第 1 款已接入，详见[角斗士公会经理使用与验证记录](gladiator-manager.md)。其余 8 款处于规划阶段。Build 是本机快照，开发时重新检测。
+本机 Steam 清单共 10 款。《放置之路》AppID 4243990、Build 27492202 已有 GameGod 2.7.1 适配器，作为回归基准。第 1 款已接入，详见[角斗士公会经理使用与验证记录](gladiator-manager.md)。第 2A 款已接入，详见[星露谷物语使用与验证记录](stardew-valley.md)。第 2B 款已接入，详见[双点医院使用与验证记录](two-point-hospital.md)。余下 6 款按计划从 3A《News Tower》继续。Build 是本机快照，开发时重新检测。
 
 | 批次 | 游戏 · AppID / 本机 Build | 首个可验收任务 | 深度适配目标 | 主要验证点 |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@
 
 ## 四、技术路线
 
-保留现有 Node + React 和每款游戏的 [Adapter](../server/adapter.ts)。[Steam 扫描](../server/steam.ts) 已能识别游戏，[服务注册](../server/index.ts) 目前只有一款。继续复用 [批量处理](../server/batch.ts) 的预检、逐项复核与中止规则。下面属于拟增能力。
+保留现有 Node + React 和每款游戏的 [Adapter](../server/adapter.ts)。[Steam 扫描](../server/steam.ts) 已能识别游戏，[服务注册](../server/index.ts) 已包含四款。继续复用 [批量处理](../server/batch.ts) 的预检、逐项复核与中止规则。下面属于拟增能力。
 
 1. **适配器负责游戏语义。** 由每款声明可读、可改、可恢复、所需场景、存档范围、容量、限制与说明。区分实时插件、退出后离线编辑、只读方案。离线档不能靠虚构运行状态启用界面。
 2. **页面复用交互。** 先从 [Trainer](../web/trainer.tsx) 与 [编辑组件](../web/editing.tsx) 分离特定游戏操作名、反馈文案和数值逻辑。第二款用到相同需求时再抽取对象列表、分面筛选、预设卡和变更预览。角色专用的 `jobId` 与装备字段不应成为医院、卡牌的必填项。
