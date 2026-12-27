@@ -26,6 +26,7 @@ export function PerfectMercenaries({ editor, notice }: { editor: Editor; notice:
   const [job, setJob] = useState('')
   const [selected, setSelected] = useState<string[]>([])
   const rows = new Map(editor.rows.map((row) => [row.id, row]))
+  const rules = rows.get('difficulty')
   const teamsRow = rows.get('teams')
   const resume = rows.get('continue')
   const roster = editor.rows.filter((row) => row.id.startsWith('member/'))
@@ -77,6 +78,10 @@ export function PerfectMercenaries({ editor, notice }: { editor: Editor; notice:
           {feedback('continue')}
         </section>
       )}
+      {rules && <div className="perfectRules">
+        <strong>{rules.value}</strong>
+        {rules.detail.split(' · ').filter(Boolean).map(rule => <span key={rule}>{rule}</span>)}
+      </div>}
       {teamsRow && (
         <PartyPlanner editor={editor} capacity={teamsRow.value} members={roster}
           feedback={feedback('formation')} onSubmit={(change) => {

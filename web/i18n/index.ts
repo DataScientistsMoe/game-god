@@ -35,7 +35,7 @@ function composite(label:string) {
       i+=match.length
     } else result+=label[i++]
   }
-  return result.replace(/(\d[\d,.]*)\s*([心项人名级格天件层个枚点种晚万])/g,
+  return result.replace(/\s*、\s*/g,', ').replace(/\s*：\s*/g,': ').replace(/(\d[\d,.]*)\s*([心项人名级格天件层个枚点种晚万])/g,
     (_,amount,unit)=>amount+' '+(terms.get(unit)??unit)).replace(/[，。：“”「」]/g,c=>({'，':', ','。':'. ','：':': ','“':'“','”':'”','「':'“','」':'”'}[c] ?? c))
     .replace(/\s+([.,])/g,'$1').replace(/\s+/g,' ').trim()
 }

@@ -30,6 +30,7 @@ r="$games/News Tower/News Tower.app/Contents/Resources/Data/Managed"
 test -s "$stage/NewsTower/GameGod.News.dll" && test -s "$stage/Terraria/GameGod.exe" || exit 1
 cp Workshop/Hades.lua "$stage/Hades/"
 mkdir -p "$stage/Balatro" "$stage/Alliance" "$stage/Vengeance"
+clang++ -std=c++17 -arch arm64 -dynamiclib -install_name @rpath/Vengeance.dylib -undefined dynamic_lookup -framework Cocoa Workshop/Vengeance.mm -o "$stage/Vengeance/Vengeance.dylib"
 cp Workshop/Balatro.lua "$stage/Balatro/"
 cp Workshop/Alliance.lua "$stage/Alliance/"
 for name in Hades Terraria NewsTower Balatro Alliance Vengeance; do

@@ -9,12 +9,36 @@ namespace PathOfIdleMac;
 
 public sealed partial class GameEditor
 {
+    private static int MythBudget()
+    {
+        // An absent native Nullable cannot be marshalled by Il2CppInterop.
+        if (!SeasonDiffSys.HasActiveSpecial(SeasonDiffSys.SpecialTypeMythEquipLimit, 0)) return 2;
+        var limit = SeasonDiffSys.GetMythEquipLimitByTaboo();
+        return limit != null && limit.HasValue ? Math.Clamp(limit.Value, 0, 2) : 2;
+    }
+
     // Prefer the matching mythic upgrade without breaking a set or a rune word.
     private static Plan Upgrade(Plan plan)
     {
         var table = TEquip.create();
         var gear = (int[])plan.Equipment.Clone();
-        int remaining = 2 - gear.Count(id => table[id].baseQuality == 5);
+        // If four-piece bonuses are suppressed, look for a compatible second
+        // pair using only the same class and overlapping non-weapon slots.
+        if (plan.Set > 0 && SeasonDiffSys.IsFourPieceSetBonusDisabledByTaboo()
+            && gear.Count(id => table[id].setsId == plan.Set) == 4)
+        {
+            foreach (var other in Plans)
+            {
+                if (other.Build/100 != plan.Build/100 || other.Set == 0 || other.Set == plan.Set) continue;
+                var pair = Enumerable.Range(2, gear.Length - 2).Where(i =>
+                    table[gear[i]].setsId == plan.Set && table[other.Equipment[i]].setsId == other.Set &&
+                    table[gear[i]].part == table[other.Equipment[i]].part).Take(2).ToArray();
+                if (pair.Length != 2) continue;
+                foreach (int i in pair) gear[i] = other.Equipment[i];
+                break;
+            }
+        }
+        int remaining = MythBudget() - gear.Count(id => table[id].baseQuality == 5);
         foreach (var i in Enumerable.Range(0, gear.Length))
         {
             var t = table[gear[i]];
@@ -69,7 +93,7 @@ public sealed partial class GameEditor
     {
         var chosen = new HashSet<int>();
         var pool = new HashSet<int>();
-        foreach (var id in template.rareAffixArr) pool.Add(id);
+        foreach (var id in template.rareAffixArr) if (!SeasonDiffSys.IsRareAffixExcludedByTaboo(id)) pool.Add(id);
         var ranked = Preferred(p).Concat(template.suggestPreferenceAffixArr ?? Array.Empty<int>())
             .Concat(pool.OrderBy(id => id)).Where(pool.Contains).Distinct().ToArray();
         var cap = TEquipLevel.create()[save.level + save.forgeLevel].affixMaxLevel;

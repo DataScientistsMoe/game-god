@@ -11,7 +11,7 @@ using MelonLoader;
 using UnityEngine;
 using UnityEngine.Events;
 
-[assembly: MelonInfo(typeof(PathOfIdleMac.GameEditor), "Path of Idle Game Editor", "2.7.1", "Local")]
+[assembly: MelonInfo(typeof(PathOfIdleMac.GameEditor), "Path of Idle Game Editor", "2.8.0", "Local")]
 
 namespace PathOfIdleMac;
 
@@ -170,8 +170,10 @@ public sealed partial class GameEditor : MelonMod
         File.Move(temp, destination, true);
     }
 
-    private string GetToken(SeasonData? season) => season == null ? runId : $"{runId}/{season.seasonId}/{season.saveSlotId}";
-    private static string GetNotice(SeasonData? season) => season?.lordData == null ? "进入游戏存档后可编辑进度。" : $"当前存档：赛季 {season.seasonId} · 槽位 {season.saveSlotId}";
+    private string GetToken(SeasonData? season) => season == null ? runId : $"{runId}/{season.seasonId}/{season.saveSlotId}/{season.nativeSeasonData?.diffId}";
+    private static string SaveLabel(SeasonData season) =>
+        $"{TSeason.create()[season.seasonId].name} · 槽位 {season.saveSlotId} · {SeasonDiffSys.GetDiffName(SeasonDiffSys.GetNowDiffId())}";
+    private static string GetNotice(SeasonData? season) => season?.lordData == null ? "进入游戏存档后可编辑进度。" : SaveLabel(season);
     private static bool IsPlaying(SeasonData? season) =>
         season?.nativeSeasonData != null && Game.gameScene?.activeSave?.Pointer == season.nativeSeasonData.Pointer;
     private static bool CanContinue(SeasonData? season) =>
@@ -448,7 +450,7 @@ public sealed partial class GameEditor : MelonMod
             foreach (var pair in hero.heroTalentData.talentDic)
             {
                 var talent = pair.Value;
-                if (talent?.saveTalentData == null) continue;
+                if (talent?.saveTalentData == null || Disabled(talent.tTalentData)) continue;
                 var data = talent.saveTalentData;
                 var level = data.isInspired ? talent.GetLevel() : data.level;
                 var levelField = FieldOf("level", "目标技能等级", level) with {
@@ -735,6 +737,7 @@ public sealed partial class GameEditor : MelonMod
                 if (keys.Length != 2) throw new InvalidOperationException("请选择一项现有天赋。");
                 var talentId = int.Parse(keys[1]);
                 var talent = hero.heroTalentData.talentDic[talentId];
+                Require(!Disabled(talent.tTalentData), "当前难度已禁用此专精。");
                 int DisplayLevel() => talent.saveTalentData.isInspired ? talent.GetLevel() : talent.saveTalentData.level;
                 var desired = request.Int("level", talent.saveTalentData.isInspired ? talent.baseLevel : 0, talent.GetTalentLevelCap());
                 var delta = desired - DisplayLevel();

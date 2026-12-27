@@ -27,6 +27,10 @@ public sealed partial class GameEditor
     };
     private static readonly Plan[] Plans = TeamPlans.Concat(ExtraPlans()).OrderBy(p => p.Build).ToArray();
 
+    // Taboo rules are keyed by mastery, not the talent or its position.
+    private static bool Disabled(TTalent talent) =>
+        talent.masteryId > 0 && SeasonDiffSys.IsMasteryDisabledByTaboo(talent.masteryId);
+
     private static int Vacancies(LordData lord) => lord.tLordLevelData.fieldCount - lord.GetHeroCount();
 
     private static IEnumerable<Row> PerfectRows(SeasonData season)
@@ -40,6 +44,15 @@ public sealed partial class GameEditor
         RowAction[] Action(bool enabled, string label) => enabled ? new[] { Act("perfect.add",label) } : Array.Empty<RowAction>();
         yield return new Row("teams", "终局编队", "只安排当前模式开放的位置，其余成员留在名册待命。",
             $"佣兵 {lord.GetHeroCountText()} · 空位 {free}", Array.Empty<RowAction>());
+        var disabled = new List<string>();
+        foreach (var pair in TTalent.create())
+            if (pair.Value is {} t && Disabled(t)) disabled.Add(t.name);
+        var rules = new List<string>();
+        if (disabled.Count > 0) rules.Add("跳过禁用专精：" + string.Join("、", disabled.Distinct()));
+        if (SeasonDiffSys.IsFourPieceSetBonusDisabledByTaboo()) rules.Add("四件套停用，优先双两件套");
+        if (MythBudget() < 2) rules.Add($"神话散件上限 {MythBudget()}");
+        if (SeasonDiffSys.GetNowDiffId() > 0) rules.Add("自动过滤禁用词条");
+        yield return new Row("difficulty", "当前规则", string.Join(" · ",rules), SaveLabel(season), Array.Empty<RowAction>());
         foreach(var batch in GrowthBatches(season))yield return batch.Row;
         foreach(var row in FormationRows(season)) yield return row;
         var items = TEquip.create();
@@ -50,8 +63,10 @@ public sealed partial class GameEditor
             var plan = Upgrade(original);
             var build = builds[plan.Build];
             var (role,description) = Profile(plan.Build);
-            var set = plan.Set == 0 ? "散件" : sets[plan.Set].name;
-            var priorities = Preferred(plan).Take(4).Select(id => TAffix.create()[id].des.Split('{')[0].Trim());
+            var set = plan.Set == 0 ? "散件" : string.Join(" + ", plan.Equipment
+                .GroupBy(id=>items[id].setsId).Where(group=>group.Key>0 && group.Count()>=2)
+                .Select(group=>sets[group.Key].name));
+            var priorities = Preferred(plan).Where(id=>!SeasonDiffSys.IsRareAffixExcludedByTaboo(id)).Take(4).Select(id => TAffix.create()[id].des.Split('{')[0].Trim());
             var detail = $"力 {plan.Strength} · 敏 {plan.Dexterity} · 智 {plan.Intelligence}　词条优先 {string.Join("、", priorities)}";
             var skillNames = new[]{plan.Basic}.Concat(plan.Skills).Select(id => skills[build.jobId*100000+1000+id].name);
             var gearNames = new List<string>();
@@ -78,9 +93,13 @@ public sealed partial class GameEditor
             if(hero?.heroTalentData?.talentDic==null)continue;
             var save=hero.saveHeroData;
             var gear=new List<string>();
-            int full=0, mythRunes=0, totalSlots=0, mythGear=0;
+            int full=0, available=0, mythRunes=0, totalSlots=0, mythGear=0;
             foreach(var t in hero.heroTalentData.talentDic)
+            {
+                if (Disabled(t.Value.tTalentData)) continue;
+                available++;
                 if(t.Value.GetLevel()>=t.Value.GetTalentLevelCap()) full++;
+            }
             foreach(var slot in save.fieldList)
             {
                 var e=slot.saveItemData;
@@ -100,7 +119,7 @@ public sealed partial class GameEditor
                 if(TEquip.create().ContainsKey(e.id))
                     gear.Add(TEquip.create()[e.id].name+spell+(runes.Count==0?"":"（"+string.Join("、",runes)+"）"));
             }
-            var line=$"{jobs[save.jobId].name} · 等级 {save.level} · 赐福 {save.blessLevel} · 天赋满级 {full}/{hero.heroTalentData.talentDic.Count} · 装备 {gear.Count}/8 · 神话散件 {mythGear} · 神话符文 {mythRunes}/{totalSlots}";
+            var line=$"{jobs[save.jobId].name} · 等级 {save.level} · 赐福 {save.blessLevel} · 天赋满级 {full}/{available} · 装备 {gear.Count}/8 · 神话散件 {mythGear} · 神话符文 {mythRunes}/{totalSlots}";
             yield return new Row($"member/{(hero.IsAdventure()?save.advIndex:-1)}/{save.fieldIndex}/{save.uniqueId}",save.name,line,string.Join(" / ",gear),Array.Empty<RowAction>())
                 { Parent=Plans.FirstOrDefault(p=>HasSkills(save,p))?.Build.ToString() };
         }
@@ -169,7 +188,7 @@ public sealed partial class GameEditor
         var talents=hero.heroTalentData;
         var save=hero.saveHeroData;
         var nodes=new List<TalentData>();
-        foreach(var kv in talents.talentDic) nodes.Add(kv.Value);
+        foreach(var kv in talents.talentDic) if (!Disabled(kv.Value.tTalentData)) nodes.Add(kv.Value);
         int needed=nodes.Sum(t=>Math.Max(0,t.GetTalentLevelCap()-t.saveTalentData.level-t.baseLevel));
         if(needed>save.talentRemainPoint) talents.GetTalentPoint(needed-save.talentRemainPoint);
         foreach(var node in nodes.OrderBy(t=>t.saveTalentData.posId))

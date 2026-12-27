@@ -13,7 +13,7 @@ import { checkValues, needsSlot, slotFields, type Session, type Values, type Wor
 const alliance='2849080',balatro='2379780',vengeance='1367550'
 const hades='1145360', terraria='105600'
 const apps:Record<string,string>={[alliance]:'Kingdom Rush Alliance',[balatro]:'Balatro',[vengeance]:'Kingdom Rush Vengeance',[hades]:'Game.macOS',[terraria]:'Terraria','1649950':'News Tower'}
-const payloads:Record<string,string>={[alliance]:'Alliance.lua',[balatro]:'Balatro.lua',[vengeance]:'.gamegod-ready',[hades]:'Hades.lua',[terraria]:'GameGod.exe','1649950':'GameGod.News.dll'}
+const payloads:Record<string,string>={[alliance]:'Alliance.lua',[balatro]:'Balatro.lua',[vengeance]:'Vengeance.dylib',[hades]:'Hades.lua',[terraria]:'GameGod.exe','1649950':'GameGod.News.dll'}
 const saves:Record<string,string>={[alliance]:'kingdom_rush_alliance',[balatro]:'Balatro',[hades]:'Supergiant Games/Hades',[terraria]:'Terraria','1649950':'com.Sparrow-Night.News-Tower'}
 function pairs(s=''):Values {
   const values:Values={}
@@ -130,8 +130,12 @@ export function workshop(builds:string,game:Workshop){
        Object.assign(env,{GAMEGOD_PLAN:Object.entries(options).map(([k,v])=>k+'='+v).join(',')})
        exe=safe('Contents/MacOS/love')
      }else if(id===vengeance){
-       prepareVengeance(source,plan().saved,(file,buf)=>atomic(safe(file),buf))
+       prepareVengeance(source,saved,(file,buf)=>atomic(safe(file),buf))
        exe=safe('Contents/MacOS/Kingdom Rush Vengeance')
+       if(saved.speed>1){
+         if(process.arch!=='arm64'||realpathSync(payload)!==join(realpathSync(root),'Vengeance.dylib')||payload.includes(':'))throw Error('setup')
+         Object.assign(env,{GAMEGOD_KR4_SPEED:String(saved.speed),DYLD_INSERT_LIBRARIES:payload})
+       }
      }else if(id===hades){
        const file=resources+'Content/Scripts/RoomManager.lua'
        const script=roomScript(game,status().saved||{},readFileSync(payload,'utf8'))

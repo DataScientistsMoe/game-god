@@ -59,6 +59,8 @@ public sealed partial class GameEditor
             if(f.index<1||f.index>8||item==null||item.id!=p.Equipment[f.index-1]||
                item.level<120||item.forgeLevel<50||item.mainAttrGrade!=3||
                item.slotCount!=3||item.slotRuneList?.Count!=3)return false;
+            foreach(var affix in item.affixList)
+                if(affix.IsOperableRareAffix() && SeasonDiffSys.IsRareAffixExcludedByTaboo(affix.id))return false;
             var quality=TEquip.create()[item.id].baseQuality;
             var word=quality==1?(++baseCount==1?p.Word:p.SecondWord):0;
             if(word!=0 ? item.runewordsAffixData?.runewordsId!=word : item.quality!=quality)return false;

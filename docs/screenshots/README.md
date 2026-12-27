@@ -28,6 +28,10 @@ The new panels were captured in each GameGod locale. The game icons come from th
 | [News Tower](https://store.steampowered.com/app/1649950/) | [员工](news-zh.png) | [Staff](news-en.png) |
 | [Stardew Valley](https://store.steampowered.com/app/413150/) | [快捷操作](farm-actions-zh.png) | [Actions](farm-actions-en.png) |
 
+## 2.11.0 · 2026-12-27
+
+隔离存档实测。[启程地狱编队](idle-rules-zh.png) · [Hell squads](idle-rules-en.png) · [复仇布防](vengeance-zh.png) · [Defense](vengeance-en.png) · [友军保护](vengeance-immune-zh.png) · [Combat](vengeance-immune-en.png)
+
 ## 2.10.0 · 2026-12-27
 
 中英文面板均在本地打包界面、隔离测试档中单独拍摄。图标来自 Steam 本地游戏库。游戏实测画面使用测试档，英文版不含中文界面。带有数量的图片展示测试方案，实际起始值取决于玩家的存档。

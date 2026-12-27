@@ -12,7 +12,7 @@ export function pathOfIdle(builds: string): Adapter {
     title: '放置之路：古神复苏',
     name: 'Path of Idle: Old Gods Rising',
     trainer: {
-      version: '2.7.1',
+      version: '2.8.0',
       categories: [
         {
           id: 'play',

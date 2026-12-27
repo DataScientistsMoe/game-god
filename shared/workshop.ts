@@ -90,13 +90,13 @@ const vengeance:Workshop={
  id:'1367550',build:'22944017',folder:'Vengeance',name:['王国保卫战：复仇','Kingdom Rush Vengeance'],plan:true,
  start:['退出游戏后保存。战斗设置下次启动生效，指定槽位的进度会在确认时立即备份并写入。','Quit before saving. Battle settings apply at launch. Reviewed slot changes are backed up and written immediately.'],
  kits:[
- kit('兽人铁壁','Orc bulwark','维鲁克与兽人兵营扛线，增援补位。','Veruk and Orc Warriors hold the line with frequent reinforcements.',{guard:1,powers:1,gold:2000}),
+ kit('快速守线','Fast defense','全局 2 倍速，友军免伤，普通漏怪不扣心。','2× global speed, ally protection and no hearts lost to normal leaks.',{immune:1,hearts:1,speed:2}),
  kit('弓塔速攻','Archer rush','阿斯拉搭配暗影弓手，配合增伤与击杀赏金。','Asra and Shadow Archers pair with higher damage and bounties.',{damage:4,bounty:3,tempo:2}),
  kit('自由建造','Free building','高额初始资金和低造价，方便对比塔位与组合。','Experiment with tower positions using a large budget and cheap construction.',{gold:99999,cheap:1,hearts:1}),
  kit('英雄训练','Hero training','快速获得经验，提高友方生命，不更改通关记录。','Boost XP and ally health without editing completed stages.',{xp:20,guard:1})],
  groups:[
- group('布防','Defense',num('gold','开局金币保底','Minimum starting gold',999999,5000,true),num('bounty','击杀金币倍率','Bounty multiplier',100,5,true),flag('cheap','建塔与升级 1 金','Build & upgrade for 1 gold'),flag('hearts','常规漏怪不扣心','No hearts lost to normal leaks'),flag('powers','增援与灵魂冲击快速冷却','Fast reinforcements & Soul Impact'),num('tempo','刷怪间隔除数','Wave interval divisor',4,2,true)),
- group('战力','Combat',flag('guard','英雄与士兵高生命','High hero & soldier HP'),num('damage','塔与友军伤害倍率','Tower & ally damage',100,5,true),flag('one','普通敌人 1 血','Regular enemies at 1 HP'),num('xp','英雄技能经验倍率','Hero skill XP multiplier',100,10,true),flag('points','技能与科技免点数','Free skills & upgrades')),
+ group('布防','Defense',num('gold','开局金币保底','Minimum starting gold',999999,5000,true),num('bounty','击杀金币倍率','Bounty multiplier',100,5,true),flag('cheap','建塔与升级 1 金','Build & upgrade for 1 gold'),flag('hearts','常规漏怪不扣心','No hearts lost to normal leaks'),flag('powers','增援与灵魂冲击快速冷却','Fast reinforcements & Soul Impact'),num('speed','全局倍速','Global speed',3,2,true,['1× 原速，2–3× 同步加快移动、攻击和冷却。','1× normal, 2–3× for movement, attacks and cooldowns.']),num('tempo','刷怪间隔除数','Wave interval divisor',4,2,true)),
+ group('战力','Combat',flag('immune','友军无敌','Ally invulnerability',false,['免疫敌军常规伤害与配置内处决。限时召唤和剧情移除除外。','Blocks enemy damage and configured executions, excluding expiry and scripted removals.']),flag('guard','英雄与士兵高生命','High hero & soldier HP'),num('damage','塔与友军伤害倍率','Tower & ally damage',100,5,true),flag('one','普通敌人 1 血','Regular enemies at 1 HP'),num('xp','英雄技能经验倍率','Hero skill XP multiplier',100,10,true),flag('points','技能与科技免点数','Free skills & upgrades')),
  group('一键编队','Lineups',
  flag('wall','兽人铁壁','Orc bulwark',true,['维鲁克 · 兽人、黑骑士、暗影弓手、炼狱法师和火箭。含基础战役三星、解锁塔与满级英雄。','Veruk · Orcs, Dark Knights, Archers, Infernal Mage & Rockets. Includes base campaign stars, towers and max heroes.']),
  flag('siege','暗影猎场','Shadow hunt',true,['阿斯拉 · 暗影弓手、掷骨者、陵墓、火箭和黑骑士。含基础战役三星、解锁塔与满级英雄。','Asra · Shadow Archers, Bone Flingers, Mausoleum, Rockets & Dark Knights. Includes base campaign stars, towers and max heroes.'])),
@@ -116,6 +116,7 @@ export function checkValues(game:Workshop,raw:unknown):Values{
   result[k]=v
  }
  if(buildsExclusive.filter(k=>result[k]).length>1 || (result.foil&&!buildsExclusive.some(k=>result[k])))throw Error('Choose one Joker build')
+ if(game.folder==='Vengeance' && result.immune && result.guard)throw Error('Choose one protection mode')
  if(result.one && result.fragile)throw Error('Choose one enemy health rule')
  if(result.wall&&result.siege)throw Error('Choose one lineup')
  if(result.wall||result.siege){
@@ -129,4 +130,41 @@ export function checkValues(game:Workshop,raw:unknown):Values{
  if(result.item&&!result.count)result.count=1
  if(result.aspects)result.weapons=1
  return result
+}
+
+
+// Apply a single edit to a draft. The server still validates the final plan.
+export function editLoadout(spec:Workshop,values:Values,changes:Values):Values{
+   const next={...values}
+   for(const [key,n] of Object.entries(changes)){
+     if(n===0) delete next[key]
+     else next[key]=n
+   }
+   if(changes.wall||changes.siege){
+     delete next[changes.wall?'siege':'wall']
+     next.campaign=next.heroes=1
+     if(spec.folder==='Vengeance')next.towers=1
+   }
+   if(changes.campaign===0||changes.heroes===0||changes.towers===0){delete next.wall;delete next.siege}
+   if(spec.folder==='Vengeance'){
+     if(changes.immune)delete next.guard
+     if(changes.guard)delete next.immune
+   }
+   if(changes.one)delete next.fragile
+   if(changes.fragile)delete next.one
+   if(changes.towers || changes.trials || (changes.tree&&spec.folder==='Alliance'))next.campaign=1
+   if(changes.campaign===0){delete next.trials;delete next.towers;if(spec.folder==='Alliance')delete next.tree}
+   const build=buildsExclusive.find(k=>changes[k])
+   if(build)for(const k of buildsExclusive)if(k!==build)delete next[k]
+   if(!buildsExclusive.some(k=>next[k]))delete next.foil
+   if(changes.instant)delete next.newsTime
+   if(changes.newsTime)delete next.instant
+   if(changes.storm)delete next.hunt
+   if(changes.hunt)delete next.storm
+   if(changes.aspects)next.weapons=1
+   if(changes.weapons===0)delete next.aspects
+   if(changes.item===0)delete next.count
+   if(next.item && next.count===undefined)next.count=1
+   if(changes.count && next.item===undefined)next.item=9
+   return next
 }

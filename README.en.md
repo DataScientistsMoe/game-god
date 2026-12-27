@@ -6,22 +6,22 @@
 
 [**Download for Mac**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Install](#install-and-back-up) · [Developer blog](https://fly-zhaojiaqi.com/en/build/games/gamegod/) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki#english) · [Releases](https://github.com/DataScientistsMoe/game-god/releases) · [简体中文](README.md)
 
-macOS 14+ / Apple silicon / English & Chinese / v2.10.0
+macOS 14+ / Apple silicon / English & Chinese / v2.11.0
 
 </div>
 
-**Updated 2026-12-27** · Ten Steam games on Mac. New in 2.10.0 are Balatro and two Kingdom Rush games. Select a title for builds, screenshots and save instructions.
+**Updated 2026-12-27** · Ten Steam games on Mac. Speed up Vengeance battles or build a Path of Idle team around the active season and difficulty. Select a title for builds, screenshots and save instructions.
 
 | Game | Highlights |
 |:--|:--|
 | [<img src="docs/screenshots/icons/2379780.jpg" width="24" alt=""> Balatro](https://github.com/DataScientistsMoe/game-god/wiki/Balatro#english) | Hands · Joker builds |
 | [<img src="docs/screenshots/icons/2849080.jpg" width="24" alt=""> Kingdom Rush 5: Alliance](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance#english) | Hero duos · Tower kits |
-| [<img src="docs/screenshots/icons/1367550.jpg" width="24" alt=""> Kingdom Rush Vengeance](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance#english) | Hero kits · Wave timing |
+| [<img src="docs/screenshots/icons/1367550.jpg" width="24" alt=""> Kingdom Rush Vengeance](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance#english) | Global speed · Ally protection |
 | [<img src="docs/screenshots/icons/1145360.jpg" width="24" alt=""> Hades](https://github.com/DataScientistsMoe/game-god/wiki/Hades#english) | Boon builds · Mirror & aspects |
 | [<img src="docs/screenshots/icons/105600.jpg" width="24" alt=""> Terraria](https://github.com/DataScientistsMoe/game-god/wiki/Terraria#english) | Four class kits · Cave survey |
 | [<img src="docs/screenshots/icons/413150.jpg" width="24" alt=""> Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english) | Trip kits · Farm actions |
 | [<img src="docs/screenshots/icons/1649950.jpg" width="24" alt=""> News Tower](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower#english) | Staff training · Deadline rush |
-| [<img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> Path of Idle](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english) | Mercenaries · 3–5 hero teams |
+| [<img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> Path of Idle](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english) | Difficulty-aware teams of 3–5 |
 | [<img src="docs/screenshots/icons/1043260.jpg" width="24" alt=""> Gladiator Guild Manager](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english) | 29 builds · Team presets |
 | [<img src="docs/screenshots/icons/535930.jpg" width="24" alt=""> Two Point Hospital](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english) | Staffing · Training & repairs |
 
@@ -47,13 +47,13 @@ Twin dragon defense refreshes powers and heals allies. No leaks protects startin
 |:--|:--|
 | [![Hero duos · Tower kits](docs/screenshots/alliance-build-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance#english) | [![Stage 5 on the test copy with two level 10 dragons and a gold floor of 5,432.](docs/screenshots/alliance-game.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance#english) |
 
-<img src="docs/screenshots/icons/1367550.jpg" width="24" alt=""> **[Kingdom Rush Vengeance](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance#english)** · Build a five-tower defense
+<img src="docs/screenshots/icons/1367550.jpg" width="24" alt=""> **[Kingdom Rush Vengeance](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance#english)** · Speed up a full battle
 
-Orc bulwark holds the line with Veruk, Orcs and Dark Knights backed by archers, magic and rockets. Shadow hunt pairs Asra with Shadow Archers, Bone Flingers, Spirit Mausoleum, Rockets and Dark Knights.
+Fast defense combines 2× speed, ally protection and no hearts lost to regular leaks. For a tougher fight, enable global speed alone. Wave spacing is a separate setting.
 
 | In GameGod | In game |
 |:--|:--|
-| [![Hero kits · Wave timing](docs/screenshots/vengeance-build-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance#english) | [![Test battle with a level 10 Veruk and 4,321 starting gold.](docs/screenshots/vengeance-game-en.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance#english) |
+| [![Global speed · Ally protection](docs/screenshots/vengeance-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance#english) | [![Test battle with a level 10 Veruk and 4,321 starting gold.](docs/screenshots/vengeance-game-en.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance#english) |
 
 > Balatro’s Unlock All disables achievements for that profile. Tower defense lineups change progress in the selected slot. Back up first.
 
@@ -77,9 +77,9 @@ Orc bulwark holds the line with Veruk, Orcs and Dark Knights backed by archers, 
 <details>
 <summary><img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> Path of Idle · Grow a party of three to five</summary>
 
-Check roster gaps, recruit missing roles and optimize the same team again after new talent and specialization slots open.
+Open Elite mercenaries in town to check the season, difficulty and restrictions. Preview teams of 3–5, fill gaps and optimize again after unlocking more slots. Disabled masteries are skipped.
 
-[![Mercenaries · 3–5 hero teams](docs/screenshots/idle-en.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english)
+[![Difficulty-aware teams of 3–5](docs/screenshots/idle-rules-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english)
 
 [Steam](https://store.steampowered.com/app/4243990/?l=english) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english)
 
@@ -125,6 +125,6 @@ Use Node.js 22.14+ and run `npm ci`. Create the sibling directory `../Game-God-B
 
 ### Screenshots and use
 
-The new panels show v2.10.0 with local test saves. Some earlier guides include historical screens. [Image credits](docs/screenshots/README.md)
+New Vengeance and Path of Idle panels show v2.11.0 with local test saves. Some earlier guides include historical screens. [Image credits](docs/screenshots/README.md)
 
 For personal research and permitted single-player use only. Follow the [Steam Subscriber Agreement](https://store.steampowered.com/subscriber_agreement/#4) and publisher terms. Avoid multiplayer, competitive and anti-cheat environments. Unaffiliated with Valve or the publishers. Provided as is, without guarantees of compatibility or save integrity. Keep independent backups.

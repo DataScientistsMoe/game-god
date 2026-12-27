@@ -4,7 +4,17 @@
 
 [English](#english) · [Steam 商店](https://store.steampowered.com/app/4243990/?l=schinese) · [下载 GameGod](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与恢复](https://github.com/DataScientistsMoe/game-god/wiki/Setup)
 
-Steam Build **27492202** · GameGod **2.8.0** · 插件 **2.7.1**
+Steam Build **27492202** · GameGod **2.11.0** · 插件 **2.8.0**
+
+### 地狱难度补队时提示「轰鸣 0/10」？
+
+进入城镇，打开「完美佣兵」，核对顶部的赛季、槽位、难度和禁制。点「5 人队」预览，再选「补齐」。禁用的专精不加点，也不计入满级分母。下图来自启程地狱测试副本，三队共 15 人，当前各上场 3 人，其余 6 人待命。
+
+[![启程赛季地狱难度 · 三队补齐后的实测](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-rules-zh.png)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-rules-zh.png)
+
+同一难度的禁制也会随赛季改变。新招和重配会排除禁用词条，按神话散件上限选装备。四件套效果被禁时，优先在同职业同部位里配两对套装。只想补天赋，选「随进度优化佣兵」即可保留装备和站位。
+
+> 测试时偶尔遇到 MelonLoader 冷启动停在游戏窗口出现前。首次生成本机文件可能较慢。如果日志长期没有进展，请先退出这次启动，再从面板重试。切换存档后请刷新预览。
 
 在克苏鲁题材的城镇里培养佣兵，分队挂机刷装备、爬塔、挑战异界。已经养好三支三人队，后面的关卡又多了位置？先保留每队的核心，再补上缺的流派。
 
@@ -49,6 +59,16 @@ Steam Build **27492202** · GameGod **2.8.0** · 插件 **2.7.1**
 ## English
 
 [Steam store](https://store.steampowered.com/app/4243990/?l=english) · [Mac download](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Setup and recovery](https://github.com/DataScientistsMoe/game-god/wiki/Setup#english)
+
+### When Hell disables a mastery
+
+In town, open Elite mercenaries and check the active season, slot, difficulty and restrictions. Preview a five-person team and fill missing roles. Disabled masteries are excluded from leveling and the completion count. This Journey Season test save has nine deployed and six on reserve.
+
+[![Journey Season · Hell · Three squads after filling gaps](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-rules-en.png)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-rules-en.png)
+
+New recruits and rebuilds respect excluded affixes and the mythic gear cap. When four-piece bonuses are disabled, compatible two-piece pairs are preferred. Use Optimize as you progress to keep existing gear and positions.
+
+> During testing, MelonLoader occasionally stalled before opening a game window. Allow extra time for the first launch. If the log stops progressing, exit and relaunch from GameGod. Refresh after switching saves.
 
 Build a cult town and send parties out for gear, tower runs and Otherworld encounters. If three squads are already working well, keep their cores as more seats open.
 

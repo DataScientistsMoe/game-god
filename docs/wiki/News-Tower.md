@@ -2,11 +2,13 @@
 
 [English](#english) · [Steam](https://store.steampowered.com/app/1649950/?l=schinese) · [下载 / Download](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki)
 
-GameGod 2.9.0 · Steam Build **26082946** · 添加 / Added **2026-12-27** · 更新 / Updated **2026-12-27**
+GameGod 2.11.0 · Steam Build **26082946** · 添加 / Added **2026-12-27** · 更新 / Updated **2026-12-27**
 
 ### 截稿前，先解决哪个瓶颈？
 
 采访太慢就缩短耗时，机器排队就加速工序。金牌编辑部按每人已学技能培训，并照顾专注、舒适、饮食与如厕需求。
+
+只想赶这一期？先预览「截稿冲刺」。换成「扩建基金」时，上一套带来的采访加速会撤回。手动选即时采访后，采访耗时倍率会自动取消。
 
 [![金牌编辑部 · 截稿冲刺](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/news-zh.png)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/news-zh.png)
 
@@ -29,6 +31,8 @@ GameGod 2.9.0 · Steam Build **26082946** · 添加 / Added **2026-12-27** · �
 ### What’s holding up the next edition?
 
 Cut reporting time when a story is late, or speed up production when jobs queue. Veteran newsroom trains existing staff skills and looks after focus, comfort, hunger and bathroom needs.
+
+Preview Deadline rush for this edition. Switching to an expansion budget removes the preview’s reporting boost. Choosing instant reporting clears the time multiplier.
 
 [![Staff training · Deadline rush](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/news-en.png)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/news-en.png)
 

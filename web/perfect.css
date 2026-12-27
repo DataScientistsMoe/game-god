@@ -63,3 +63,5 @@
 .perfectGuide { color: var(--dim); font-size: 13px; line-height: 1.6; margin: 6px 0 10px; }
 .perfectSelection { display: flex; flex: 1 0 100%; flex-wrap: wrap; gap: 6px; max-height: 85px; overflow: auto }
 .perfectSelection button { padding: 4px 9px; border-radius: 6px; font-size: 12px; color: var(--mint); background: #1d3433 }
+.perfectRules { display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; padding:12px 16px; background:var(--surface); border:1px solid var(--line); border-radius:12px; font-size:13px; color:#bac6d7; line-height:1.6 }
+.perfectRules strong { color:var(--mint) }

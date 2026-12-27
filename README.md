@@ -6,22 +6,22 @@
 
 [**下载 Mac 版 ZIP**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与备份](#安装与备份) · [开发者博客](https://fly-zhaojiaqi.com/build/games/gamegod/) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [更新记录](https://github.com/DataScientistsMoe/game-god/releases) · [English](README.en.md)
 
-macOS 14+ / Apple 芯片 / 中文与 English / v2.10.0
+macOS 14+ / Apple 芯片 / 中文与 English / v2.11.0
 
 </div>
 
-**更新于 2026-12-27** · 支持 10 款 Mac 版 Steam 单机游戏。新版加入《小丑牌》和两款《王国保卫战》。点击游戏名查看搭配、实测截图和存档说明。
+**更新于 2026-12-27** · 支持 10 款 Mac 版 Steam 单机游戏。《复仇》可独立调全局倍速与友军免伤，《放置之路》会按赛季和难度配队。点击游戏名查看搭配、实测截图和存档说明。
 
 | 游戏 | 常用功能 |
 |:--|:--|
 | [<img src="docs/screenshots/icons/2379780.jpg" width="24" alt=""> 小丑牌](https://github.com/DataScientistsMoe/game-god/wiki/Balatro) | 出牌与弃牌 · 三套流派 |
 | [<img src="docs/screenshots/icons/2849080.jpg" width="24" alt=""> 王国保卫战 5：联盟](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance) | 双英雄编队 · 五塔搭配 |
-| [<img src="docs/screenshots/icons/1367550.jpg" width="24" alt=""> 王国保卫战：复仇](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance) | 英雄与科技 · 波次节奏 |
+| [<img src="docs/screenshots/icons/1367550.jpg" width="24" alt=""> 王国保卫战：复仇](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance) | 全局倍速 · 友军无敌 |
 | [<img src="docs/screenshots/icons/1145360.jpg" width="24" alt=""> 哈迪斯](https://github.com/DataScientistsMoe/game-god/wiki/Hades) | 逃脱流派 · 圣镜与形态 |
 | [<img src="docs/screenshots/icons/105600.jpg" width="24" alt=""> 泰拉瑞亚](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) | 四职业装备 · 地下勘探 |
 | [<img src="docs/screenshots/icons/413150.jpg" width="24" alt=""> 星露谷物语](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) | 出行包 · 农场快捷操作 |
 | [<img src="docs/screenshots/icons/1649950.jpg" width="24" alt=""> 新闻大厦](https://github.com/DataScientistsMoe/game-god/wiki/News-Tower) | 金牌编辑部 · 截稿冲刺 |
-| [<img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> 放置之路](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) | 完美佣兵 · 三至五人队 |
+| [<img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> 放置之路](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) | 难度适配 · 三至五人队 |
 | [<img src="docs/screenshots/icons/1043260.jpg" width="24" alt=""> 角斗士公会经理](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager) | 29 套流派 · 一键编队 |
 | [<img src="docs/screenshots/icons/535930.jpg" width="24" alt=""> 双点医院](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital) | 科室补缺 · 培训与设备 |
 
@@ -47,13 +47,13 @@ macOS 14+ / Apple 芯片 / 中文与 English / v2.10.0
 |:--|:--|
 | [![双英雄编队 · 五塔搭配](docs/screenshots/alliance-build-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance) | [![第 5 关测试档，双龙均为 10 级，金币保底 5,432。](docs/screenshots/alliance-game.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Alliance) |
 
-<img src="docs/screenshots/icons/1367550.jpg" width="24" alt=""> **[王国保卫战：复仇](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance)** · 五座塔怎么分工？
+<img src="docs/screenshots/icons/1367550.jpg" width="24" alt=""> **[王国保卫战：复仇](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance)** · 想让整场战斗快一点？
 
-「兽人铁壁」用维鲁克、兽人和黑骑士挡住路口，弓手、法师与火箭补伤害。「暗影猎场」让阿斯拉搭配暗影弓手、掷骨者、陵墓、火箭和黑骑士。
+选「快速守线」即可同时开启 2 倍速、友军免伤和普通漏怪保护。想亲自布防，单独开「全局倍速」即可，刷怪间隔可以另调。
 
 | 在 GameGod 中选择 | 实机效果 |
 |:--|:--|
-| [![英雄与科技 · 波次节奏](docs/screenshots/vengeance-build-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance) | [![第 18 关实测阿斯拉 10 级、3,500 金币和五座可选塔。](docs/screenshots/vengeance-game.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance) |
+| [![全局倍速 · 友军无敌](docs/screenshots/vengeance-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance) | [![第 18 关实测阿斯拉 10 级、3,500 金币和五座可选塔。](docs/screenshots/vengeance-game.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Kingdom-Rush-Vengeance) |
 
 > 《小丑牌》全图鉴会停用该档案成就。塔防编队会改写指定槽位的进度。请先备份。
 
@@ -77,9 +77,9 @@ macOS 14+ / Apple 芯片 / 中文与 English / v2.10.0
 <details>
 <summary><img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> 放置之路 · 三人队怎么扩到五人？</summary>
 
-先看名册缺口，再补齐佣兵。天赋和专精位开放后，原队也可以再优化一次。
+进入城镇，打开「完美佣兵」，先看顶部的赛季、难度和禁制。选择 3、4 或 5 人队，预览后补齐空位。原队可以随进度再优化，地狱难度下被禁用的专精会自动跳过。
 
-[![完美佣兵 · 三至五人队](docs/screenshots/idle.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle)
+[![难度适配 · 三至五人队](docs/screenshots/idle-rules-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle)
 
 [Steam](https://store.steampowered.com/app/4243990/?l=schinese) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle)
 
@@ -119,6 +119,6 @@ macOS 14+ / Apple 芯片 / 中文与 English / v2.10.0
 
 ### 画面与使用说明
 
-新面板来自 2.10.0 本机测试，部分旧游戏图解保留历史画面。[图片来源与版本](docs/screenshots/README.md)
+《复仇》和《放置之路》的新面板来自 2.11.0 本机测试，部分旧游戏图解保留历史画面。[图片来源与版本](docs/screenshots/README.md)
 
 仅供个人研究和获许可的单机使用。请遵守 [Steam 订户协议](https://store.steampowered.com/subscriber_agreement/#4)及游戏条款，勿用于联机、竞技或反作弊环境。项目与 Valve 及游戏厂商无关联，按现状提供，不保证兼容性或存档安全。请先独立备份。

@@ -4,7 +4,11 @@
 
 ## 中文
 
-**2.10.0 · 2026-12-27**　《小丑牌》和两款《王国保卫战》需要与游戏大小相当的副本空间。退出原版，运行安装器，再从面板启动模组版。首次启动需要等待复制完成。战斗方案可以清空再保存，已写入存档的进度请用备份恢复。
+**2.11.0 · 2026-12-27**
+
+**推荐搭配可以试选。** 在《哈迪斯》《泰拉瑞亚》《新闻大厦》《小丑牌》和两款《王国保卫战》里，换一套会撤回上一套预览，再点当前搭配会取消预览。已保存的选项或手动调整会保留，互斥规则以最新选择为准。点「核对变更」查看最终结果。
+
+《小丑牌》和两款《王国保卫战》需要与游戏大小相当的副本空间。退出原版，运行安装器，再从面板启动模组版。首次启动需要等待复制完成。战斗方案可以清空再保存，已写入存档的进度请用备份恢复。
 
 | 游戏 | 应恢复到的原目录 |
 |---|---|
@@ -29,7 +33,11 @@
 
 ## English
 
-**2.10.0 · 2026-12-27**　Balatro and both Kingdom Rush games need space for a local game copy. Quit the originals, run setup and launch with mods. Allow time for the first copy. Clear and save to remove battle settings. Restore a backup for changes already written to a save.
+**2.11.0 · 2026-12-27**
+
+**Preview builds before applying.** In Hades, Terraria, News Tower, Balatro and both Kingdom Rush games, switching presets replaces the previous preview. Select it again to undo it. Saved settings and manual edits remain unless a newer choice conflicts. Check the final plan under Review.
+
+Balatro and both Kingdom Rush games need space for a local game copy. Quit the originals, run setup and launch with mods. Allow time for the first copy. Clear and save to remove battle settings. Restore a backup for changes already written to a save.
 
 | Game | Original save folder |
 |---|---|

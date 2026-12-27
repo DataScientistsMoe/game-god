@@ -2,13 +2,15 @@
 
 [English](#english) · [Steam](https://store.steampowered.com/app/2849080/?l=schinese) · [下载 / Download](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki)
 
-GameGod 2.10.0 · Steam Build **22337238** · 添加 / Added **2026-12-27** · 更新 / Updated **2026-12-27**
+GameGod 2.11.0 · Steam Build **22337238** · 添加 / Added **2026-12-27** · 更新 / Updated **2026-12-27**
 
 [安装与恢复](https://github.com/DataScientistsMoe/game-god/wiki/Setup)
 
 ### 前线缺人，还是火力不够？
 
 选「双龙守线」快速刷新技能并回复友军生命。只想试塔就用「无漏练习」，锁住初始生命，金币不足时自动补足。战斗预设不会更换英雄。
+
+从「双龙守线」切换到「箭塔速推」，可直接对比支援和快攻两种预览。想保留敌人的正常血量，核对前关闭减血选项。
 
 [![双英雄编队 · 五塔搭配](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/alliance-zh.png)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/alliance-zh.png)
 
@@ -37,6 +39,8 @@ GameGod 2.10.0 · Steam Build **22337238** · 添加 / Added **2026-12-27** · �
 ### Hold the choke or push faster?
 
 Twin dragon defense refreshes powers and heals allies. No leaks protects starting lives and refills gold so you can try different tower positions. Combat presets alone leave your roster untouched.
+
+Switch the preview from a dragon defense to an archer rush. To keep enemies at normal health, turn off the health reduction before review.
 
 [![Hero duos · Tower kits](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/alliance-en.png)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/alliance-en.png)
 

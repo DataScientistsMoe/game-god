@@ -1,6 +1,6 @@
 import {useState,useContext,useEffect,useRef} from 'react'
 import {Play,Heart,ShieldCheck,Check,ChevronRight,RotateCcw,Sparkles,RefreshCw} from 'lucide-react'
-import {workshops,buildsExclusive,needsSlot,checkValues,type Pair,type Session,type Values} from '../shared/workshop'
+import {workshops,editLoadout,buildsExclusive,needsSlot,checkValues,type Pair,type Session,type Values} from '../shared/workshop'
 import type {Game} from '../shared/model'
 import {api} from './api'
 import {LanguageContext} from './i18n/render'
@@ -40,6 +40,7 @@ export function WorkshopTrainer({game,applying,favorite,loved,offline}:Props){
  const [busy,wait]=useState(false)
  const [msg,notify]=useState('')
  const dialog=useRef<HTMLDialogElement>(null)
+ const preset=useRef<{index:number;base:Values}|undefined>(undefined)
  const session=useRef('')
  const generation=useRef(0)
  const saved=(start?state?.saved:state?.active)||{}
@@ -53,7 +54,7 @@ export function WorkshopTrainer({game,applying,favorite,loved,offline}:Props){
  const group=spec.groups[tab]
  function receive(next:Session){
    if(session.current && next.key!==session.current){
-     edit(undefined);dialog.current?.close();notify('stale')
+     preset.current=undefined;edit(undefined);dialog.current?.close();notify('stale')
    }
    session.current=next.ready?next.key:''
    set(next);offline(false)
@@ -71,35 +72,19 @@ export function WorkshopTrainer({game,applying,favorite,loved,offline}:Props){
    return ()=>{generation.current++;clearInterval(timer)}
  },[busy])
  function patch(changes:Values,replace=false){
-   const next=replace?{}:{...values}
-   for(const [key,n] of Object.entries(changes)){
-     if(n===0) delete next[key]
-     else next[key]=n
-   }
-   if(replace)choose(0)
-   if(changes.wall||changes.siege){
-     delete next[changes.wall?'siege':'wall']
-     next.campaign=next.heroes=1
-     if(ven)next.towers=1
-   }
-   if(changes.campaign===0||changes.heroes===0||changes.towers===0){delete next.wall;delete next.siege}
-   if(changes.one)delete next.fragile
-   if(changes.fragile)delete next.one
-   if(changes.towers || changes.trials || (changes.tree&&spec.folder==='Alliance'))next.campaign=1
-   if(changes.campaign===0){delete next.trials;delete next.towers;if(spec.folder==='Alliance')delete next.tree}
-   const build=buildsExclusive.find(k=>changes[k])
-   if(build)for(const k of buildsExclusive)if(k!==build)delete next[k]
-   if(!buildsExclusive.some(k=>next[k]))delete next.foil
-   if(changes.instant)delete next.newsTime
-   if(changes.newsTime)delete next.instant
-   if(changes.storm)delete next.hunt
-   if(changes.hunt)delete next.storm
-   if(changes.aspects)next.weapons=1
-   if(changes.weapons===0)delete next.aspects
-   if(changes.item===0)delete next.count
-   if(next.item && next.count===undefined)next.count=1
-   if(changes.count && next.item===undefined)next.item=9
+   if(replace){choose(0);preset.current=undefined}
+   const next=editLoadout(spec,replace?{}:values,changes)
+   // Replay manual edits on the pre-preset draft too. Switching builds then
+   // removes only the preview and restores any displaced settings.
+   if(preset.current)preset.current.base=editLoadout(spec,preset.current.base,changes)
    notify('');edit(next)
+ }
+ function preview(index:number){
+   const base=preset.current?.base??values
+   const undo=preset.current?.index===index
+   preset.current=undo?undefined:{index,base}
+   edit(undo?base:editLoadout(spec,base,spec.kits[index].edits))
+   notify('')
  }
  async function send(action:'launch'|'apply'){
    if(busy||!state)return
@@ -107,7 +92,7 @@ export function WorkshopTrainer({game,applying,favorite,loved,offline}:Props){
    try{
      const next=await api<Session>(game.id+'/workshop',{action,values:action==='apply'?checkValues(spec,values):{},key:state.key,slot,stamp:state.slots?.[slot]})
      receive(next)
-     if(action==='apply'||scoped){edit(undefined);choose(undefined)}
+     if(action==='apply'||scoped){preset.current=undefined;edit(undefined);choose(undefined)}
      notify(action==='launch'?'launched':ven&&scoped?'written':start?'saved':'ok')
    }catch(e){const text=(e as Error).message;notify(Object.hasOwn(notes,text)?text:'failed')}
    finally{wait(false);applying(false);dialog.current?.close()}
@@ -140,9 +125,9 @@ export function WorkshopTrainer({game,applying,favorite,loved,offline}:Props){
      </button>)}
      <small>{scoped&&!validSlot?tr('请先选择已有槽位。没有存档时，先在游戏中建档并退出。','Choose an existing save. If empty, create one in game and quit.'):tr('仅进度和补给需要选档','Only for progress and supplies')}</small>
    </div>}
-   <div className="wkHead"><Sparkles size={17}/>{tr('推荐搭配','Recommended builds')}<small>{tr('点选加入方案，可继续微调','Select a preset, then fine-tune')}</small></div>
-   <div className="wkKits">{spec.kits.map((kit,i)=><button key={i} disabled={busy} aria-pressed={Object.entries(kit.edits).every(([k,v])=>values[k]===v)}
-     onClick={()=>patch(kit.edits)}><strong>{t(kit.name)}<ChevronRight size={16}/></strong><small>{t(kit.description)}</small></button>)}</div>
+   <div className="wkHead"><Sparkles size={17}/>{tr('推荐搭配','Recommended builds')}<small>{tr('切换搭配保留手动调整，再点一次撤销预览','Switch builds without stacking. Click again to undo the preview.')}</small></div>
+   <div className="wkKits">{spec.kits.map((kit,i)=><button key={i} disabled={busy} aria-pressed={preset.current?.index===i}
+     onClick={()=>preview(i)}><strong>{t(kit.name)}{preset.current?.index===i?<Check size={16}/>:<ChevronRight size={16}/>}</strong><small>{t(kit.description)}</small></button>)}</div>
    <div className="wkTabs">{spec.groups.map((g,i)=><button key={i} aria-pressed={tab===i} onClick={()=>select(i)}>{t(g.title)} <small>{g.fields.filter(f=>f.key in values).length||''}</small></button>)}</div>
    {group===progress&&<div className="wkLine"><ShieldCheck size={17}/>{tr('只选择本页支持的解锁项，仍需确认。','Select supported upgrades for review.')}<button className="refresh" disabled={busy} onClick={()=>patch(Object.fromEntries(group.fields.filter(f=>!excluded(f.key)).map(f=>[f.key,1])))}>{tr('全选可用项','Select all available')}</button></div>}
    <div className="wkGrid">{group.fields.map(f=>{
@@ -163,7 +148,7 @@ export function WorkshopTrainer({game,applying,favorite,loved,offline}:Props){
     {state?.lastBackup&&<details><summary>{tr('本地备份','Local backup')}</summary><small>{state.lastBackup}</small></details>}
     {message&&<p role="status">{t(notes[message]||notes.failed)}</p>}
     <div className="wkLine"><b>{tr('方案','Selected')} · {selected}</b>
-      <button className="refresh" disabled={busy||!draft} onClick={()=>{edit(undefined);choose(undefined);notify('')}}><RotateCcw size={14}/>{tr('撤销','Undo')}</button>
+      <button className="refresh" disabled={busy||!draft} onClick={()=>{preset.current=undefined;edit(undefined);choose(undefined);notify('')}}><RotateCcw size={14}/>{tr('撤销','Undo')}</button>
       <button className="secondary" disabled={busy||!selected} onClick={()=>patch({},true)}>{tr('清空','Clear')}</button>
       <button className="primary" disabled={busy||!dirty||!validSlot||!!state?.reason||!state||(!start&&!state.ready)} onClick={()=>{
         try{checkValues(spec,values);generation.current++;dialog.current?.showModal()}catch{notify('invalid')}

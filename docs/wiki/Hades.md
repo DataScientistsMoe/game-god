@@ -2,11 +2,13 @@
 
 [English](#english) · [Steam](https://store.steampowered.com/app/1145360/?l=schinese) · [下载 / Download](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki)
 
-GameGod 2.9.0 · Steam Build **10929685** · 添加 / Added **2026-12-27** · 更新 / Updated **2026-12-27**
+GameGod 2.11.0 · Steam Build **10929685** · 添加 / Added **2026-12-27** · 更新 / Updated **2026-12-27**
 
 ### 雷霆连击，从第一个房间开始
 
 选双拳或弩炮时，可以给普攻配宙斯雷击、特攻配暴击、冲刺配反弹。已有祝福会保留。想保留战斗难度，只勾「进战斗房回血」即可。
+
+还没保存时，可以在「雷霆连击」与「猎神破甲」之间切换。两套祝福互斥，再点当前搭配可以撤销预览。
 
 [![逃脱流派 · 圣镜与形态](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hades-zh.png)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hades-zh.png)
 
@@ -29,6 +31,8 @@ GameGod 2.9.0 · Steam Build **10929685** · 添加 / Added **2026-12-27** · �
 ### Bring lightning to the first chamber
 
 Try the fists or rail with lightning attacks, critical specials and a deflecting dash. Occupied boon slots stay intact. For a gentler boost, select only Heal on chamber entry.
+
+Before saving, switch between Storm flurry and Hunter strike to compare the two mutually exclusive boon sets. Click the current choice again to undo the preview.
 
 [![Boon builds · Mirror & aspects](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hades-en.png)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hades-en.png)
 

@@ -2,11 +2,13 @@
 
 [English](#english) · [Steam](https://store.steampowered.com/app/105600/?l=schinese) · [下载 / Download](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki)
 
-GameGod 2.9.0 · Steam Build **27049944** · 添加 / Added **2026-12-27** · 更新 / Updated **2026-12-27**
+GameGod 2.11.0 · Steam Build **27049944** · 添加 / Added **2026-12-27** · 更新 / Updated **2026-12-27**
 
 ### 从一把铜镐，到天顶战士
 
 日耀套装和天顶剑只占四个空格。穿戴后再试星云法师、星旋射手或星尘召唤。只想找矿？选「地下勘探」，一起开启宝藏感知、照明、快速挖矿和吸取掉落。
+
+背包空间少时，先在职业搭配之间切换预览，确认后只领最终选择的套装。已经领到的物品会留在背包里。
 
 [![四职业装备 · 地下勘探](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/terra-zh.png)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/terra-zh.png)
 
@@ -31,6 +33,8 @@ GameGod 2.9.0 · Steam Build **27049944** · 添加 / Added **2026-12-27** · �
 ### From copper tools to Zenith
 
 Four empty slots fit Zenith and the Solar set. Switch to Nebula, Vortex or Stardust for a different playstyle. Cave survey combines treasure detection, light, faster mining and a pickup magnet.
+
+Short on space? Switch class previews before applying so you only receive the final kit. Items already granted stay in your inventory.
 
 [![Four class kits · Cave survey](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/terra-en.png)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/terra-en.png)
 

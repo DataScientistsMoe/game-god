@@ -2,13 +2,15 @@
 
 [English](#english) · [Steam](https://store.steampowered.com/app/2379780/?l=schinese) · [下载 / Download](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki)
 
-GameGod 2.10.0 · Steam Build **17459173** · 添加 / Added **2026-12-27** · 更新 / Updated **2026-12-27**
+GameGod 2.11.0 · Steam Build **17459173** · 添加 / Added **2026-12-27** · 更新 / Updated **2026-12-27**
 
 [安装与恢复](https://github.com/DataScientistsMoe/game-god/wiki/Setup)
 
 ### 留住手里的 K，打一张高牌
 
 选「王者留手」后，蓝图复制右侧男爵，默剧演员让留在手中的 K 再次触发。手牌上限保底 11，小丑槽位保底 8。确认保存，启动模组版，在可出牌阶段查看新增卡。
+
+想从「王者留手」改玩「顺同花」？直接切换预览，手牌和小丑槽位会跟着换。只选一套小丑牌，取消流派也会取消附带的多彩选项。
 
 [![出牌与弃牌 · 三套流派](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/balatro-zh.png)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/balatro-zh.png)
 
@@ -37,6 +39,8 @@ GameGod 2.10.0 · Steam Build **17459173** · 添加 / Added **2026-12-27** · �
 ### Hold Kings, play High Card
 
 Choose Kings in hand. Blueprint copies Baron on its right, and Mime retriggers Kings held in hand. This sets floors of 11 cards and 8 Joker slots. Save, launch with mods and enter a playable hand.
+
+Switch from the Kings preview to a straight flush to adjust hand size and Joker slots together. Only one Joker build can be active. Removing it clears its Polychrome option.
 
 [![Hands · Joker builds](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/balatro-en.png)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/balatro-en.png)
 

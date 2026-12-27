@@ -108,3 +108,35 @@ test('Vengeance keeps bosses intact, buffs friendly hits and preserves spawn ord
  const level={gold:500,waves:[{interval:20,spawns:[{interval:0},{interval:1}]}]}
  assert.deepEqual(tune('level',level,{gold:200,tempo:4}),{gold:500,waves:[{interval:5,spawns:[{interval:0},{interval:1}]}]})
 })
+
+import {editLoadout} from '../shared/workshop'
+test('Vengeance keeps speed independent of waves, protection independent of HP and victory',()=>{
+ const g=workshops['1367550']
+ assert.deepEqual(checkValues(g,{speed:3,immune:1}),{speed:3,immune:1})
+ assert.throws(()=>checkValues(g,{speed:4}))
+ assert.throws(()=>checkValues(g,{guard:1,immune:1}))
+ assert.deepEqual(editLoadout(g,{guard:1},{immune:1}),{immune:1})
+ assert.deepEqual(editLoadout(g,{immune:1},{guard:1}),{guard:1})
+ const level={waves:[{interval:30}]}
+ assert.deepEqual(tune('level',level,{speed:3}),{waves:[{interval:30}]})
+ const skill={key:'melee_instakill',chance:1,life_activation:0.2,bullet:{damage_min:[5,10],damage_max:20,damage_type:1,damage_over_time:2}}
+ const units={enemy:{info:{type:'enemy'},skulls:3,health:50,skills:[skill]},archer:{skills:[{damage:25}]},hero:{is_hero:true,health:100},viking_boss:{skills:[{damage:55}]}}
+ tune('units',{units},{immune:1})
+ assert.deepEqual(skill.bullet,{damage_min:[0,0],damage_max:0,damage_type:1,damage_over_time:0})
+ assert.equal(skill.chance,0)
+ assert.equal(units.enemy.skulls,3)
+ assert.equal(units.hero.health,100)
+ assert.equal(units.archer.skills[0].damage,25)
+ assert.equal(units.viking_boss.skills[0].damage,0)
+})
+test('Loadout drafts respect game-specific conflicts and dependencies',()=>{
+ const by=(folder:string)=>Object.values(workshops).find(g=>g.folder===folder)!
+ assert.deepEqual(editLoadout(by('Balatro'),{flush:1,foil:1},{kings:1}),{kings:1,foil:1})
+ assert.deepEqual(editLoadout(by('Balatro'),{flush:1,foil:1},{flush:0}),{})
+ assert.deepEqual(editLoadout(by('Hades'),{storm:1},{hunt:1}),{hunt:1})
+ assert.deepEqual(editLoadout(by('NewsTower'),{instant:1},{newsTime:4}),{newsTime:4})
+ assert.deepEqual(editLoadout(by('Terraria'),{item:1,count:5},{item:0}),{})
+ assert.deepEqual(editLoadout(by('Alliance'),{wall:1,campaign:1,tree:1,heroes:1},{campaign:0}),{heroes:1})
+ for(const game of Object.values(workshops))for(const kit of game.kits)
+   assert.deepEqual(checkValues(game,editLoadout(game,{},kit.edits)),kit.edits)
+})

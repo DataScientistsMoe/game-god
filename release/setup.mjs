@@ -80,7 +80,7 @@ function configure(id,build,name,dir,app){
     run('unzip','-q',zip,'-d',dest)
     chmodSync(join(dest,'run_bepinex.sh'),0o755)
   }
-  if(name!=='Vengeance')cpSync(join(base,'Adapters',name),dest,{recursive:true})
+  cpSync(join(base,'Adapters',name),dest,{recursive:true})
   closeSync(openSync(join(dest,'.gamegod-ready'),'wx'))
   renameSync(dest,target)
   console.log(name,'· 就绪 / Ready')

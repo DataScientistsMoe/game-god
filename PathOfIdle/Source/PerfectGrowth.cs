@@ -68,13 +68,14 @@ public sealed partial class GameEditor
             var t=pair.Value;
             var v=t.saveTalentData;
             excluded.Add(pair.Key);
+            if(Disabled(t.tTalentData))continue;
             if(t.GetLevel()<t.GetTalentLevelCap() || v.isInspired && (v.inspireBaseLevel<limits.Base || v.inspireMaxLevel<limits.Cap)) levels++;
             stamp.Append($"{pair.Key},{v.level},{t.GetTalentLevelCap()},{v.isAlienLocked},{v.isInspiredLocked},{v.inspireRow},{v.inspireCol},{v.inspireBaseLevel},{v.inspireMaxLevel}|");
         }
         var priorities=Priorities(plan);
         int[] Pick(int[] preferred,Il2CppSystem.Collections.Generic.List<TTalent> pool,int needed)
         {
-            var ids=pool.ToArray().Select(t=>t.id).Where(id=>!excluded.Contains(id)).ToHashSet();
+            var ids=pool.ToArray().Where(t=>t!=null && !Disabled(t)).Select(t=>t.id).Where(id=>!excluded.Contains(id)).ToHashSet();
             return preferred.Concat(new[]{602006,302001,402012,102003,202007,502001})
                 .Concat(ids.OrderBy(id=>id)).Where(ids.Remove).Take(needed).ToArray();
         }
@@ -137,7 +138,7 @@ public sealed partial class GameEditor
         foreach(var pair in ht.talentDic){
             var t=pair.Value;
             var v=t.saveTalentData;
-            if(!v.isInspired)continue;
+            if(!v.isInspired || Disabled(t.tTalentData))continue;
             v.inspireBaseLevel=Math.Max(v.inspireBaseLevel,g.Limits.Base);
             v.inspireMaxLevel=Math.Max(v.inspireMaxLevel,g.Limits.Cap);
             t.RefreshInspiredLevel();
@@ -167,6 +168,7 @@ public sealed partial class GameEditor
         foreach(var pair in ht.talentDic){
             var t=pair.Value;
             var v=t.saveTalentData;
+            if(Disabled(t.tTalentData))continue;
             if(t.GetLevel()<t.GetTalentLevelCap() || v.isInspired &&
                 (v.inspireBaseLevel<limits.Base || v.inspireMaxLevel<limits.Cap))return false;
         }

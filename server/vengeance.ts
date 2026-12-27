@@ -65,12 +65,31 @@ function transform(x:Dict,fields:string[],fn:(n:number)=>number){
    else if(val && typeof val==='object')transform(val,fields,fn)
  }
 }
+// These attackers in build 22944017 have skills but no info.type. Never
+// blanket-zero untyped units: that group also contains friendly tower crews.
+const extraAttackers=new Set([
+ 'carnivorous_plant','viking_boss','viking_boss_backup','viking_boss_dragon_rider','mega_boss_dragon',
+ 'griffin_bombardier_rider','elf_hole_archer','denas_archer','hammerhold_archer_shooter','elephant_lancer_unit',
+ 'mirage_clon','hammerhold_roof_archer','pirate_ship','pirate_ship_heroic','blackthorne_waves',
+ 'blackthorne_waves_heroic_iron','macaque_unit','macaque_unit_last_stage'
+])
 export function tune(name:string,data:Dict,v:Values){
  const damage=['damage_min','damage_max']
  const hit=(n:number)=>Math.round(n*v.damage)
  if(name==='units'){
    for(const group of Object.values<Dict>(data)){
     for(const [name,unit] of Object.entries<Dict>(group)){
+     if(v.immune && (unit?.info?.type==='enemy'||(!unit?.info && extraAttackers.has(name)))){
+         // Suppress hits at the source. Do not change HP, resistance, death
+         // scripts, wave timing, or the indices of the unit's existing skills.
+         transform(unit,['damage_min','damage_max','damage','damage_tick','damage_over_time','instakill_chance'],()=>0)
+         for(const skill of unit.skills??[]){
+           if(skill.key==='melee_instakill'||skill.animation_start==='instakill' && typeof skill.chance==='number'){
+             skill.chance=0
+             skill.life_activation=0
+           }
+         }
+       }
      if(unit?.info?.type==='enemy'){
        if(v.bounty && unit.gold>0)unit.gold*=v.bounty
        if(!name.includes('boss') && !unit.is_boss){
@@ -105,7 +124,7 @@ export function prepareVengeance(source:string,v:Values,write:(relative:string,b
    const file=join(source,base,path)
    write(base+path,selected?xml(tune(name,read(file),v)):readFileSync(file))
  }
- for(const [name,selected] of Object.entries({units:v.bounty||v.hearts||v.one||v.guard||v.xp||v.damage,towers:v.cheap||v.damage,power:v.powers,metagame:v.points})){
+ for(const [name,selected] of Object.entries({units:v.immune||v.bounty||v.hearts||v.one||v.guard||v.xp||v.damage,towers:v.cheap||v.damage,power:v.powers,metagame:v.points})){
    change(name,'Settings/'+name+'_settings.plist',!!selected)
  }
  for(const mode of ['Campaign','Heroic','Iron']){
