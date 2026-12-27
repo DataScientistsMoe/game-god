@@ -1,5 +1,16 @@
 # 放置之路综合面板
 
+<!-- player-guide -->
+[**玩家图解与实操步骤 →**](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) · [Steam 商店](https://store.steampowered.com/app/4243990/) · [English](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english)
+
+在克苏鲁题材的城镇里培养佣兵，分队挂机刷装备、爬塔、挑战异界。已经养好三支三人队，后面的关卡又多了位置？先保留每队的核心，再补上缺的流派。
+
+[![完美佣兵的五人队选择和随进度优化](../docs/screenshots/idle.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle)
+
+游戏与面板均为本机截图，编队与优化来自不同时间的实际记录，名册容量会有差异。
+
+## 适配与版本
+
 macOS 面板使用 Swift 和 AppKit，游戏内插件使用 C# 和 MelonLoader。`Source/EditorController.swift` 是综合面板入口，`Source/PathOfIdleGameEditor.cs` 和 `Source/BattleMultipliers.cs` 是当前插件源码。`SpeedController.swift` 和 `PathOfIdleSpeedPanel.cs` 是旧版速度面板源码。
 
 2.7.1 插件编译时还需一并包含 `Source/Perfect*.cs`。其中 `PerfectHeroes.cs` 负责名册和创建佣兵，`PerfectTeams.cs` 生成编队方案和当前可用操作，`PerfectFormationApply.cs` 校验名册、执行编队和强化，`PerfectCatalog.cs` 定义补充流派和定位，`PerfectEquipment.cs` 与 `PerfectRunes.cs` 负责配装、词条和镶嵌。新功能入口位于 GameGod 的「完美佣兵」。

@@ -1,56 +1,71 @@
 <div align="center">
 
-<img src="web/logo.svg" alt="GameGod" width="76">
+![GameGod · 四款 Steam 游戏的 Mac 单机修改器](docs/screenshots/gamegod.jpg)
 
-# GameGod
+**在 Mac 上组一支新队伍，试一种新流派，或把农场的早晨留给钓鱼。**
 
-**为 Mac 上的 Steam 单机游戏准备的本地修改器**
+[**下载 Mac 版 ZIP**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip)　·　[安装与备份](#安装与备份)　·　[English](README.en.md)　·　[Wiki](https://github.com/DataScientistsMoe/game-god/wiki)　·　[更新记录](https://github.com/DataScientistsMoe/game-god/releases)
 
-A local trainer and save editor for four Steam games on Apple silicon.
-
-[**下载 macOS 版 · Download**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip)　·　[English guide](README.en.md)　·　[Wiki](https://github.com/DataScientistsMoe/game-god/wiki)　·　[版本记录](https://github.com/DataScientistsMoe/game-god/releases)
-
-macOS 14+　/　Apple 芯片　/　中文 & English　/　v2.8.0
+macOS 14+　/　Apple 芯片　/　中文与 English　/　v2.8.0
 
 </div>
 
-![GameGod 游戏库与放置之路的四项倍率](docs/screenshots/idle.png)
+GameGod 是在 Mac 本机运行的 Steam 单机修改器。安装包已包含应用和四款游戏的插件，无需编译。点下面的游戏名或拼图，可以看到操作步骤、确认画面和存盘方式。
 
-## 直接使用
+[放置之路：古神复苏](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle)　·　[角斗士公会经理](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager)　·　[星露谷物语](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley)　·　[双点医院](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital)
 
-1. **[下载 GameGod-macOS-arm64.zip](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip)**，完整解压到可写目录。已包含桌面应用、Node.js 和四款插件，无需编译。GitHub 下方的 `Source code` 供开发者使用。
-2. 在 Steam 安装想玩的游戏，打开一次，保存后退出。双击解压目录里的 **`Setup.command`**。首次设置需联网，按本机游戏版本下载并校验加载器。部分游戏需要 Rosetta 2。
-3. 打开 **`GameGod/GameGod.app`**，右上角切换中英文。先看下表，确认游戏需要在何种状态下编辑。也可以用应用旁的 `.command` 打开浏览器版。
+## 放置之路：古神复苏 · 三人队怎么扩到五人？
 
-应用采用本地签名，未经 Apple 公证。请核实[发行页](https://github.com/DataScientistsMoe/game-god/releases/latest)与 [SHA-256 校验和](https://github.com/DataScientistsMoe/game-god/releases/latest/download/SHA256SUMS.txt)，保留系统安全保护。更新请解压到新目录，保留旧目录里的 `Backups`。安装包不含游戏本体、个人存档或备份。
+[![完美佣兵的五人队选择和随进度优化](docs/screenshots/idle.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle)
 
-## 四款游戏能做什么
+**先看谁能上场，再决定招谁。** 在「完美佣兵」选「5 人队」，展开「当前出战」。补齐时优先沿用已有流派，关卡暂时放不下的人会在名册待命。解锁新专精后，用「一键优化」补技能和等级，保留原装备、符文和站位。
 
-| 游戏与已核对的 Steam Build | 主要功能 | 什么时候用 |
-| --- | --- | --- |
-| [放置之路：古神复苏](PathOfIdle/README.md) · 27492202 | 倍率、装备与符文筛选、完美佣兵、3–5 人编队、进度解锁、魔偶升级、异界符石补给 | 模组版进入城镇，先结算冒险 |
-| [角斗士公会经理](docs/gladiator-manager.md) · 23600457 | 流派、编队、装备升品、公会建设、锁血、耐力、秒杀、变速、金币返还 | 名册编辑先退出，实时辅助用模组版 |
-| [星露谷物语](docs/stardew-valley.md) · 16826371 | 四季备种、自动钓鱼、机器加速、动物照料、六处瞬移、天气与村民好感 | 模组版载入单人农场，睡觉存盘 |
-| [双点医院](docs/two-point-hospital.md) · 20226401 | 批量培训、科室补缺、一次确诊、必定治愈、机器耐久、升级和 Kudosh | 进院保存，用速度栏暂停，关菜单后刷新 |
+想少刷几轮？可以分别调高掉率和经验倍率，按套装找装备，或给异界空槽补齐对应品质和攻防类型的符文。
 
-### 从这里找到功能
+[**图解与操作步骤 →**](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle)　·　[Steam 商店](https://store.steampowered.com/app/4243990/)　·　[查看当前界面](docs/screenshots/idle-window.jpg)
 
-| 角斗士 · 战斗和消费开关 | 星露谷 · 地图、天气与好感 |
-| --- | --- |
-| [![角斗士实时开关](docs/screenshots/guild.png)](docs/screenshots/guild.png) | [![地图与社交](docs/screenshots/farm.png)](docs/screenshots/farm.png) |
-| **双点医院 · 管理与诊疗** | **放置之路 · 倍率与批量应用** |
-| [![医院管理](docs/screenshots/hospital.png)](docs/screenshots/hospital.png) | [![玩法倍率](docs/screenshots/idle.png)](docs/screenshots/idle.png) |
+## 角斗士公会经理 · 同样三个位置，抢攻还是打持久战？
 
-截图来自实际界面，使用示例数据，点击可看大图。界面语言可以切换，游戏内名称和用户自定义名称可能保留原文。关闭局内辅助只停止后续效果。Kudosh 属于整个生涯，恢复医院槽位会影响其中的所有医院。
+[![竞技场与锋矢突击、圣盾长弓两套三人阵容](docs/screenshots/guild.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager)
 
-[完整中文指南](docs/guide.zh-CN.md) · [功能对照与验证范围](docs/trainer-comparison.md) · [安装与恢复](https://github.com/DataScientistsMoe/game-god/wiki/Setup) · [源码构建](docs/guide.zh-CN.md#从源码构建)
+**「锋矢突击」让狂暴战士破阵，「圣盾长弓」换上女祭司保护射手。** 在 29 套流派里挑人，或直接从 5 套阵容起步。选择阵容后先看沿用几人、补招几人，再决定是否提交。
 
-## 使用声明
+**改名册先保存退出，等 Steam 同步完成。** 想试锁血、耐力、变速或金币返还，就启动模组版，连接后点击开关立即发送。
 
-仅供个人研究和获得许可的单机使用。请遵守 [Steam 订户协议](https://store.steampowered.com/subscriber_agreement/#4)和各游戏条款，勿用于联机、竞技或反作弊环境。项目与 Valve 及游戏厂商无关联，按现状提供，不保证兼容性或存档安全。请先独立备份并自行评估风险。
+[**图解与操作步骤 →**](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager)　·　[Steam 商店](https://store.steampowered.com/app/1043260/)　·　[查看当前界面](docs/screenshots/guild-window.jpg)
 
-## English
+## 星露谷物语 · 春天第一批种子，刚好够种就好
 
-[Download the Mac app](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [English features, screenshots and setup](README.en.md) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki)
+[![春季农场与出行准备中的防风草种子补给](docs/screenshots/farm.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley)
 
-Extract the entire ZIP, run `Setup.command` and open `GameGod/GameGod.app`. Requires macOS 14+ on Apple silicon and compatible Steam builds. For personal research and permitted solo play only. Follow platform and publisher terms. Back up your saves first.
+**背包已有 12 包防风草种子，要种 30 格，选「补至 30」只会加 18 包。** 「出行准备」还会看季节、背包和工具。下矿前备好补给，钓鱼前看看鱼竿，出门后可以启用自动浇水或动物照料。
+
+进入单人农场，关掉菜单再编辑。自动钓鱼仍要自己抛竿。确认修改后回游戏检查，**睡觉才会存盘**。
+
+[**图解与操作步骤 →**](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley)　·　[Steam 商店](https://store.steampowered.com/app/413150/)　·　[查看当前界面](docs/screenshots/farm-window.jpg)
+
+## 双点医院 · 机器没人修，前台也缺人？
+
+[![医院布局与后勤组的两项培训缺口](docs/screenshots/hospital.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital)
+
+**「科室补缺」列出每组缺几人、能培养几人。** 图中的后勤组有两个缺口。可以让勤杂工学维修、助理学客户服务，再一起核对名单。病人反复排队时，可以在「医院管理」开启「一次确诊」，等下一次诊断生效。
+
+进院先存盘，用速度栏暂停并关掉菜单。培训后回游戏核对并手动保存。**恢复整个槽位时，里面的其他医院也会回退。**
+
+[**图解与操作步骤 →**](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital)　·　[Steam 商店](https://store.steampowered.com/app/535930/)　·　[查看当前界面](docs/screenshots/hospital-window.jpg)
+
+## 安装与备份
+
+1. **准备游戏。** 在 Steam 安装你要玩的游戏，打开一次，保存并退出。等云同步完成，另存一份存档备份。
+2. **[下载 GameGod-macOS-arm64.zip](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip)**，完整解压到可写目录，双击 `Setup.command`。首次设置需联网校验和下载对应加载器，部分游戏需要 Rosetta 2。GitHub 上的 `Source code` 是源码包。
+3. **打开 `GameGod/GameGod.app`。** 左侧选游戏，右上角切换语言。也可以用应用旁的启动脚本打开浏览器版。更新时解压到新目录，保留旧目录里的 `Backups`。
+
+应用采用本地签名，未经 Apple 公证。请核对[发行页](https://github.com/DataScientistsMoe/game-god/releases/latest)和 [SHA-256 校验和](https://github.com/DataScientistsMoe/game-god/releases/latest/download/SHA256SUMS.txt)，保留系统安全保护。安装包不含游戏、存档或个人备份。关闭局内辅助只会停止后续效果。
+
+[安装与恢复](https://github.com/DataScientistsMoe/game-god/wiki/Setup) · [完整操作指南](docs/guide.zh-CN.md) · [测试与限制](docs/trainer-comparison.md) · [从源码构建](docs/guide.zh-CN.md#从源码构建)
+
+### 画面与使用说明
+
+《放置之路》游戏画面来自本机，其余游戏画面来自各自的 Steam 商店。拼图将游戏和工具分栏展示。标有「历史画面」的局部来自早期版本，当前入口请看各节的「查看当前界面」。[图片来源与版本](docs/screenshots/README.md)
+
+仅供个人研究和获许可的单机使用。请遵守 [Steam 订户协议](https://store.steampowered.com/subscriber_agreement/#4)及游戏条款，勿用于联机、竞技或反作弊环境。项目与 Valve 及游戏厂商无关联，按现状提供，不保证兼容性或存档安全。请先独立备份。

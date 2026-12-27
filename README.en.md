@@ -1,50 +1,75 @@
 <div align="center">
 
-<img src="web/logo.svg" alt="GameGod" width="76">
+![GameGod for Steam on Mac](docs/screenshots/gamegod.jpg)
 
-# GameGod
+**Try a new party, field a different build or spend the morning fishing instead of watering crops.**
 
-**A local trainer and save editor for four single-player Steam games on Mac**
+[**Download for Mac**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip)　·　[Install](#install-and-back-up)　·　[简体中文](README.md)　·　[Wiki](https://github.com/DataScientistsMoe/game-god/wiki)　·　[Releases](https://github.com/DataScientistsMoe/game-god/releases)
 
-[**Download for Apple silicon**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [中文](README.md) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [Release notes](https://github.com/DataScientistsMoe/game-god/releases)
-
-macOS 14+ · Apple silicon · English & Chinese · v2.8.0
+macOS 14+　/　Apple silicon　/　English & Chinese　/　v2.8.0
 
 </div>
 
-![GameGod library and Path of Idle multipliers](docs/screenshots/idle-en.png)
+GameGod is a local trainer and save editor for single-player Steam games. The ZIP includes the app and all four plugins. Select a game or an image for a walkthrough, screenshots and save instructions.
 
-## Install without compiling
+[Path of Idle: Old Gods Rising](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english)　·　[Gladiator Guild Manager](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english)　·　[Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english)　·　[Two Point Hospital](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english)
 
-1. [Download GameGod-macOS-arm64.zip](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) and extract the entire folder to a writable location. The ZIP includes the app, Node.js and four compiled plugins. The separate GitHub “Source code” archives are for developers.
-2. Install your games in Steam, launch each once, save and exit. Open **`Setup.command`**. Setup checks local builds and downloads the matching loaders and runtimes over the internet. Some games require Rosetta 2.
-3. Open **`GameGod/GameGod.app`**. Use the top-right language switch to change languages. For browser mode, use the neighboring `.command` launcher.
+## Path of Idle · Grow a party of three into a team of five
 
-The app is ad hoc signed and has not been notarized by Apple. Check the [release](https://github.com/DataScientistsMoe/game-god/releases/latest) and [SHA-256 checksum](https://github.com/DataScientistsMoe/game-god/releases/latest/download/SHA256SUMS.txt). Keep system protections enabled. Extract updates into a new folder and keep your previous `Backups`. The download excludes games, saves and personal backups.
+[![Five-person teams and skill upgrades](docs/screenshots/idle-en.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english)
 
-## Supported games
+**Keep your core and fill the gaps.** Open **Elite mercenaries**, choose five seats and check the current lineup. Members who cannot enter the stage yet wait in reserve. After unlocking a specialization, optimize skills and levels while keeping gear, runes and positions.
 
-| Game and tested Steam build | What you can change | When to edit |
-| --- | --- | --- |
-| [Path of Idle: Old Gods Rising](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) · 27492202 | Speed, loot, damage, XP, equipment, runes, elite builds, teams of 3–5, progression, golems and Otherworld runes | Launch with mods, collect rewards and return to town |
-| [Gladiator Guild Manager](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager) · 23600457 | Builds, gear, squads, facilities, allied HP, stamina, one-hit kills, speed and gold refunds | Exit to edit the roster. Launch with mods for live assists |
-| [Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) · 16826371 | Seasonal kits, fishing, animal care, machines, six destinations, tomorrow’s weather and friendship | Load a solo farm with mods. Sleep to save |
-| [Two Point Hospital](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital) · 20226401 | Staff training, qualifications, diagnosis, treatment, machine wear, upgrades and Kudosh | Save, pause with the speed bar and close menus |
+You can also tune loot and XP separately, filter equipment by set and stock the right types and qualities of runes for Otherworld slots.
 
-## Screenshots
+[**Open walkthrough →**](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english)　·　[Steam store](https://store.steampowered.com/app/4243990/)　·　[View current UI](docs/screenshots/idle-window-en.jpg)
 
-| Gladiator Guild Manager · Battle controls | Stardew Valley · Travel & social |
-| --- | --- |
-| [![Battle controls](docs/screenshots/guild-en.png)](docs/screenshots/guild-en.png) | [![Travel and weather](docs/screenshots/farm-en.png)](docs/screenshots/farm-en.png) |
-| **Two Point Hospital · Management** | **Path of Idle · Multipliers** |
-| [![Hospital management](docs/screenshots/hospital-en.png)](docs/screenshots/hospital-en.png) | [![Multipliers](docs/screenshots/idle-en.png)](docs/screenshots/idle-en.png) |
+## Gladiator Guild Manager · Rush the enemy or outlast them?
 
-Actual interface with sample data. Click an image to enlarge it. Game-supplied labels and custom names may stay in their original language. Turning off an assist stops future effects. Kudosh is career-wide and restoring a hospital slot rolls back every hospital in it.
+[![Arena combat and two three-person lineups](docs/screenshots/guild-en.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english)
 
-## Build from source
+**Spearhead brings a berserker to break the line. Shield & Bow brings a priestess to protect the archer.** Browse 29 builds or start with five presets. Check which fighters will return and how many new beds you need before committing.
 
-Use Node.js 22.14+ and `npm ci`. Create the sibling directory `../Game-God-Builds`, then run `npm run build` and `npm start`. The local service listens on `127.0.0.1:42731`. See [adapter and packaging instructions](release/README.md) for the native app and game-specific dependencies.
+Save, exit and wait for Steam Cloud before changing the roster. For HP, stamina, speed or gold refunds, launch with mods. Connected battle switches send changes immediately.
 
-## Notice
+[**Open walkthrough →**](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english)　·　[Steam store](https://store.steampowered.com/app/1043260/)　·　[View current UI](docs/screenshots/guild-window-en.jpg)
 
-For personal research and permitted single-player use only. Follow the [Steam Subscriber Agreement](https://store.steampowered.com/subscriber_agreement/#4) and publisher terms. Avoid multiplayer, competitive and anti-cheat environments. Unaffiliated with Valve or the publishers. Provided as is, without guarantees of compatibility or save integrity. Make independent backups and assess the risks before use.
+## Stardew Valley · Buy yourself a morning off
+
+[![Spring crops and a parsnip seed top-up](docs/screenshots/farm-en.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english)
+
+**Planting 30 tiles with 12 parsnip seeds in your pack?** Choose **Top up to** and enter 30. The preview shows 18 new seeds. Pack for a mine run or a fishing trip, then leave watering and animal care to the farm assists.
+
+Load a solo farm and close menus. Cast the rod yourself to start assisted fishing. Check your changes in game and **sleep to save**.
+
+[**Open walkthrough →**](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english)　·　[Steam store](https://store.steampowered.com/app/413150/)　·　[View current UI](docs/screenshots/farm-window-en.jpg)
+
+## Two Point Hospital · Who can fix the machines?
+
+[![Hospital overview and two staffing gaps in Operations](docs/screenshots/hospital-en.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english)
+
+**Staffing gaps** shows how many people you need and who can train now. In this hospital, one janitor can learn Maintenance and one assistant can learn Customer Service. Review them together. Management also covers diagnosis, treatment and machine wear.
+
+Save, pause with the speed bar and close menus before editing. Save manually after checking the result. **Restoring a slot rolls back every hospital in it.**
+
+[**Open walkthrough →**](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english)　·　[Steam store](https://store.steampowered.com/app/535930/)　·　[View current UI](docs/screenshots/hospital-window-en.jpg)
+
+## Install and back up
+
+1. Install a supported game through Steam, launch it once, save and exit. Let Steam Cloud finish and keep an independent backup.
+2. [Download GameGod-macOS-arm64.zip](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) and extract the entire folder to a writable location. Open `Setup.command`. Initial setup downloads and verifies matching loaders. Some titles require Rosetta 2. The separate GitHub source archives are for developers.
+3. Open `GameGod/GameGod.app`. Pick a game on the left and a language at the top right. The script beside the app opens browser mode. Extract updates to a new folder and keep the old `Backups` directory.
+
+The app is ad hoc signed and has not been notarized by Apple. Check the [release](https://github.com/DataScientistsMoe/game-god/releases/latest) and [SHA-256 checksum](https://github.com/DataScientistsMoe/game-god/releases/latest/download/SHA256SUMS.txt). Keep system protections enabled. Games, saves and personal backups are excluded. Disabling an assist stops future effects only.
+
+[Setup & recovery](https://github.com/DataScientistsMoe/game-god/wiki/Setup#english) · [Test coverage (中文)](docs/trainer-comparison.md) · [Building adapters](release/README.md)
+
+### Build from source
+
+Use Node.js 22.14+ and run `npm ci`. Create the sibling directory `../Game-God-Builds`, then run `npm run build` and `npm start`. The local service listens on `127.0.0.1:42731`.
+
+### Screenshots and use
+
+Path of Idle was captured locally. Other game scenes come from the linked Steam stores. The images pair gameplay with separate GameGod panels. Archive insets show older Chinese UI. Open **View current UI** for the English window. Some game text and custom names stay in their original language. [Credits and versions](docs/screenshots/README.md)
+
+For personal research and permitted single-player use only. Follow the [Steam Subscriber Agreement](https://store.steampowered.com/subscriber_agreement/#4) and publisher terms. Avoid multiplayer, competitive and anti-cheat environments. Unaffiliated with Valve or the publishers. Provided as is, without guarantees of compatibility or save integrity. Keep independent backups.

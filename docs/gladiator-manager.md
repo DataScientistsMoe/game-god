@@ -1,5 +1,16 @@
 # 《角斗士公会经理》使用与验证记录
 
+<!-- player-guide -->
+[**玩家图解与实操步骤 →**](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager) · [Steam 商店](https://store.steampowered.com/app/1043260/) · [English](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english)
+
+在自动战斗的竞技场里，站位和职业搭配决定了第一轮交锋。骑士顶在前面，弓箭手负责集火，第三人该带狂暴战士还是女祭司？
+
+[![竞技场与锋矢突击、圣盾长弓两套三人阵容](screenshots/guild.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager)
+
+竞技场来自 Steam 商店，编队和流派来自 GameGod 2.8.0 的离线名册。
+
+## 适配与版本
+
 适配器 1.3.0 对应 Steam AppID 1043260，已验证 macOS 版 1.044、Build 23600457。离线编辑直接读取本机战役存档。战斗和消费辅助由独立模组提供。仅用于本地单人战役与游戏自带的等级编辑器。
 
 ## 战斗与消费辅助

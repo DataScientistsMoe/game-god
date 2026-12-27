@@ -1,5 +1,16 @@
 # 星露谷物语 · 单人农场
 
+<!-- player-guide -->
+[**玩家图解与实操步骤 →**](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) · [Steam 商店](https://store.steampowered.com/app/413150/) · [English](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english)
+
+从一座荒芜农场开始，种地、钓鱼、下矿，和镇上的邻居交朋友。春天的第二天，如果刚好有 30 格空地，你只需要知道还缺几包种子。
+
+[![春季农场与出行准备中的防风草种子补给](screenshots/farm.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley)
+
+游戏场景来自 Steam 商店，功能与确认框为早期适配器 1.0.0 的本机截图。
+
+## 适配与版本
+
 Steam 413150 · macOS x86_64 · Build 16826371 · 游戏 1.6.15 · SMAPI 4.5.2 · GameGod 农场适配器 1.3.0
 
 ## 第一次打开

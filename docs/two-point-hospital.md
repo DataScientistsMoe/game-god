@@ -1,5 +1,16 @@
 # 双点医院 · GameGod
 
+<!-- player-guide -->
+[**玩家图解与实操步骤 →**](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital) · [Steam 商店](https://store.steampowered.com/app/535930/) · [English](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english)
+
+扩建医院、治疗怪病，也要让每个岗位都有人能上手。只有一名勤杂工时，先让他学日常维修，还是直接学机器升级？
+
+[![医院布局与后勤组的两项培训缺口](screenshots/hospital.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital)
+
+游戏场景来自 Steam 商店，功能与确认框为早期适配器 1.0.0 的本机截图。
+
+## 适配与版本
+
 支持 Steam macOS 版 1.30.0，AppID 535930，Build 20226401，Unity Mono。版本、安装状态或模组目录不符时禁用启动和修改。已验证生涯模式。沙盒有独立的路径与恢复测试，尚未实机验证。没有识别到对应存档时仅供浏览。
 
 ## 使用
