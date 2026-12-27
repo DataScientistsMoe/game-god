@@ -4,13 +4,15 @@
 
 **Try a new party, field a different build or spend the morning fishing instead of watering crops.**
 
-[**Download for Mac**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Install](#install-and-back-up) · [简体中文](README.md) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [Releases](https://github.com/DataScientistsMoe/game-god/releases)
+[**Download for Mac**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Install](#install-and-back-up) · [Developer blog](https://fly-zhaojiaqi.com/en/build/games/gamegod/) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [Releases](https://github.com/DataScientistsMoe/game-god/releases) · [简体中文](README.md)
 
 macOS 14+ / Apple silicon / English & Chinese / v2.8.0
 
 </div>
 
 GameGod is a local trainer and save editor for single-player Steam games. The ZIP includes the app and all four plugins. Select a game or an image for a walkthrough, screenshots and save instructions.
+
+> **What should I play next?** I focus on single-player Steam games with a Mac version. I’ll share plans and test notes on [my blog](https://fly-zhaojiaqi.com/en/build/games/gamegod/). [Suggest a game](https://github.com/DataScientistsMoe/game-god/issues/new?title=%5BMac%5D%20) with its Steam link and the feature you want most. If the price is right, I’ll buy it myself and try building a plugin. If the price wins round one, we’ll have a rematch at the Steam sale.
 
 [Path of Idle: Old Gods Rising](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english) · [Gladiator Guild Manager](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager#english) · [Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english) · [Two Point Hospital](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english)
 

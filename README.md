@@ -4,13 +4,15 @@
 
 **在 Mac 上组一支新队伍，试一种新流派，或把农场的早晨留给钓鱼。**
 
-[**下载 Mac 版 ZIP**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与备份](#安装与备份) · [English](README.en.md) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [更新记录](https://github.com/DataScientistsMoe/game-god/releases)
+[**下载 Mac 版 ZIP**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与备份](#安装与备份) · [开发者博客](https://fly-zhaojiaqi.com/build/games/gamegod/) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [更新记录](https://github.com/DataScientistsMoe/game-god/releases) · [English](README.en.md)
 
 macOS 14+ / Apple 芯片 / 中文与 English / v2.8.0
 
 </div>
 
 GameGod 是在 Mac 本机运行的 Steam 单机修改器。安装包已包含应用和四款游戏的插件，无需编译。点下面的游戏名或拼图，可以看到操作步骤、确认画面和存盘方式。
+
+> **下一款想玩什么？** 我主要做有 Mac 版的 Steam 单机游戏，适配计划和实测进展会写在[个人博客](https://fly-zhaojiaqi.com/build/games/gamegod/)。欢迎[留言提名](https://github.com/DataScientistsMoe/game-god/issues/new?title=%5BMac%5D%20)，附上 Steam 链接和最想要的功能。价格合适我就自掏腰包买来试做插件，原价打不过的，等夏促再战。
 
 [放置之路：古神复苏](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) · [角斗士公会经理](https://github.com/DataScientistsMoe/game-god/wiki/Gladiator-Guild-Manager) · [星露谷物语](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) · [双点医院](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital)
 
