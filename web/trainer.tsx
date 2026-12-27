@@ -17,6 +17,7 @@ import type { BatchResult, Change, Game, Result, Row, Scale, Status } from '../s
 import { api } from './api'
 
 import { Heroes } from './heroes'
+import { PerfectMercenaries } from './perfect'
 import { Records } from './records'
 import { emptyFilters, type Filters } from './catalog'
 import { defaults, ReviewBar, type Editor } from './editing'
@@ -115,7 +116,9 @@ export function Trainer({ game, loved, favorite, offline, applying }: Props) {
         setSave(data.message)
       })
       .catch((e) => {
-        if (serial === generation.current) setError(e.message)
+        if (serial !== generation.current) return
+        const needsRestart = category.layout === 'perfect' && /^未知的编辑分类[。.]?$/.test(e.message)
+        setError(needsRestart ? '当前运行的游戏模组版本过旧。请退出游戏，再通过 GameGod 重新启动。' : e.message)
       })
       .finally(() => {
         if (serial === generation.current) setBusy(false)
@@ -148,10 +151,12 @@ export function Trainer({ game, loved, favorite, offline, applying }: Props) {
   async function submit(edits: Change[]) {
     if (!category || !result || !edits.length || busy || submitting.current || !connected) return
     const serial = generation.current
+    const immediate = category.layout === 'perfect'
     submitting.current = true
     applying(true)
     setBusy(true)
     setFeedback('')
+    if (immediate) setNotice('')
     try {
       const response = await api<BatchResult>(endpoint + 'batch/' + category.id, {
         token: result.token,
@@ -167,29 +172,36 @@ export function Trainer({ game, loved, favorite, offline, applying }: Props) {
       if (serial !== generation.current) return
       const { completed, result: updated, error: issue, uncertain } = response
       const done = new Set(edits.slice(0, completed + (uncertain ? 1 : 0)))
-      stage(pending.filter((e) => !done.has(e)))
+      if (!immediate) stage(pending.filter((e) => !done.has(e)))
       if (updated?.rows) setResult(updated)
       if (issue) {
-        const failed = edits[response.failedIndex ?? completed]
-        const row = result.rows?.find((r) => r.id === failed?.row)
-        const name = [row?.title, row?.actions.find((a) => a.id === failed?.action)?.label]
-          .filter(Boolean)
-          .join(' · ')
-        setFeedback(
-          '已应用 ' +
-            completed +
-            ' / ' +
-            edits.length +
-            ' 项。' +
-            (name ? name + ' · ' : '') +
-            issue +
-            (uncertain ? ' 该项结果待核对，已移出待应用列表。' : ''),
-        )
+        if (immediate) {
+          const progress = edits.length > 1 ? `已添加 ${completed} / ${edits.length} 名佣兵。 ` : ''
+          setFeedback(progress + issue + (uncertain ? ' 请核对当前佣兵与出战阵容，再决定是否重试。' : ''))
+        } else {
+          const failed = edits[response.failedIndex ?? completed]
+          const row = result.rows?.find((r) => r.id === failed?.row)
+          const name = [row?.title, row?.actions.find((a) => a.id === failed?.action)?.label]
+            .filter(Boolean)
+            .join(' · ')
+          setFeedback(
+            '已应用 ' +
+              completed +
+              ' / ' +
+              edits.length +
+              ' 项。' +
+              (name ? name + ' · ' : '') +
+              issue +
+              (uncertain ? ' 该项结果待核对，已移出待应用列表。' : ''),
+          )
+        }
       } else {
         setNotice(
           edits.length === 1 && updated && edits[0].action !== 'hero.quality'
             ? updated.message
-            : '已应用 ' + completed + ' 项修改',
+            : immediate && edits.length > 1
+              ? `已添加 ${completed} 名佣兵。`
+              : '已应用 ' + completed + ' 项修改',
         )
       }
       if (issue || !updated?.rows) {
@@ -197,15 +209,16 @@ export function Trainer({ game, loved, favorite, offline, applying }: Props) {
         if (serial !== generation.current) return
         if (!fresh || fresh.token !== result.token) {
           setResult(undefined)
-          setError('请刷新并核对当前存档与修改结果。')
+          setError((immediate && issue ? issue + ' ' : '') + '请刷新并核对当前存档与修改结果。')
         } else {
           setSave(fresh.message)
           setResult(fresh)
         }
       }
+      return response
     } catch (e) {
       if (serial !== generation.current) return
-      stage(pending.filter((change) => !edits.includes(change)))
+      if (!immediate) stage(pending.filter((change) => !edits.includes(change)))
       setError((e as Error).message + ' 结果未确认，请刷新核对，避免重复应用。')
       setResult(undefined)
     } finally {
@@ -376,6 +389,8 @@ export function Trainer({ game, loved, favorite, offline, applying }: Props) {
           ) : result?.rows ? (
             category.layout === 'heroes' ? (
               <Heroes key={result.token} editor={editor} />
+            ) : category.layout === 'perfect' ? (
+              <PerfectMercenaries key={result.token} editor={editor} notice={notice} />
             ) : (
               <Records
                 key={category.id + result.token}
@@ -391,7 +406,7 @@ export function Trainer({ game, loved, favorite, offline, applying }: Props) {
           )}
         </>
       )}
-      {notice && (
+      {notice && (category?.layout !== 'perfect' || !result?.rows) && (
         <div className="toast" role="status">
           {notice}
         </div>

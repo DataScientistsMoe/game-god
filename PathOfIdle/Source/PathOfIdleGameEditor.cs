@@ -11,11 +11,11 @@ using MelonLoader;
 using UnityEngine;
 using UnityEngine.Events;
 
-[assembly: MelonInfo(typeof(PathOfIdleMac.GameEditor), "Path of Idle Game Editor", "2.3.0", "Local")]
+[assembly: MelonInfo(typeof(PathOfIdleMac.GameEditor), "Path of Idle Game Editor", "2.4.0", "Local")]
 
 namespace PathOfIdleMac;
 
-public sealed class GameEditor : MelonMod
+public sealed partial class GameEditor : MelonMod
 {
     private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, PropertyNameCaseInsensitive = true };
     private static readonly EAttrType[] Attributes = { EAttrType.STR, EAttrType.DEX, EAttrType.INT };
@@ -172,6 +172,11 @@ public sealed class GameEditor : MelonMod
 
     private string GetToken(SeasonData? season) => season == null ? runId : $"{runId}/{season.seasonId}/{season.saveSlotId}";
     private static string GetNotice(SeasonData? season) => season?.lordData == null ? "进入游戏存档后可编辑进度。" : $"当前存档：赛季 {season.seasonId} · 槽位 {season.saveSlotId}";
+    private static bool IsPlaying(SeasonData? season) =>
+        season?.nativeSeasonData != null && Game.gameScene?.activeSave?.Pointer == season.nativeSeasonData.Pointer;
+    private static bool CanContinue(SeasonData? season) =>
+        season?.nativeSeasonData != null && !IsPlaying(season) && Game.mainScene?.hasDataArea?.activeInHierarchy == true;
+
     private static LordData Lord(SeasonData? season) => season?.lordData ?? throw new InvalidOperationException("请先进入游戏存档。");
     private static TownData Town(SeasonData? season) => season?.townData ?? throw new InvalidOperationException("请先进入游戏城镇。");
 
@@ -195,6 +200,10 @@ public sealed class GameEditor : MelonMod
         "items" => ItemTemplates().ToArray(),
         "gear" => InventoryRows(Lord(season), true).ToArray(),
         "equipment" => EquipmentTemplates().ToArray(),
+        "perfect" when CanContinue(season) =>
+            new[] { new Row("continue","继续游戏",$"赛季 {season!.seasonId} · 槽位 {season.saveSlotId}", "", new[]{Act("perfect.continue","继续游戏")}) },
+        "perfect" when IsPlaying(season) => PerfectRows(season!).ToArray(),
+        "perfect" => throw new InvalidOperationException("请在主菜单选择继续游戏，进入城镇后刷新。"),
         "heroes" => HeroRows(Lord(season)).ToArray(),
         "lord" => LordRows(Lord(season)).ToArray(),
         _ => throw new InvalidOperationException("未知的编辑分类。")
@@ -444,7 +453,7 @@ public sealed class GameEditor : MelonMod
     }
 
     private static Field[] HeroStatFields(SaveHeroData save) => Attributes.Select(type =>
-        new Field(type.ToString(), AttrName(type), Number(save.mainAttrDic != null && save.mainAttrDic.ContainsKey(type) ? save.mainAttrDic[type] : 0), Array.Empty<Option>())).ToArray();
+        new Field(type.ToString(), AttrName(type), Number(save.baseAttrDic != null && save.baseAttrDic.ContainsKey(type) ? save.baseAttrDic[type] : 0), Array.Empty<Option>())).ToArray();
 
     private static Field[] JobStatFields(SaveLordJobData save) => Attributes.Select(type => FieldOf(type.ToString(), AttrName(type),
         save.attrUpDic != null && save.attrUpDic.ContainsKey((int)type) ? save.attrUpDic[(int)type] : 0)).ToArray();
@@ -454,7 +463,7 @@ public sealed class GameEditor : MelonMod
     private static IEnumerable<Row> LordRows(LordData lord)
     {
         var save = lord.saveLordData;
-        yield return new Row("lord", "崇拜者", "经验与等级", $"等级 {save.level}", new[] { Act("lord.exp", "增加经验", FieldOf("count", "经验", 1000)) });
+        yield return new Row("lord", "崇拜者", $"经验与等级 · 升级还需 {Math.Max(0, lord.GetRequiredExp()-save.exp)} 经验", $"等级 {save.level}", new[] { Act("lord.exp", "增加经验", FieldOf("count", "经验", 1000)) });
         if (lord.jobDic == null) yield break;
         foreach (var pair in lord.jobDic)
         {
@@ -483,6 +492,12 @@ public sealed class GameEditor : MelonMod
             multipliers.Set(request.Action, value, season);
             return $"已应用 {value.ToString("0.#######", CultureInfo.InvariantCulture)}×。";
         }
+        if (request.Category == "perfect" && request.Row == "continue" && request.Action == "perfect.continue")
+        {
+            Require(CanContinue(season), "请在游戏主菜单继续游戏。");
+            Game.mainScene!.OnContinueBtnClick();
+            return "正在载入游戏，进入城镇后请刷新。";
+        }
         if (Lord(season).lordBagData == null)
             throw new InvalidOperationException("请先继续游戏，等城镇加载后再修改。");
         return request.Category switch
@@ -492,6 +507,7 @@ public sealed class GameEditor : MelonMod
             "equipment" when request.Action == "gear.create" => CreateEquipment(request, Lord(season)),
             "inventory" when request.Action == "stack" => EditStack(request, Lord(season)),
             "gear" => EditGear(request, Lord(season)),
+            "perfect" when request.Action == "perfect.add" => AddPerfect(request.Row, season!),
             "heroes" => EditHero(request, Lord(season)),
             "lord" => EditLord(request, Lord(season)),
             _ => throw new InvalidOperationException("当前操作不可用。")
@@ -688,16 +704,16 @@ public sealed class GameEditor : MelonMod
                 return save.quality == target ? $"当前品级 {save.quality}。" : $"游戏实际调整到品级 {save.quality}，未达到目标。";
             case "hero.attributes":
                 var next = Attributes.Select(type => request.Decimal(type.ToString(), 0, 100000)).ToArray();
-                var previous = Attributes.Select(type => save.mainAttrDic.ContainsKey(type) ? save.mainAttrDic[type] : 0).ToArray();
+                var previous = Attributes.Select(type => save.baseAttrDic.ContainsKey(type) ? save.baseAttrDic[type] : 0).ToArray();
                 try
                 {
-                    for (var i = 0; i < Attributes.Length; i++) save.mainAttrDic[Attributes[i]] = next[i];
+                    for (var i = 0; i < Attributes.Length; i++) save.baseAttrDic[Attributes[i]] = next[i];
                     hero.Init();
                     Game.eventMgr?.sendEvent(EEvent.heroLevelUp, hero);
                 }
                 catch
                 {
-                    for (var i = 0; i < Attributes.Length; i++) save.mainAttrDic[Attributes[i]] = previous[i];
+                    for (var i = 0; i < Attributes.Length; i++) save.baseAttrDic[Attributes[i]] = previous[i];
                     hero.Init();
                     throw;
                 }
@@ -809,9 +825,12 @@ public sealed record Field(string Id, string Label, string DefaultValue, Option[
 public sealed record RowAction(string Id, string Label, Field[] Fields);
 public sealed record ItemFilter(string Group, string? Subtype, string? Quality, int QualityId,
     string? Part = null, int? PartId = null, string? Set = null, string? Grade = null, int? GradeId = null);
+public sealed record BuildProfile(int JobId, string Role, string Description, string Skills, string Equipment, string Runes);
 public sealed record Row(string Id, string Title, string Detail, string Value, RowAction[] Actions)
 {
     public bool Busy { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public BuildProfile? Profile { get; init; }
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public ItemFilter? Filter { get; init; }
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]

@@ -13,7 +13,7 @@ export interface Category {
   title: string
   description: string
   scales?: Scale[]
-  layout?: 'heroes' | 'items' | 'equipment'
+  layout?: 'heroes' | 'items' | 'equipment' | 'perfect'
   gearLink?: string
 }
 
@@ -61,6 +61,14 @@ export interface Row {
   filter?: ItemFilter | null
   parent?: string | null
   busy?: boolean
+  profile?: {
+    role: string
+    description: string
+    skills: string
+    equipment: string
+    runes: string
+    jobId: number
+  } | null
   id: string
   title: string
   detail: string

@@ -87,3 +87,27 @@ test('a capped talent is not counted as fully applied', async () => {
   assert.equal(result.completed, 0)
   assert.equal(calls.length, 1)
 })
+
+test('selecting multiple builds checks the updated roster and never repeats a recruit', async () => {
+  const adapter = pathOfIdle('unused')
+  const edits = ['105', '301', '602'].map((row) => ({ row, action: 'perfect.add', values: {} }))
+  const roster = (free: number): Result => ({
+    token, message: '',
+    rows: edits.map(({ row, action }) => ({
+      id: row, title: '流派', detail: '', value: '',
+      actions: free > 0 ? [{ id: action, label: '添加佣兵', fields: [] }] : [],
+    })),
+  })
+  const calls: string[] = []
+  adapter.request = async (_, edit) => {
+    calls.push(edit!.row)
+    return roster(2 - calls.length)
+  }
+  const run = (edits: Change[]) => applyBatch({ edits, token }, adapter, 'perfect', roster(2))
+  assert.equal((await run([edits[0], edits[0]])).completed, 0)
+  assert.deepEqual(calls, [])
+  const result = await run(edits)
+  assert.equal(result.completed, 2)
+  assert.equal(result.failedIndex, 2)
+  assert.deepEqual(calls, ['105', '301'])
+})

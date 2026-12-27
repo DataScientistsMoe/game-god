@@ -1,6 +1,6 @@
 import { Check, ChevronUp, LoaderCircle, RotateCcw, X } from 'lucide-react'
 import { useState, type KeyboardEvent } from 'react'
-import type { Action, Change, Row } from '../shared/model'
+import type { Action, BatchResult, Change, Row } from '../shared/model'
 
 export interface Editor {
   rows: Row[]
@@ -8,7 +8,7 @@ export interface Editor {
   busy: boolean
   error: string
   stage: (changes: Change[]) => void
-  submit: (changes: Change[]) => void
+  submit: (changes: Change[]) => Promise<BatchResult | undefined>
 }
 
 // Enter in search or data fields must never submit a batch implicitly.
