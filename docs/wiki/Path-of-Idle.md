@@ -50,9 +50,9 @@ Steam Build **27492202** · GameGod **2.8.0** · 插件 **2.7.1**
 
 Build a cult town and send parties out for gear, tower runs and Otherworld encounters. If three squads are already working well, keep their cores as more seats open.
 
-[![Five-person teams and skill upgrades](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-en.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-en.jpg)
+[![Five-person teams and active stage limits](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-en.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-en.jpg)
 
-Local game and panel captures from separate sessions. Roster capacity varies between saves. Steps use v2.8.0 labels. Open any image at full size.
+The party portraits come from a local reload. The preview uses the English v2.8.0 UI with anonymized examples. Open any image at full size.
 
 <details>
 <summary>Show the v2.8.0 entry screen</summary>
@@ -67,11 +67,11 @@ Local game and panel captures from separate sessions. Roster capacity varies bet
 2. In **Elite mercenaries → Team setup**, select five seats and expand **Deployed**. Three matching trios need six more recruits if there are no eligible reserves.
 3. Fill gaps for one or all three squads. Review recruits, moves, renames and reserves before **Confirm changes**. Recruiting a whole new team takes extra beds.
 
-[![Archived roster with five names per team, ten deployed and five on reserve](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-roster.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-roster.jpg)
+[![Example roster with five names per team, ten deployed and five on reserve](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-roster-en.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-roster-en.jpg)
 
-**Read the counters first.** There are five names per column, but the stage limits are 3/3, 4/4 and 3/3. The reopened game below shows ten portraits in total. When a bigger stage opens, refresh and choose **Deploy**.
+**Read the counters first.** There are five names per column, but the stage limits are 3/3, 4/4 and 3/3. The three portrait strips below are cropped from the reopened game. When a bigger stage opens, refresh and choose **Deploy**.
 
-[![Three, four and three active mercenaries after reloading](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-deployed.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-deployed.jpg)
+[![Three, four and three active mercenaries after reloading](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-deployed-en.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/idle-deployed-en.jpg)
 
 ### After a new unlock
 
@@ -80,4 +80,4 @@ Local game and panel captures from separate sessions. Roster capacity varies bet
 - **Progress → Adventure progress** covers exploration, tower, finale and Otherworld. Changing exploration resets current-level XP and the map. Set golem levels under **Worshippers & golems**.
 - Empty Otherworld list? Match both quality and attack or defense. Use **Otherworld runestones → Fill gaps**, then reopen the map and use **+** to amplify a rune yourself.
 
-[All games](https://github.com/DataScientistsMoe/game-god/wiki) · [Releases](https://github.com/DataScientistsMoe/game-god/releases) · [Screenshot credits](https://github.com/DataScientistsMoe/game-god/blob/main/docs/screenshots/README.md)
+[All games](https://github.com/DataScientistsMoe/game-god/wiki#english) · [Releases](https://github.com/DataScientistsMoe/game-god/releases) · [Screenshot credits](https://github.com/DataScientistsMoe/game-god/blob/main/docs/screenshots/README.md)

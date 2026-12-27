@@ -48,7 +48,7 @@ Grow crops, fish, explore mines and meet the villagers. On the second morning of
 
 [![Spring crops and a parsnip seed top-up](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-en.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-en.jpg)
 
-Steam store gameplay paired with local captures of the earlier 1.0.0 adapter. Steps use v2.8.0 labels. Open any image at full size.
+Gameplay comes from Steam. The preview uses the English v2.8.0 UI with anonymized examples. Open any image at full size.
 
 <details>
 <summary>Show the v2.8.0 entry screen</summary>
@@ -63,7 +63,7 @@ Steam store gameplay paired with local captures of the earlier 1.0.0 adapter. St
 2. Under **Trip kits → Seasonal planting**, set parsnip seeds to **Top up to** 30 and add the row. Only backpack stacks of the same quality count. Chests are excluded.
 3. Choose **Review & apply**. Twelve seeds plus eighteen gives thirty. **Add** 30 would give you 42. Check free slots before confirming.
 
-[![A farm scene and a spring preview with seeds increasing from 12 to 30 and a separate gold edit](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-review.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-review.jpg)
+[![A farm scene and a spring preview with seeds increasing from 12 to 30 and a separate gold edit](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-review-en.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/farm-review-en.jpg)
 
 The preview also includes a gold edit. If you only want seeds, go back and remove the gold row from pending edits. Confirm, check the backpack and **sleep to save**. Backups cover the last disk save.
 
@@ -73,4 +73,4 @@ The preview also includes a gold edit. If you only want seeds, go back and remov
 - **Travel & social** offers six destinations, friendship up to relationship limits and tomorrow’s weather. Dismount and submit travel separately. Fixed events can override weather.
 - **Progress** covers skills, special items and construction. Sleep to complete house and blacksmith upgrades. Pick professions during level-up.
 
-[All games](https://github.com/DataScientistsMoe/game-god/wiki) · [Releases](https://github.com/DataScientistsMoe/game-god/releases) · [Screenshot credits](https://github.com/DataScientistsMoe/game-god/blob/main/docs/screenshots/README.md)
+[All games](https://github.com/DataScientistsMoe/game-god/wiki#english) · [Releases](https://github.com/DataScientistsMoe/game-god/releases) · [Screenshot credits](https://github.com/DataScientistsMoe/game-god/blob/main/docs/screenshots/README.md)

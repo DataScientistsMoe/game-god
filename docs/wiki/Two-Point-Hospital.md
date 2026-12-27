@@ -50,7 +50,7 @@ Build a hospital, treat unusual illnesses and keep every department running. Wit
 
 [![Hospital overview and two staffing gaps in Operations](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-en.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-en.jpg)
 
-Steam store gameplay paired with local captures of the earlier 1.0.0 adapter. Steps use v2.8.0 labels. Open any image at full size.
+Gameplay comes from Steam. The preview uses the English v2.8.0 UI with anonymized examples. Open any image at full size.
 
 <details>
 <summary>Show the v2.8.0 entry screen</summary>
@@ -65,7 +65,7 @@ Steam store gameplay paired with local captures of the earlier 1.0.0 adapter. St
 2. Choose **Staffing gaps → Operations**. A lone janitor benefits from Maintenance first. Mechanics covers upgrades. In this example an assistant can also learn Customer Service.
 3. Choose **Train eligible only** or add people individually. Use **Review & apply**, check training slots, confirm and save manually in game.
 
-[![Review dialog with a funds edit and two training courses](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-review.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-review.jpg)
+[![Review dialog with a funds edit and two training courses](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-review-en.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/hospital-review-en.jpg)
 
 Why three changes for two people? The draft also raises hospital funds from 210,000 to 230,000. Remove that row if you only want training. Each employee can learn one qualification per batch. Assignments and hiring stay manual. After promotions, refresh staffing gaps to advance existing specialties.
 
@@ -77,4 +77,4 @@ Why three changes for two people? The draft also raises hospital funds from 210,
 
 Restoring a slot affects **all hospitals in it**. Career mode has been checked in game. Sandbox has not.
 
-[All games](https://github.com/DataScientistsMoe/game-god/wiki) · [Releases](https://github.com/DataScientistsMoe/game-god/releases) · [Screenshot credits](https://github.com/DataScientistsMoe/game-god/blob/main/docs/screenshots/README.md)
+[All games](https://github.com/DataScientistsMoe/game-god/wiki#english) · [Releases](https://github.com/DataScientistsMoe/game-god/releases) · [Screenshot credits](https://github.com/DataScientistsMoe/game-god/blob/main/docs/screenshots/README.md)

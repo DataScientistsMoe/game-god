@@ -4,7 +4,7 @@
 
 **Try a new party, field a different build or spend the morning fishing instead of watering crops.**
 
-[**Download for Mac**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Install](#install-and-back-up) · [Developer blog](https://fly-zhaojiaqi.com/en/build/games/gamegod/) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [Releases](https://github.com/DataScientistsMoe/game-god/releases) · [简体中文](README.md)
+[**Download for Mac**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Install](#install-and-back-up) · [Developer blog](https://fly-zhaojiaqi.com/en/build/games/gamegod/) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki#english) · [Releases](https://github.com/DataScientistsMoe/game-god/releases) · [简体中文](README.md)
 
 macOS 14+ / Apple silicon / English & Chinese / v2.8.0
 
@@ -18,7 +18,7 @@ GameGod is a local trainer and save editor for single-player Steam games. The ZI
 
 ## Path of Idle · Grow a party of three into a team of five
 
-[![Five-person teams and skill upgrades](docs/screenshots/idle-en.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english)
+[![Five-person teams and active stage limits](docs/screenshots/idle-en.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english)
 
 **Keep your core and fill the gaps.** Open **Elite mercenaries**, choose five seats and check the current lineup. Members who cannot enter the stage yet wait in reserve. After unlocking a specialization, optimize skills and levels while keeping gear, runes and positions.
 
@@ -72,6 +72,6 @@ Use Node.js 22.14+ and run `npm ci`. Create the sibling directory `../Game-God-B
 
 ### Screenshots and use
 
-Path of Idle was captured locally. Other game scenes come from the linked Steam stores. The images pair gameplay with separate GameGod panels. Archive insets show older Chinese UI. Open **View current UI** for the English window. Some game text and custom names stay in their original language. [Credits and versions](docs/screenshots/README.md)
+Path of Idle was captured locally. Other game scenes come from the linked Steam stores. The images pair gameplay with separate GameGod panels. The previews show the English v2.8.0 interface with anonymized examples. **View current UI** opens the launch screen. In your own save, custom names and some game labels may retain their original language. [Credits and versions](docs/screenshots/README.md)
 
 For personal research and permitted single-player use only. Follow the [Steam Subscriber Agreement](https://store.steampowered.com/subscriber_agreement/#4) and publisher terms. Avoid multiplayer, competitive and anti-cheat environments. Unaffiliated with Valve or the publishers. Provided as is, without guarantees of compatibility or save integrity. Keep independent backups.

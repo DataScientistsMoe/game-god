@@ -51,7 +51,7 @@ In this auto-battler, the first clash starts with your lineup. With a knight up 
 
 [![Arena combat and two three-person lineups](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-en.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-en.jpg)
 
-Steam store gameplay paired with the v2.8.0 offline editor. Steps use v2.8.0 labels. Open any image at full size.
+Gameplay comes from Steam. The preview uses the English v2.8.0 UI with anonymized examples. Open any image at full size.
 
 <details>
 <summary>Show the v2.8.0 entry screen</summary>
@@ -81,4 +81,4 @@ Explore 29 builds across 27 classes in **Elite builds**. Upgrade a matching figh
 
 **During battle**, launch with mods for HP, stamina, one-hit kills, speed and refunds. Switches send immediately and reset on exit. Pause before switching windows. Refunds include wages and require enough money up front.
 
-[All games](https://github.com/DataScientistsMoe/game-god/wiki) · [Releases](https://github.com/DataScientistsMoe/game-god/releases) · [Screenshot credits](https://github.com/DataScientistsMoe/game-god/blob/main/docs/screenshots/README.md)
+[All games](https://github.com/DataScientistsMoe/game-god/wiki#english) · [Releases](https://github.com/DataScientistsMoe/game-god/releases) · [Screenshot credits](https://github.com/DataScientistsMoe/game-god/blob/main/docs/screenshots/README.md)
