@@ -11,7 +11,7 @@ using MelonLoader;
 using UnityEngine;
 using UnityEngine.Events;
 
-[assembly: MelonInfo(typeof(PathOfIdleMac.GameEditor), "Path of Idle Game Editor", "2.1.0", "Local")]
+[assembly: MelonInfo(typeof(PathOfIdleMac.GameEditor), "Path of Idle Game Editor", "2.3.0", "Local")]
 
 namespace PathOfIdleMac;
 
@@ -213,18 +213,94 @@ public sealed class GameEditor : MelonMod
         }
     }
 
+    // The in-game rune tab can be filtered. Use the same full list for display and slot validation.
+    private static Il2CppSystem.Collections.Generic.List<ItemFieldData>? BagFields(LordBagData bag, EItemType type) =>
+        type == EItemType.rune && bag.runeAllFieldList != null ? bag.runeAllFieldList : bag.GetFieldList(type);
+
+    private static string? Label(string? name, string kind, int id) =>
+        string.IsNullOrWhiteSpace(name) ? (id > 0 ? $"{kind} #{id}" : null) : name;
+
+    private static string? Subtype(EItemType type, int value) => type switch
+    {
+        EItemType.rune => (ERuneType)value switch { ERuneType.atk => "攻击", ERuneType.def => "防御", _ => null },
+        EItemType.tool => (EToolType)value switch
+        {
+            EToolType.equipBox => "装备箱", EToolType.runeBox => "符文箱", EToolType.randomRune => "随机符文",
+            _ => "其他道具"
+        },
+        _ => null
+    };
+
+    // Load localized labels once per snapshot, rather than crossing the game bridge per field.
+    private sealed class ItemLabels
+    {
+        private readonly Dictionary<int, string> item = new();
+        private readonly Dictionary<int, string> rune = new();
+
+        public ItemLabels()
+        {
+            foreach (var pair in TItemQuality.create())
+                if (pair.Value?.name is string name) item[pair.Key] = name;
+            foreach (var pair in TRuneQuality.create())
+                if (pair.Value?.name is string name) rune[pair.Key] = name;
+        }
+
+        public ItemFilter Info(EItemType type, int quality, int subtype)
+        {
+            var name = (type == EItemType.rune ? rune : item).GetValueOrDefault(quality);
+            return new ItemFilter(ItemType(type), Subtype(type, subtype), Label(name, "品质", quality), quality);
+        }
+    }
+
+    private sealed class GearLabels
+    {
+        private readonly Dictionary<int, string> parts = new();
+        private readonly Dictionary<int, string> sets = new();
+        private readonly Dictionary<int, string> qualities = new();
+        private readonly Dictionary<int, string> weapons = new();
+        private readonly Dictionary<int, string> grades = new();
+
+        public GearLabels()
+        {
+            foreach (var pair in TEquipPart.create())
+                if (pair.Value?.name is string name) parts[pair.Key] = name;
+            foreach (var pair in TEquipSets.create())
+                if (pair.Value?.name is string name) sets[pair.Key] = name;
+            foreach (var pair in TEquipQuality.create())
+                if (pair.Value?.name is string name) qualities[pair.Key] = name;
+            foreach (var pair in TWeaponType.create())
+                if (pair.Value?.name is string name) weapons[pair.Key] = name;
+            foreach (var pair in TEquipGrade.create())
+                if (pair.Value?.name is string name) grades[pair.Key] = name;
+        }
+
+        public ItemFilter Info(TEquip? template, int quality, int? grade = null)
+        {
+            var part = template?.part ?? 0;
+            var set = template?.setsId ?? 0;
+            var kind = template != null && part == (int)EEquipPart.weapon ? weapons.GetValueOrDefault(template.minType) : null;
+            var gradeName = grade.HasValue ? grades.GetValueOrDefault(grade.Value) : null;
+            return new ItemFilter("装备", kind, Label(qualities.GetValueOrDefault(quality), "品质", quality), quality,
+                Label(parts.GetValueOrDefault(part), "部位", part), part,
+                set > 0 ? Label(sets.GetValueOrDefault(set), "套装", set) : null, gradeName, grade);
+        }
+    }
+
     private static IEnumerable<Row> InventoryRows(LordData lord, bool gearOnly)
     {
         var bag = lord.lordBagData ?? throw new InvalidOperationException("请先继续游戏，等背包加载后刷新。");
+        var gear = gearOnly ? new GearLabels() : null;
+        var items = gearOnly ? null : new ItemLabels();
         var groups = gearOnly ? new[] { EItemType.equip } : BagGroups;
         foreach (var group in groups)
-            foreach (var row in BagRows(bag.GetFieldList(group), (int)group, false, gearOnly)) yield return row;
+            foreach (var row in BagRows(BagFields(bag, group), (int)group, false, gear, items)) yield return row;
         if (!gearOnly)
-            foreach (var row in BagRows(lord.lordWalletData?.fieldList, 0, true, false)) yield return row;
+            foreach (var row in BagRows(lord.lordWalletData?.fieldList, 0, true, null, items)) yield return row;
     }
 
-    private static IEnumerable<Row> BagRows(Il2CppSystem.Collections.Generic.List<ItemFieldData>? fields, int group, bool wallet, bool gearOnly)
+    private static IEnumerable<Row> BagRows(Il2CppSystem.Collections.Generic.List<ItemFieldData>? fields, int group, bool wallet, GearLabels? gear, ItemLabels? items)
     {
+        var gearOnly = gear != null;
         if (fields == null) yield break;
         for (var index = 0; index < fields.Count; index++)
         {
@@ -237,10 +313,11 @@ public sealed class GameEditor : MelonMod
             var description = $"{(wallet ? "道具袋" : "背包")} · {ItemType(data.type)} · #{data.id}";
             if (gearOnly)
             {
+                var info = gear!.Info(item.itemEquipData?.tEquipData, data.quality, data.mainAttrGrade);
                 yield return new Row(key, title, $"{description} · 锻造 +{data.forgeLevel}", $"等级 {data.level}", new[] {
                     Act("gear.level", "调整装备等级", FieldOf("level", "装备等级", data.level)),
                     Act("gear.reroll", "重随机稀有词条效果"),
-                    Act("gear.forge", "锻造提升一级") });
+                    Act("gear.forge", "锻造提升一级") }) { Filter = info };
                 if (data.affixList != null && item.itemEquipData != null)
                 {
                     var table = TAffix.create();
@@ -251,17 +328,22 @@ public sealed class GameEditor : MelonMod
                         var label = table.ContainsKey(affix.id) ? table[affix.id].des : null;
                         var cap = Math.Max(affix.level, item.itemEquipData.tFiniallEquipLevelData?.affixMaxLevel ?? affix.level);
                         var actions = cap > 1 ? new[] { Act("gear.affix", "调整词条等级并保留随机值", FieldOf("level", $"词条等级（1–{cap}）", affix.level)) } : Array.Empty<RowAction>();
-                        yield return new Row($"{key}/{affixIndex}/{affix.id}/{affix.quality}", label ?? $"词条 #{affix.id}", $"{title} · 已有稀有词条 · 等级上限 {cap}", $"等级 {affix.level}", actions);
+                        yield return new Row($"{key}/{affixIndex}/{affix.id}/{affix.quality}", label ?? $"词条 #{affix.id}", $"{title} · 已有稀有词条 · 等级上限 {cap}", $"等级 {affix.level}", actions) { Parent = key };
                     }
                 }
             }
             else
-                yield return new Row(key, title, description, $"×{data.count}", new[] { Act("stack", "修改堆叠数量", FieldOf("count", "数量（0 为移除）", data.count)) });
+            {
+                var subtype = item.itemRuneData?.tRuneData?.type ?? item.itemToolData?.tToolData?.type ?? -1;
+                var quality = item.itemRuneData?.tRuneQualityData?.id ?? item.tItemQualityData?.id ?? data.quality;
+                yield return new Row(key, title, description, $"×{data.count}", new[] { Act("stack", "修改堆叠数量", FieldOf("count", "数量（0 为移除）", data.count)) }) { Filter = items!.Info(data.type, quality, subtype) };
+            }
         }
     }
 
     private static IEnumerable<Row> ItemTemplates()
     {
+        var labels = new ItemLabels();
         var latest = Game.dataMgr?.nowVersionData?.equipBoxMaxLevel ?? 0;
         var boxOptions = new List<Option>();
         foreach (var pair in TBoxLevel.create())
@@ -272,26 +354,27 @@ public sealed class GameEditor : MelonMod
             if (pair.Value != null) runeOptions.Add(new Option(pair.Key.ToString(), pair.Value.name ?? $"品级 {pair.Key}"));
         var qualities = OrderOptions(runeOptions);
         foreach (var pair in TRes.create())
-            if (pair.Value != null && !Currencies.Any(entry => (int)entry.Type == pair.Key)) yield return NewItem(EItemType.res, pair.Key, pair.Value.name);
+            if (pair.Value != null && !Currencies.Any(entry => (int)entry.Type == pair.Key)) yield return NewItem(labels, EItemType.res, pair.Key, pair.Value.name, pair.Value.quality);
         foreach (var pair in TTool.create())
         {
             if (pair.Value == null) continue;
             var box = pair.Value.type == (int)EToolType.equipBox;
             if (box && boxLevels.Length == 0) continue;
-            yield return NewItem(EItemType.tool, pair.Key, pair.Value.name, box ? Choice("level", "宝箱等级", boxLevels[0].Value, boxLevels) : null);
+            yield return NewItem(labels, EItemType.tool, pair.Key, pair.Value.name, pair.Value.quality, pair.Value.type, box ? Choice("level", "宝箱等级", boxLevels[0].Value, boxLevels) : null);
         }
-        foreach (var pair in TRune.create()) if (pair.Value != null && qualities.Length > 0) yield return NewItem(EItemType.rune, pair.Key, pair.Value.name, Choice("quality", "符文品级", qualities[0].Value, qualities));
-        foreach (var pair in TCurio.create()) if (pair.Value != null) yield return NewItem(EItemType.curio, pair.Key, pair.Value.name);
+        foreach (var pair in TRune.create()) if (pair.Value != null && qualities.Length > 0) yield return NewItem(labels, EItemType.rune, pair.Key, pair.Value.name, pair.Value.baseQuality, pair.Value.type, Choice("quality", "符文品级", qualities[0].Value, qualities));
+        foreach (var pair in TCurio.create()) if (pair.Value != null) yield return NewItem(labels, EItemType.curio, pair.Key, pair.Value.name, pair.Value.quality);
     }
 
-    private static Row NewItem(EItemType type, int id, string? name, Field? extra = null)
+    private static Row NewItem(ItemLabels labels, EItemType type, int id, string? name, int quality, int subtype = -1, Field? extra = null)
     {
         var count = FieldOf("count", "添加数量", 1);
-        return new Row($"{(int)type}/{id}", name ?? $"物品 {id}", $"{ItemType(type)} · #{id}", "", new[] { extra == null ? Act("item.add", "加入背包", count) : Act("item.add", "加入背包", count, extra) });
+        return new Row($"{(int)type}/{id}", name ?? $"物品 {id}", $"{ItemType(type)} · #{id}", "", new[] { extra == null ? Act("item.add", "加入背包", count) : Act("item.add", "加入背包", count, extra) }) { Filter = labels.Info(type, quality, subtype) };
     }
 
     private static IEnumerable<Row> EquipmentTemplates()
     {
+        var labels = new GearLabels();
         var gearOptions = new List<Option>();
         foreach (var pair in TEquipQuality.create())
             if (pair.Value != null) gearOptions.Add(new Option(pair.Key.ToString(), pair.Value.name ?? $"品级 {pair.Key}"));
@@ -303,7 +386,7 @@ public sealed class GameEditor : MelonMod
             var allowed = qualities.Where(option => SupportsQuality(template, int.Parse(option.Value), groups)).ToArray();
             if (allowed.Length == 0) continue;
             var defaultQuality = allowed.FirstOrDefault(option => option.Value == template.baseQuality.ToString())?.Value ?? allowed[0].Value;
-            yield return new Row(pair.Key.ToString(), template.name, $"装备模板 #{pair.Key}", "", new[] { Act("gear.create", "生成并加入背包", FieldOf("level", "装备等级", 1), Choice("quality", "装备品级", defaultQuality, allowed)) });
+            yield return new Row(pair.Key.ToString(), template.name, $"装备模板 #{pair.Key}", "", new[] { Act("gear.create", "生成并加入背包", FieldOf("level", "装备等级", 1), Choice("quality", "装备品级", defaultQuality, allowed)) }) { Filter = labels.Info(template, template.baseQuality) };
         }
     }
 
@@ -323,6 +406,16 @@ public sealed class GameEditor : MelonMod
 
     private static IEnumerable<Row> HeroRows(LordData lord)
     {
+        var qualities = new List<Option>();
+        foreach (var pair in THeroQuality.create())
+        {
+            var quality = pair.Value;
+            if (quality == null || pair.Key < 1 || pair.Key > 99) continue;
+            var title = string.IsNullOrWhiteSpace(quality.name) ? $"品级 {pair.Key}" : quality.name;
+            qualities.Add(new Option(pair.Key.ToString(), title,
+                $"初始天赋点 {quality.talentPoint} · 每级主属性池 +{quality.mainAttrGrow} · 每级基础属性池 +{quality.baseAttrGrow}"));
+        }
+        var options = OrderOptions(qualities);
         foreach (var field in lord.heroFieldList)
         {
             var hero = field?.heroData;
@@ -336,14 +429,16 @@ public sealed class GameEditor : MelonMod
                 Act("hero.name", "改名", new Field("name", "名字", name, Array.Empty<Option>())),
                 Act("hero.bless", "提升一级赐福"),
                 Act("hero.attributes", "编辑力量、敏捷和智力", HeroStatFields(save)),
-                Act("hero.quality", "调整品级", FieldOf("quality", "目标品级", save.quality)) });
+                Act("hero.quality", "调整品级", Choice("quality", "目标品级", save.quality.ToString(), options)) })
+                { Busy = hero.IsAdventureBusy() };
             if (hero.heroTalentData?.talentDic == null) continue;
             foreach (var pair in hero.heroTalentData.talentDic)
             {
                 var talent = pair.Value;
                 if (talent?.saveTalentData == null) continue;
                 var level = talent.saveTalentData.level;
-                yield return new Row($"{id}/{pair.Key}", talent.tTalentData?.name ?? $"技能 #{pair.Key}", $"{name} · 天赋 #{pair.Key}", $"等级 {level}", new[] { Act("hero.talent", "调整已存在的技能等级", FieldOf("level", "目标技能等级", level)) });
+                var levelField = FieldOf("level", "目标技能等级", level) with { Max = talent.GetTalentLevelCap() };
+                yield return new Row($"{id}/{pair.Key}", talent.tTalentData?.name ?? $"技能 #{pair.Key}", $"{name} · 天赋 #{pair.Key}", $"等级 {level}", new[] { Act("hero.talent", "调整已存在的技能等级", levelField) });
             }
         }
     }
@@ -474,7 +569,7 @@ public sealed class GameEditor : MelonMod
     private static (ItemFieldData Field, bool Wallet) FindItem(LordData lord, string key)
     {
         var k = GetKeys(key, 7);
-        var fields = k[0] == 1 ? lord.lordWalletData.fieldList : lord.lordBagData.GetFieldList((EItemType)k[1]);
+        var fields = k[0] == 1 ? lord.lordWalletData.fieldList : BagFields(lord.lordBagData, (EItemType)k[1]);
         if (fields != null)
             foreach (var field in fields)
             {
@@ -709,8 +804,17 @@ public sealed class Request
     }
 }
 
-public sealed record Option(string Value, string Label);
-public sealed record Field(string Id, string Label, string DefaultValue, Option[] Options);
+public sealed record Option(string Value, string Label, string? Detail = null);
+public sealed record Field(string Id, string Label, string DefaultValue, Option[] Options, int? Max = null);
 public sealed record RowAction(string Id, string Label, Field[] Fields);
-public sealed record Row(string Id, string Title, string Detail, string Value, RowAction[] Actions);
+public sealed record ItemFilter(string Group, string? Subtype, string? Quality, int QualityId,
+    string? Part = null, int? PartId = null, string? Set = null, string? Grade = null, int? GradeId = null);
+public sealed record Row(string Id, string Title, string Detail, string Value, RowAction[] Actions)
+{
+    public bool Busy { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public ItemFilter? Filter { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? Parent { get; init; }
+}
 public sealed record Reply(string Id, bool Ok, string Message, string Token, Row[]? Rows);

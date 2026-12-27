@@ -13,6 +13,8 @@ export interface Category {
   title: string
   description: string
   scales?: Scale[]
+  layout?: 'heroes' | 'items' | 'equipment'
+  gearLink?: string
 }
 
 export interface Game {
@@ -38,11 +40,27 @@ export interface Action {
     id: string
     label: string
     defaultValue: string
-    options: { label: string; value: string }[]
+    max?: number | null
+    options: { label: string; value: string; detail?: string | null }[]
   }[]
 }
 
+export interface ItemFilter {
+  group: string
+  subtype?: string | null
+  quality?: string | null
+  qualityId?: number
+  part?: string | null
+  partId?: number | null
+  set?: string | null
+  grade?: string | null
+  gradeId?: number | null
+}
+
 export interface Row {
+  filter?: ItemFilter | null
+  parent?: string | null
+  busy?: boolean
   id: string
   title: string
   detail: string
@@ -61,4 +79,14 @@ export interface Edit {
   action: string
   token: string
   values: Record<string, string>
+}
+
+export type Change = Omit<Edit, 'token'>
+
+export interface BatchResult {
+  completed: number
+  failedIndex?: number
+  result: Result | null
+  error: string
+  uncertain: boolean
 }

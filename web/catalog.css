@@ -1,0 +1,86 @@
+.catalogFilters {
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 13px;
+  font-size: 13px;
+}
+.shelves, .filterActions, .facet, .facet > div, .tags, .hiddenDrafts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.shelves { padding: 10px 12px; gap: 4px }
+.shelves button, .facet button {
+  color: #b7bfce;
+  padding: 0 10px;
+  height: 33px;
+  border-radius: 7px;
+  gap: 6px;
+}
+.shelves svg { width:16px; height:16px }
+.shelves .lucide-arrow-up-right { width:13px; color:var(--dim) }
+.shelves span { color:var(--dim); font-size:12px; font-variant-numeric:tabular-nums }
+.catalogFilters button:enabled:hover { background:#262b36 }
+.catalogFilters button[aria-pressed=true] { background:#203b37; color:var(--mint); font-weight:550 }
+.shelves button[aria-pressed=true] span { color: inherit }
+.filterActions { margin-left:auto; gap:2px }
+.filterActions button { color:var(--dim); padding:0 7px }
+.filterActions button:disabled { opacity:.5 }
+.facets {
+  border-top:1px solid var(--line);
+  display:grid;
+  gap:10px;
+  padding:14px 20px;
+}
+.facets:empty { display:none }
+.facet { align-items: baseline; flex-wrap:nowrap; gap:13px }
+.facet b { width:60px; flex:none; font-weight:500; color:var(--dim) }
+.facet button {
+  height:28px;
+  background:#222731;
+  padding:0 12px;
+  border:1px solid transparent;
+}
+.facet button[aria-pressed=true] { border-color:#37695e }
+.facet button[data-quality]::before { content:''; width:7px; height:7px; background:var(--tone,#bbc3d4); border-radius:50% }
+[data-quality*="精良"],[data-quality*="优秀"] { --tone:#74b9ff }
+[data-quality*="稀有"] { --tone:#c09cfb }
+[data-quality*="传说"] { --tone:#ffbc68 }
+[data-quality*="神话"] { --tone:#ff8888 }
+[data-quality*="套装"] { --tone:#8eda77 }
+.content .facet select { max-width:260px; height:31px; font-size:13px; background:#12151d }
+.catalogFilters + .recordsBar { margin:14px 0 }
+.content .tags { gap:5px; margin-top:5px }
+.content .tags:empty { display:none }
+.content .tags span { background:#242a34; padding:2px 6px; border-radius:4px; color:var(--tone,#b8c1d0); font-size:12px; margin:0 }
+.content .tags .setName { color:#9bda87; background:#24322b }
+.hiddenDrafts { color:#ffce8b; font-size:13px; padding-bottom:10px; gap:12px }
+.hiddenDrafts button { text-decoration:underline; color:var(--mint) }
+.withAffixes { margin-bottom:9px; background:var(--surface); border-radius:13px; border:1px solid var(--line) }
+.withAffixes > .line { margin:0; padding-bottom:6px; border:none }
+.withAffixes:has(.dirty) { border-color:#36665d }
+.showAffix { color:var(--dim); margin:0 16px 10px; padding:3px 0; font-size:12px }
+.showAffix[aria-expanded=true] svg { transform: rotate(180deg) }
+.affixes .line { background:#15181f; border-radius:0; border-width:1px 0 0; margin:0; padding:10px 18px 10px 36px }
+.affixes .line:last-child {border-radius:0 0 13px 13px}
+.affixes .description b { font-size:13px; font-weight:500 }
+@media(max-width: 1150px) {
+  .shelves button {padding:0 7px}
+  .facet button {padding:0 9px}
+}
+@media(max-width: 730px) {
+  .facets {padding:12px}
+  .facet {gap:8px}
+  .facet b {font-size:12px; width:50px}
+  .facet button {font-size:12px; padding:0 7px}
+  .shelves {padding:7px}
+  .content .recordsBar .search {width:100%}
+  .recordsBar {gap:10px}
+  .lineControls {max-width:100%}
+  .content .lineControls select {max-width:100%}
+  .line .description {overflow-wrap:anywhere}
+  .lineControls label {white-space:normal}
+  .affixes .line {padding:10px 12px}
+}

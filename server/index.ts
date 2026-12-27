@@ -5,7 +5,8 @@ import { join, dirname, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { artwork, scan } from './steam'
 import { pathOfIdle } from './pathOfIdle'
-import type { Edit, Result } from '../shared/model'
+import { applyBatch, parseChange } from './batch'
+import type { BatchResult, Edit, Result } from '../shared/model'
 
 const root = dirname(fileURLToPath(import.meta.url))
 const web = join(root, 'web')
@@ -16,6 +17,7 @@ for (const asset of readdirSync(join(web, 'assets')))
   files.set('/assets/' + asset, join(web, 'assets', asset))
 const images = new Map<string, string>()
 const snapshots = new Map<string, Result>()
+const editing = new Set<string>()
 
 function library() {
   const games = scan()
@@ -30,26 +32,15 @@ function library() {
   )
 }
 
-async function parseEdit(req: IncomingMessage, snapshot?: Result): Promise<Edit> {
+async function readInput(req: IncomingMessage, limit: number) {
   const chunks = []
   let size = 0
   for await (const chunk of req) {
     size += chunk.length
-    if (size > 16384) throw Error('输入过长。')
+    if (size > limit) throw Error('输入过长。')
     chunks.push(chunk)
   }
-  const { token, row, action, values } = JSON.parse(Buffer.concat(chunks).toString())
-  const selected = snapshot?.rows?.find((item) => item.id === row)
-  const operation = selected?.actions.find((item) => item.id === action)
-  if (!snapshot || !token || snapshot.token !== token || !operation) throw Error('选择已失效，请刷新。')
-  const fields: Record<string, string> = {}
-  for (const field of operation.fields) {
-    const value = values?.[field.id]
-    if (typeof value !== 'string' || (field.options.length && !field.options.some((o) => o.value === value)))
-      throw Error('请检查输入：' + field.label)
-    fields[field.id] = value
-  }
-  return { token, row, action, values: fields }
+  return JSON.parse(Buffer.concat(chunks).toString())
 }
 
 const host = '127.0.0.1:42731'
@@ -97,14 +88,36 @@ const server = createServer(async (req, res) => {
       }
       if (
         post &&
-        (op === 'list' || op === 'apply') &&
+        (op === 'list' || op === 'apply' || op === 'batch') &&
         adapter.trainer.categories.some((item) => item.id === category)
       ) {
         const key = id + '/' + category
-        const edit = op === 'apply' ? await parseEdit(req, snapshots.get(key)) : undefined
-        const result = await adapter.request(category, edit)
-        snapshots.set(key, result)
-        return json(result)
+        if (editing.has(id)) {
+          const error = '正在处理上一组指令，请稍后刷新。'
+          if (op === 'batch')
+            return json({ completed: 0, result: null, error, uncertain: false } satisfies BatchResult)
+          throw Error(error)
+        }
+        editing.add(id)
+        try {
+          if (op === 'batch') {
+            const input = await readInput(req, 131072)
+            const outcome = await applyBatch(input, adapter, category, snapshots.get(key))
+            if (outcome.error) snapshots.delete(key)
+            else if (outcome.result) snapshots.set(key, outcome.result)
+            return json(outcome)
+          }
+          let edit: Edit | undefined
+          if (op === 'apply') {
+            const input = await readInput(req, 16384)
+            edit = parseChange(input, input?.token, snapshots.get(key))
+          }
+          const result = await adapter.request(category, edit)
+          snapshots.set(key, result)
+          return json(result)
+        } finally {
+          editing.delete(id)
+        }
       }
     }
     json({ error: '操作不可用。' }, 404)

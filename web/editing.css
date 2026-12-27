@@ -1,0 +1,144 @@
+.hero.compact { min-height: 100px; border-radius: 13px }
+.compact .heroText { display: flex; width: 100%; align-items: center; padding: 22px 28px; gap: 12px }
+.compact .art { object-position: 65% 68% }
+.compact .actions { margin: 0 0 0 auto }
+.compact .platform, .compact p { display: none }
+.compact h1 { font-size: clamp(20px,2vw,29px) }
+.compact .actions .primary { font-size: 13px; padding: 0 16px; min-height: 36px; background: #132924f2 }
+.compact .heart { background: #12151dec }
+.compact + .heading { margin: 18px 0 0 }
+.compact ~ nav { position: sticky; top: 0; z-index: 3; background: #0f1117 }
+nav .marked { position: absolute; right: 0; top: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--mint) }
+.content fieldset { margin: 0; border: 0; padding: 0; min-width: 0 }
+.content fieldset:disabled { opacity: .65 }
+.content form { min-width: 0 }
+.content input:not([type=range],[type=checkbox],[type=search]), .content select {
+  margin: 0; border: 1px solid #363c48; background: #11141b; color: #e7edf7;
+  border-radius: 7px; padding: 0 10px; height: 35px; min-width: 0; width: 100%; font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.content input::-webkit-inner-spin-button,.content input::-webkit-outer-spin-button { appearance:none }
+.content input[type=number] { appearance: textfield }
+.content input:focus, .content select:focus { outline: 1px solid var(--mint); outline-offset: 0 }
+.content .search input:focus { outline: 0 }
+.content .dirty input:not([type=checkbox]), .dirty .stepper { border-color: #4ba68e; color: var(--mint) }
+.content input:invalid { border-color: #ff9988 }
+.content .search { height: 35px; background: #12151d }
+.content small,.recordsBar .check,.talentHeader .check { font-size: 12px; color: var(--dim); font-weight: 400 }
+.review {
+  position: sticky; bottom: 12px; z-index: 1; border-radius: 13px; border: 1px solid #363f49;
+  padding: 13px 17px; margin-top: 14px; background: #20252efa; box-shadow: 0 7px 24px #06090e70;
+}
+.reviewLine, .summary, .fieldLabel, .identity, .identity > div, .talentHeader, .minorFields, .statGrid label, .minorFields label, .lineControls, .line, .queue > div { display: flex; align-items: center; gap: 10px }
+.content :is(button, input, select) { scroll-margin-block: 75px 100px }
+.summary { min-width: 0 }
+.summary span { font-size: 13px; color: var(--dim); flex: none }
+.summary:not(:disabled) span { color: var(--mint) }
+.summary b,.members b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.reviewLine .clear { margin-left: auto; font-size: 13px; color: #afb9c6; flex: none }
+.reviewLine .primary { padding: 0 20px; min-height: 38px; font-size: 14px; flex: none }
+.summary + .primary { margin-left: auto }
+.reviewLine .primary:disabled, .include:disabled { color: var(--dim); background: #2c313b }
+.review .alert { margin: 0 0 10px }
+.queue { max-height: 31vh; overflow-y: auto; margin-bottom: 10px }
+.queue > div { font-size: 13px; border-bottom: 1px solid #39404d; padding: 9px 0 }
+.queue strong { color: var(--mint); margin-left: auto; font-weight: 500; overflow-wrap: anywhere }
+.party { display: grid; grid-template-columns: clamp(185px,16vw,254px) minmax(0,1fr); gap: 18px; margin-top: 18px; align-items: start; scroll-margin-top: 68px }
+.roster,.profile,.line { background: var(--surface); border: 1px solid var(--line); border-radius: 13px }
+.roster { position:sticky; top: 68px; padding: 16px 12px 10px; min-width: 0 }
+.roster .fieldLabel { padding: 0 3px }
+.fieldLabel { font-weight: 550; font-size: 14px; gap: 7px }
+.fieldLabel svg { color: var(--mint) }
+.fieldLabel small { margin-left: auto }
+.roster .search { margin: 14px 0 9px }
+.members { max-height: calc(100dvh - 204px); overflow-y: auto; scrollbar-width: thin }
+.members button { padding: 11px; display: flex; justify-content: space-between; width: 100%; text-align: left; border-radius: 9px; border: 1px solid transparent }
+.members button > div { min-width: 0 }
+.members b { display: block; font-size: 14px; font-weight: 500; margin-bottom: 4px }
+.members .rank { margin-left: 8px }
+.members button:hover { background: #252a33 }
+.members button[aria-current=true] { background: #203633; border-color: #366356 }
+.members button[aria-current=true] b { color: var(--mint) }
+.badge { min-width: 19px; border-radius: 10px; line-height: 19px; text-align: center; font-size: 11px; background: var(--mint); color: #102722 }
+.profile { padding: 19px 22px }
+.identity { justify-content: space-between; flex-wrap: wrap; padding-bottom: 15px; border-bottom: 1px solid var(--line); color: #afb7c6; font-size: 13px }
+.identity h3 { font-size: 18px; color: #f3f6fc; font-weight: 600; overflow-wrap: anywhere }
+.growth,.talents { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px }
+.growth { margin-top: 17px }
+.increase,.gradeGroup { display: flex; gap: 6px; margin-top: 10px }
+.increase button,.gradeGroup button,.include { background: #242934; border: 1px solid #343a46; color: #c5cddb; border-radius: 7px; padding: 0 9px; font-size: 12px; flex: none }
+.increase button:hover:enabled,.gradeGroup button:hover:enabled,.include:hover:enabled { background: #343b48 }
+.increase button:disabled { opacity: .48 }
+.growth .resource + .resource svg { color: #c397ff }
+.gradeBlock { margin: 18px 0; padding-bottom: 15px; border-bottom: 1px solid var(--line) }
+.gradeGroup button { flex: 1; height: 36px; font-size: 13px; gap: 6px; padding: 0 3px; white-space: nowrap }
+.gradeBlock p { font-size: 12px; margin-top: 8px }
+[data-grade] { --grade: #c2c9d5 }
+[data-grade="2"] { --grade:#77b8ff }
+[data-grade="3"] { --grade:#c799fc }
+[data-grade="4"] { --grade:#ffbd70 }
+[data-grade="5"] { --grade:#ff8f94 }
+.rank,.gradeGroup button svg { color: var(--grade) }
+.gradeGroup button[aria-pressed=true] { background: color-mix(in srgb,var(--grade) 11%,#171a22); border-color:var(--grade); color:var(--grade) }
+.statGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px }
+.statGrid label,.minorFields label,.lineControls label { font-size: 13px; color: #b8bfcb; white-space: nowrap }
+.minorFields { margin-top: 13px; gap: 22px }
+.minorFields label:first-child { flex:1 }
+.minorFields input[type=checkbox] { accent-color: var(--mint) }
+.talentHeader { margin: 20px 0 13px; gap: 14px }
+.talentHeader h3 { margin-right: auto; font-size: 16px }
+.talentHeader .search { width: 32% }
+.talents { gap: 9px }
+.talent { background: var(--surface); padding: 11px 14px; border: 1px solid var(--line); border-radius: 9px; display:flex; align-items:center; justify-content: space-between; gap: 8px; font-size: 13px }
+.talent small { display:block; margin-top:3px }
+.stepper { display:flex; border:1px solid #373e4c; border-radius: 7px; background: #11141b; align-items:center }
+.content .stepper input[type=number] { border: none; text-align: center; width: 40px; padding: 0 2px; height: 30px; background: transparent }
+.stepper button { width: 28px; height: 30px; color: #cdd5df }
+.stepper button:hover:enabled { color: var(--mint) }
+.stepper button:disabled { opacity: .35 }
+.line { padding: 14px 17px; margin-bottom: 8px; flex-wrap: wrap }
+.line.dirty,.talent.dirty { border-color: #36665d }
+.line .description { flex: 1 1 160px }
+.line .description span { color: var(--mint); font-size: 13px; display:inline-block; margin-left: 7px }
+.lineControls { flex-wrap:wrap; justify-content:flex-end }
+.lineControls label { display:flex; align-items:center; gap: 7px }
+.content .lineControls input[type=number] { width: 115px }
+.content .lineControls select { width: auto; max-width: 180px; font-size: 13px }
+.include { height: 35px; color: var(--mint) }
+.recordsBar .check { margin-left:auto; flex:none }
+@media(max-width:1150px) {
+  .party { gap: 12px }
+  .profile { padding:14px }
+  .increase button { padding: 0 5px }
+  .talent { padding: 10px }
+  .content .stepper input[type=number] { width:32px }
+  .stepper button { width:23px }
+  .reviewLine .primary { padding:0 12px }
+}
+@media(min-width:851px) and (max-width:1030px), (max-width:730px) {
+  .growth,.talents { grid-template-columns: minmax(0,1fr) }
+  .gradeGroup button { font-size:12px }
+  .gradeGroup svg { display:none }
+  .statGrid { gap:9px }
+  .statGrid label { flex-direction:column; gap:5px; align-items:start }
+  .reviewLine .clear svg { display:none }
+  .summary b { display:none }
+}
+@media(max-width:730px) {
+  .party { display:block }
+  .roster { position:static; margin-bottom:12px }
+  .members { display:flex; gap:6px; overflow:auto }
+  .members button { width:auto; flex:none }
+  .compact .heroText { padding: 14px; flex-wrap:wrap }
+  .compact .actions { margin:0 }
+  .compact h1 { font-size:18px }
+  .identity { gap:5px }
+  .minorFields { flex-wrap: wrap; gap:10px }
+  .review { padding:11px; bottom:6px }
+  .reviewLine { gap:8px }
+  .summary { gap:3px }
+  .summary span { font-size:12px; white-space:normal }
+  .recordsBar { flex-wrap:wrap }
+  .lineControls { justify-content:flex-start }
+  .lineControls label { flex-wrap:wrap }
+}

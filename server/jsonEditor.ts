@@ -5,6 +5,15 @@ import { join } from 'node:path'
 import { setTimeout as pause } from 'node:timers/promises'
 import type { Edit, Result, Status } from '../shared/model'
 
+export class EditorRequestError extends Error {
+  constructor(
+    message: string,
+    public readonly uncertain: boolean,
+  ) {
+    super(message)
+  }
+}
+
 // Each running plugin owns one request/response slot. Never replay a timed-out write.
 export class JsonEditor {
   private channel: string
@@ -71,20 +80,39 @@ export class JsonEditor {
     const file = join(this.channel, 'request.json')
     const reply = join(this.channel, 'response.json')
     const command = { ...edit, id, category, operation: edit ? 'apply' : 'list' }
+    let published = false
     try {
       writeFileSync(file + '.next', JSON.stringify(command))
       renameSync(file + '.next', file)
+      published = true
       const deadline = Date.now() + 12000
       while (Date.now() < deadline) {
         await pause(90)
         if (this.status().run !== run) throw Error('游戏连接中断，请重新读取数据。')
         if (!existsSync(reply)) continue
         const result = JSON.parse(readFileSync(reply, 'utf8'))
-        if (result.id !== id) continue
-        if (!result.ok) throw Error(result.message)
+        if (result?.id !== id) continue
+        if (result.ok === false && typeof result.message === 'string')
+          throw new EditorRequestError(
+            result.message,
+            !!edit && result.message !== '游戏或存档已切换，请刷新后重试。',
+          )
+        if (
+          result.ok !== true ||
+          typeof result.token !== 'string' ||
+          typeof result.message !== 'string' ||
+          (result.rows !== null && !Array.isArray(result.rows))
+        )
+          throw Error('游戏返回的结果无效，请刷新核对。')
         return { rows: result.rows, token: result.token, message: result.message }
       }
       throw Error('未收到结果。请关闭其他面板并刷新核对，避免重复应用。')
+    } catch (error) {
+      if (error instanceof EditorRequestError) throw error
+      throw new EditorRequestError(
+        error instanceof Error ? error.message : '指令处理失败。',
+        !!edit && published,
+      )
     } finally {
       this.busy = false
     }

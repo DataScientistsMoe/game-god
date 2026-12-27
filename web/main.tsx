@@ -17,6 +17,8 @@ import { api } from './api'
 import { Trainer } from './trainer'
 import logo from './logo.svg'
 import './style.css'
+import './editing.css'
+import './catalog.css'
 
 function Logo() {
   return (
@@ -29,6 +31,7 @@ function Logo() {
 
 function App() {
   const [games, setGames] = useState<Game[]>([])
+  const [applying, setApplying] = useState(false)
   const [current, setCurrent] = useState('')
   const [error, setError] = useState('')
   const [search, setSearch] = useState('')
@@ -137,6 +140,7 @@ function App() {
           {shown.map((game) => (
             <button
               key={game.id}
+              disabled={applying && current !== game.id}
               title={game.title}
               className={game.id === current ? 'chosen' : ''}
               onClick={() => {
@@ -194,6 +198,7 @@ function App() {
             <Trainer
               key={current}
               game={selected}
+              applying={setApplying}
               favorite={favorite}
               loved={favorites.includes(current)}
               offline={(disconnected) => setError(disconnected ? '本地服务已断开，请重新启动 GameGod。' : '')}
@@ -213,7 +218,9 @@ function App() {
             <h3>连接游戏</h3>
             <p>登录 Steam，先退出普通版游戏和旧版面板。在游戏页点击「启动游戏」，进入存档后刷新所需分类。</p>
             <h3>应用修改</h3>
-            <p>倍率可提前调整。连接后点击对应行的「应用」才会生效。编辑背包和角色前，请核对当前存档。</p>
+            <p>
+              核对当前存档后，直接编辑多项，再点底部「一键应用」。角色与天赋只应用当前佣兵，其他页面按分类应用。点待应用项数可预览和撤销。
+            </p>
             <h3>连接超时</h3>
             <p>检查游戏窗口和 Steam 云同步状态。模组版若卡在初始化，请退出游戏后重新启动。</p>
             <p>

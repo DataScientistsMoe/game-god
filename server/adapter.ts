@@ -1,4 +1,4 @@
-import type { Edit, Game, Result, Status } from '../shared/model'
+import type { Edit, Game, Result, Row, Status } from '../shared/model'
 
 export interface Adapter {
   id: string
@@ -7,5 +7,8 @@ export interface Adapter {
   trainer: NonNullable<Game['trainer']>
   status(): Status
   launch(): void
+  validate?(edit: Edit, selected: Row, snapshot: Result): void
+  rebase?(edit: Edit, snapshot: Result, result: Result): Edit
+  checkResult?(edit: Edit, next: Result): void
   request(category: string, edit?: Edit): Promise<Result>
 }

@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
-  ChevronRight,
   Gamepad2,
   Gauge,
   Gift,
@@ -11,25 +10,28 @@ import {
   Plus,
   RefreshCw,
   RotateCcw,
-  Search,
   Sparkles,
   Swords,
-  X,
 } from 'lucide-react'
-import type { Edit, Game, Result, Row, Scale, Status } from '../shared/model'
+import type { BatchResult, Change, Game, Result, Row, Scale, Status } from '../shared/model'
 import { api } from './api'
 
-type Apply = (edit: Omit<Edit, 'token'>) => Promise<boolean>
+import { Heroes } from './heroes'
+import { Records } from './records'
+import { emptyFilters, type Filters } from './catalog'
+import { defaults, ReviewBar, type Editor } from './editing'
+
 const disconnected: Status = { run: '', launching: false, error: '' }
 
 interface Props {
   game: Game
+  applying: (busy: boolean) => void
   loved: boolean
   favorite: () => void
   offline: (value: boolean) => void
 }
 
-export function Trainer({ game, loved, favorite, offline }: Props) {
+export function Trainer({ game, loved, favorite, offline, applying }: Props) {
   const [status, setStatus] = useState(disconnected)
   const [categoryId, setCategoryId] = useState(game.trainer?.categories[0].id)
   const category = game.trainer?.categories.find((c) => c.id === categoryId)
@@ -39,7 +41,18 @@ export function Trainer({ game, loved, favorite, offline }: Props) {
   const [notice, setNotice] = useState('')
   const [save, setSave] = useState('')
   const [revision, setRevision] = useState(0)
-  const [drafts, setDrafts] = useState<Record<string, number | undefined>>({})
+  const [filters, setFilters] = useState<Record<string, Filters>>({})
+  const [drafts, setDrafts] = useState<Record<string, Change[]>>({})
+  const [feedback, setFeedback] = useState('')
+  const token = useRef('')
+  const submitting = useRef(false)
+  function stage(changes: Change[]) {
+    if (!category) return
+    setNotice('')
+    setDrafts((previous) => ({ ...previous, [category.id]: changes }))
+    setFeedback('')
+  }
+  const pending = category ? (drafts[category.id] ?? []) : []
   const generation = useRef(0)
   const connected = !!status.run
   const endpoint = game.id + '/'
@@ -73,10 +86,18 @@ export function Trainer({ game, loved, favorite, offline }: Props) {
     return () => clearTimeout(timer)
   }, [notice])
 
-  useEffect(() => {
+  // Retire the previous snapshot before a new category or game session is interactive.
+  useLayoutEffect(() => {
     const serial = ++generation.current
     setError('')
+    setFeedback('')
     setResult(undefined)
+    if (!status.run && token.current) {
+      token.current = ''
+      setDrafts({})
+      setFilters({})
+      setNotice('连接已断开，请重新核对游戏数据。')
+    }
     setSave('')
     setBusy(false)
     if (!category || !status.run) return
@@ -84,6 +105,12 @@ export function Trainer({ game, loved, favorite, offline }: Props) {
     api<Result>(endpoint + 'list/' + category.id, {})
       .then((data) => {
         if (serial !== generation.current) return
+        if (token.current && token.current !== data.token) {
+          setDrafts({})
+          setFilters({})
+          setNotice('已切换存档，旧存档的编辑已清除。')
+        }
+        token.current = data.token
         setResult(data)
         setSave(data.message)
       })
@@ -98,6 +125,15 @@ export function Trainer({ game, loved, favorite, offline }: Props) {
     }
   }, [status.run, categoryId, revision])
 
+  function selectCategory(id: string) {
+    if (id !== categoryId) {
+      setResult(undefined)
+      setCategoryId(id)
+    }
+    setNotice('')
+    document.querySelector('main')?.scrollTo(0, 0)
+  }
+
   async function launch() {
     setError('')
     setStatus({ ...disconnected, launching: true })
@@ -109,25 +145,77 @@ export function Trainer({ game, loved, favorite, offline }: Props) {
     }
   }
 
-  const apply: Apply = async (edit) => {
-    if (!category || !result || busy || !connected) return false
+  async function submit(edits: Change[]) {
+    if (!category || !result || !edits.length || busy || submitting.current || !connected) return
     const serial = generation.current
+    submitting.current = true
+    applying(true)
     setBusy(true)
-    setError('')
+    setFeedback('')
     try {
-      const data = await api<Result>(endpoint + 'apply/' + category.id, { ...edit, token: result.token })
-      if (serial !== generation.current) return false
-      if (data.rows) setResult(data)
-      else setRevision((n) => n + 1)
-      setNotice(data.message)
-      return true
+      const response = await api<BatchResult>(endpoint + 'batch/' + category.id, {
+        token: result.token,
+        // Drafts keep only edited stats, so a refresh cannot overwrite the others.
+        edits: edits.map((edit) => {
+          if (edit.action !== 'hero.attributes') return edit
+          const action = result.rows
+            ?.find((r) => r.id === edit.row)
+            ?.actions.find((a) => a.id === edit.action)
+          return action ? { ...edit, values: { ...defaults(action), ...edit.values } } : edit
+        }),
+      })
+      if (serial !== generation.current) return
+      const { completed, result: updated, error: issue, uncertain } = response
+      const done = new Set(edits.slice(0, completed + (uncertain ? 1 : 0)))
+      stage(pending.filter((e) => !done.has(e)))
+      if (updated?.rows) setResult(updated)
+      if (issue) {
+        const failed = edits[response.failedIndex ?? completed]
+        const row = result.rows?.find((r) => r.id === failed?.row)
+        const name = [row?.title, row?.actions.find((a) => a.id === failed?.action)?.label]
+          .filter(Boolean)
+          .join(' · ')
+        setFeedback(
+          '已应用 ' +
+            completed +
+            ' / ' +
+            edits.length +
+            ' 项。' +
+            (name ? name + ' · ' : '') +
+            issue +
+            (uncertain ? ' 该项结果待核对，已移出待应用列表。' : ''),
+        )
+      } else {
+        setNotice(
+          edits.length === 1 && updated && edits[0].action !== 'hero.quality'
+            ? updated.message
+            : '已应用 ' + completed + ' 项修改',
+        )
+      }
+      if (issue || !updated?.rows) {
+        const fresh = await api<Result>(endpoint + 'list/' + category.id, {}).catch(() => null)
+        if (serial !== generation.current) return
+        if (!fresh || fresh.token !== result.token) {
+          setResult(undefined)
+          setError('请刷新并核对当前存档与修改结果。')
+        } else {
+          setSave(fresh.message)
+          setResult(fresh)
+        }
+      }
     } catch (e) {
-      if (serial === generation.current) setError((e as Error).message)
-      return false
+      if (serial !== generation.current) return
+      stage(pending.filter((change) => !edits.includes(change)))
+      setError((e as Error).message + ' 结果未确认，请刷新核对，避免重复应用。')
+      setResult(undefined)
     } finally {
+      applying(false)
+      submitting.current = false
       if (serial === generation.current) setBusy(false)
     }
   }
+
+  const editor: Editor = { rows: result?.rows ?? [], pending, busy, stage, submit, error: feedback }
   const label = !game.installed
     ? '未安装'
     : connected
@@ -137,7 +225,7 @@ export function Trainer({ game, loved, favorite, offline }: Props) {
         : '启动游戏'
   return (
     <>
-      <section className="hero">
+      <section className={connected ? 'hero compact' : 'hero'}>
         {game.art.hero && <img className="art" src={game.art.hero} alt="" />}
         <div className="heroText">
           <div className="platform">
@@ -222,9 +310,10 @@ export function Trainer({ game, loved, favorite, offline }: Props) {
                 key={c.id}
                 aria-current={category === c}
                 disabled={busy}
-                onClick={() => setCategoryId(c.id)}
+                onClick={() => selectCategory(c.id)}
               >
                 {c.title}
+                {!!drafts[c.id]?.length && <span className="marked" />}
               </button>
             ))}
           </nav>
@@ -234,23 +323,50 @@ export function Trainer({ game, loved, favorite, offline }: Props) {
             </div>
           )}
           {category.scales ? (
-            <div className="scales">
-              {category.scales.map((scale) => {
-                const row = result?.rows?.find((item) => item.id === scale.id)
-                return (
-                  <ScaleRow
-                    key={scale.id}
-                    scale={scale}
-                    row={row}
-                    busy={busy}
-                    apply={apply}
-                    draft={drafts[scale.id]}
-                    change={(value) => setDrafts((prev) => ({ ...prev, [scale.id]: value }))}
-                  />
-                )
-              })}
-              {!connected && <p className="hint">可先设置倍率，启动游戏并连接后再应用。</p>}
-            </div>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault()
+                submit(pending)
+              }}
+            >
+              <div className="scales">
+                {category.scales.map((scale) => {
+                  const row = editor.rows.find((item) => item.id === scale.id)
+                  const draft = pending.find((edit) => edit.row === scale.id)
+                  const field = row?.actions[0]?.fields[0]
+                  const key = field?.id ?? (scale.steps ? 'speed' : 'multiplier')
+                  return (
+                    <ScaleRow
+                      key={scale.id}
+                      scale={scale}
+                      row={row}
+                      busy={busy}
+                      draft={draft ? Number(draft.values[key]) : undefined}
+                      change={(value) => {
+                        const rest = pending.filter((e) => e.row !== scale.id)
+                        stage(
+                          value === Number(field?.defaultValue ?? 1)
+                            ? rest
+                            : [
+                                ...rest,
+                                {
+                                  row: scale.id,
+                                  action: row?.actions[0]?.id ?? scale.id,
+                                  values: { [key]: String(value) },
+                                },
+                              ],
+                        )
+                      }}
+                    />
+                  )
+                })}
+              </div>
+              <ReviewBar
+                editor={editor}
+                subject={category.title}
+                blocked={!connected ? '连接后可应用' : !result ? '等待读取' : undefined}
+              />
+            </form>
           ) : !connected ? (
             <div className="empty">
               <Gamepad2 />
@@ -258,13 +374,18 @@ export function Trainer({ game, loved, favorite, offline }: Props) {
               <p>启动游戏并进入存档后可用</p>
             </div>
           ) : result?.rows ? (
-            <Records
-              key={category.id + result.token}
-              rows={result.rows}
-              busy={busy}
-              apply={apply}
-              error={error}
-            />
+            category.layout === 'heroes' ? (
+              <Heroes key={result.token} editor={editor} />
+            ) : (
+              <Records
+                key={category.id + result.token}
+                editor={editor}
+                category={category}
+                filters={filters[category.id] ?? emptyFilters}
+                onFilter={(next) => setFilters((prev) => ({ ...prev, [category.id]: next }))}
+                openGear={() => category.gearLink && selectCategory(category.gearLink)}
+              />
+            )
           ) : (
             busy && <div className="empty">正在读取游戏数据…</div>
           )}
@@ -284,11 +405,10 @@ interface ScaleProps {
   row?: Row
   draft?: number
   busy: boolean
-  change: (value?: number) => void
-  apply: Apply
+  change: (value: number) => void
 }
 
-function ScaleRow({ scale, row, busy, draft, change, apply }: ScaleProps) {
+function ScaleRow({ scale, row, busy, draft, change }: ScaleProps) {
   const { steps, title, min, max, icon } = scale
   const Icon = { speed: Gauge, loot: Gift, damage: Swords, xp: Sparkles }[icon]
   const action = row?.actions[0]
@@ -302,15 +422,6 @@ function ScaleRow({ scale, row, busy, draft, change, apply }: ScaleProps) {
     const offset = Math.max(start, Math.min(end, next))
     change(steps ? steps[offset] : Number(offset.toFixed(1)))
   }
-  async function submit() {
-    if (!action || !row) return
-    const ok = await apply({
-      row: row.id,
-      action: action.id,
-      values: { [action.fields[0].id]: String(value) },
-    })
-    if (ok) change()
-  }
   return (
     <div className="scale">
       <div className={'tile ' + icon}>
@@ -322,6 +433,7 @@ function ScaleRow({ scale, row, busy, draft, change, apply }: ScaleProps) {
       </div>
       <div className="adjust">
         <button
+          type="button"
           title={'降低' + title}
           disabled={busy || position <= start}
           onClick={() => move(position - step)}
@@ -341,6 +453,7 @@ function ScaleRow({ scale, row, busy, draft, change, apply }: ScaleProps) {
           onChange={(e) => move(e.target.valueAsNumber)}
         />
         <button
+          type="button"
           title={'提高' + title}
           disabled={busy || position >= end}
           onClick={() => move(position + step)}
@@ -350,6 +463,7 @@ function ScaleRow({ scale, row, busy, draft, change, apply }: ScaleProps) {
       </div>
       <output>{value}×</output>
       <button
+        type="button"
         className="reset"
         title={title + '恢复到 1×'}
         disabled={busy || value === 1}
@@ -357,120 +471,6 @@ function ScaleRow({ scale, row, busy, draft, change, apply }: ScaleProps) {
       >
         <RotateCcw size={16} />
       </button>
-      {row && (
-        <button className="apply" disabled={busy || value === current} onClick={submit}>
-          应用
-        </button>
-      )}
     </div>
-  )
-}
-
-function Records({ rows, busy, apply, error }: { rows: Row[]; busy: boolean; apply: Apply; error: string }) {
-  const [query, setQuery] = useState('')
-  const [selected, select] = useState<Row>()
-  const [index, setIndex] = useState(0)
-  const [limit, setLimit] = useState(50)
-  const dialog = useRef<HTMLDialogElement>(null)
-  const action = selected?.actions[index]
-  const matches = rows.filter((item) =>
-    [item.title, item.detail, item.id, item.value]
-      .join(' ')
-      .toLowerCase()
-      .includes(query.trim().toLowerCase()),
-  )
-  return (
-    <>
-      <div className="recordsBar">
-        <label className="search">
-          <Search size={17} />
-          <input
-            placeholder="搜索名称、分类或 ID"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value)
-              setLimit(50)
-            }}
-          />
-        </label>
-        <span>{matches.length} 项</span>
-      </div>
-      {matches.slice(0, limit).map((row) => (
-        <button
-          key={row.id}
-          className="record"
-          disabled={busy || !row.actions.length}
-          onClick={() => {
-            select(row)
-            setIndex(0)
-            dialog.current?.showModal()
-          }}
-        >
-          <div className="description">
-            <b>{row.title}</b>
-            <small>{row.detail}</small>
-          </div>
-          <strong>{row.value}</strong>
-          {row.actions.length > 0 && <ChevronRight size={16} />}
-        </button>
-      ))}
-      {matches.length > limit && (
-        <button className="secondary more" onClick={() => setLimit(limit + 50)}>
-          显示更多
-        </button>
-      )}
-      {!matches.length && <p className="empty">{query ? '没有匹配的项目' : '当前分类暂无数据'}</p>}
-      <dialog ref={dialog} onClose={() => select(undefined)}>
-        {selected && action && (
-          <form
-            onSubmit={async (e) => {
-              e.preventDefault()
-              const values = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>
-              if (await apply({ row: selected.id, action: action.id, values })) dialog.current?.close()
-            }}
-          >
-            <div className="section">
-              <h2>{selected.title}</h2>
-              <button type="button" title="关闭" onClick={() => dialog.current?.close()}>
-                <X />
-              </button>
-            </div>
-            <p>
-              {selected.detail}　{selected.value}
-            </p>
-            <label>
-              操作
-              <select value={index} onChange={(e) => setIndex(Number(e.target.value))}>
-                {selected.actions.map((option, i) => (
-                  <option key={option.id} value={i}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {action.fields.map((field) => (
-              <label key={action.id + field.id}>
-                {field.label}
-                {field.options.length ? (
-                  <select name={field.id} defaultValue={field.defaultValue}>
-                    {field.options.map((option) => (
-                      <option key={option.value} value={option.value}>
-                        {option.label}
-                      </option>
-                    ))}
-                  </select>
-                ) : (
-                  <input required name={field.id} defaultValue={field.defaultValue} />
-                )}
-              </label>
-            ))}
-            {error && <p className="alert">{error}</p>}
-            <button className="primary" disabled={busy}>
-              {busy ? '处理中…' : '确认应用'}
-            </button>
-          </form>
-        )}
-      </dialog>
-    </>
   )
 }
