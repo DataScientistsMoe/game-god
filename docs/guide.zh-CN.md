@@ -95,11 +95,24 @@ GameGod 2.11.0 和放置之路 2.8.0 插件支持《放置之路》2.0.2 流派�
 
 使用 Node.js 22.14 或更高版本，在仓库根目录依次执行 `npm ci`、`npm run build`、`npm start`。构建脚本将网页和本机服务打包到同级的 `Game-God-Builds/GameGod/`。服务只监听 `127.0.0.1:42731`，从 Steam 默认目录及其 libraryfolders.vdf 发现已安装游戏，从本机缓存加载图片。
 
-《放置之路》需要另行准备[游戏插件及其运行环境](../PathOfIdle/README.md)。角斗士战斗辅助需另运行 `npm run build:battle`。《星露谷物语》另运行 `npm run build:farm`，详见[构建前提](stardew-valley.md#从源码构建)。《双点医院》另运行 `npm run build:hospital`，详见[构建与参考](two-point-hospital.md#构建与参考)。本机构建目录结构如下。
+《放置之路》需要另行准备[游戏插件及其运行环境](../PathOfIdle/README.md)。角斗士战斗辅助需另运行 `npm run build:battle`。《星露谷物语》另运行 `npm run build:farm`，详见[构建前提](stardew-valley.md#从源码构建)。《双点医院》另运行 `npm run build:hospital`，详见[构建与参考](two-point-hospital.md#构建与参考)。其余六款游戏使用 `npm run build:workshop`。
+
+只更新桌面应用可用 `npm run build:mac`。打包时先编译有改动的插件，再运行 `npm run release:mac`。它会重新构建桌面应用、网页和服务，使用现有的十个插件打包。每次成功后替换同一份应用、安装包和校验文件。构建失败会保留旧版。存档备份按游戏单独保存在 `Backups/`，不会打包或随构建清理。
+
+本机构建目录的主要内容如下。
 
 ```text
 Game-God-Builds/
+  Releases/
+    GameGod-macOS-arm64.zip
+    SHA256SUMS.txt
+  Backups/
+    PathOfIdle/Season-N/Slot-N/
+    1043260/  (角斗士公会经理)
+    TwoPointHospital/
+    StardewValley/
   GameGod/
+    GameGod.app
     启动GameGod.command
     server.mjs
     web/
@@ -109,11 +122,9 @@ Game-God-Builds/
   TwoPointHospital/
     启动双点医院模组版.command
     BepInEx/plugins/GameGod.Hospital.dll
-  Backups/TwoPointHospital/
   StardewValley/
     启动星露谷模组版.command
     Contents/MacOS/Mods/GameGod/
-  Backups/StardewValley/
   PathOfIdle/
     启动放置之路模组版.command
     melonloader-launch.sh

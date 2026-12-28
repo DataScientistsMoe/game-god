@@ -3,23 +3,30 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export COPYFILE_DISABLE=1
+if [[ "${1:-}" != --stage ]]; then exec node scripts/build.mjs package "$@"; fi
+stage="$2"
+shift 2
+[[ "$stage" == "$(cd ../Game-God-Builds && pwd -P)/.building" && -d "$stage" && ! -L "$stage" ]] || exit 1
+source scripts/tools.sh
 b="$(cd ../Game-God-Builds && pwd -P)"
-releases="$b/Releases"
+built="$stage/GameGod"
+if [[ ! -d "$built" ]]; then built="$b/GameGod"; fi
+releases="$stage/Releases"
 mkdir -p "$releases"
-stage="$(mktemp -d "$releases/.package.XXXXXXXX")"
-trap 'rm -rf "$stage"' EXIT
 version=$(node -p 'require("./package.json").version')
+[[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$built/GameGod.app/Contents/Info.plist")" == "$version" ]] ||
+  { echo 'Version mismatch. Run npm run release:mac.' >&2; exit 1; }
 name="GameGod-$version"
 root="$stage/$name"
 app="$root/GameGod"
 ad="$root/Adapters"
 mkdir -p "$app/web/assets" "$ad/PathOfIdle/Mods" "$ad/PathOfIdle/UserData" "$root/Notices"
-cp -R "$b/GameGod/GameGod.app" "$app/"
+cp -R "$built/GameGod.app" "$app/"
 codesign --verify --strict "$app/GameGod.app"
-cp "$b/GameGod/server.mjs" 启动GameGod.command "$app/"
-cp "$b/GameGod/web/index.html" "$app/web/"
+cp "$built/server.mjs" 启动GameGod.command "$app/"
+cp "$built/web/index.html" "$app/web/"
 while read -r asset;do
-  cp "$b/GameGod/web$asset" "$app/web/assets/"
+  cp "$built/web$asset" "$app/web/assets/"
 done < <(grep -oE '/assets/[a-zA-Z0-9_.-]+' "$app/web/index.html")
 cp release/{Setup.command,setup.mjs,START.md} "$root/"
 for dir in TwoPointHospital GladiatorManager; do
@@ -46,12 +53,8 @@ for pkg in react react-dom scheduler lucide-react; do
   cp "node_modules/$pkg/LICENSE" "$root/Notices/$pkg.txt"
 done
 node=node-v22.23.5-darwin-arm64
-archive="$releases/$node.tar.gz"
-if [[ ! -f "$archive" ]]; then
-  curl -fsSL --retry 2 "https://nodejs.org/dist/v22.23.5/$node.tar.gz" -o "$stage/node.tar.gz"
-  archive="$stage/node.tar.gz"
-fi
-echo "e7131995759b61a0170b646010d2ad35a5d37b4cb0d471f3e8317eac6f742f3d  $archive" | shasum -a 256 -c -
+fetch "$node.tar.gz" "https://nodejs.org/dist/v22.23.5/$node.tar.gz" e7131995759b61a0170b646010d2ad35a5d37b4cb0d471f3e8317eac6f742f3d
+archive="$cache/$node.tar.gz"
 tar -xzf "$archive" -C "$stage" "$node/bin/node" "$node/LICENSE"
 cp "$stage/$node/bin/node" "$app/node"
 cp "$stage/$node/LICENSE" "$root/Notices/node.txt"
@@ -60,8 +63,8 @@ if LC_ALL=C grep -ralE '/Users/[^/]+/|/Volumes/[^/]+/|/private/tmp/' "$root/Adap
   echo 'Unexpected local path' >&2;exit 1
 fi
 cd "$stage"
-zip -qrX GameGod-macOS-arm64.zip "$name"
+zip -qrX "$releases/GameGod-macOS-arm64.zip" "$name"
+cd "$releases"
+unzip -tq GameGod-macOS-arm64.zip
 shasum -a 256 GameGod-macOS-arm64.zip > SHA256SUMS.txt
-mkdir -p "$releases/v$version"
-mv GameGod-macOS-arm64.zip SHA256SUMS.txt "$releases/v$version/"
-echo "$releases/v$version"
+shasum -a 256 -c SHA256SUMS.txt

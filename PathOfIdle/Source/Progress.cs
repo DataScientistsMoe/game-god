@@ -85,7 +85,8 @@ public sealed partial class GameEditor
     {
         var root = Application.persistentDataPath;
         var slot = NativeSeasonData.GetPlayerId(s.seasonId, s.saveSlotId).ToString();
-        string label = $"PathOfIdle-{s.seasonId}-{s.saveSlotId}-{reason}-{DateTime.Now:yyyyMMdd-HHmmss-fff}";
+        var label = Path.Combine("PathOfIdle", $"Season-{s.seasonId}", $"Slot-{s.saveSlotId}",
+            $"{DateTime.Now:yyyyMMdd-HHmmss-fff}-{reason}");
         var folder = Path.GetFullPath(Path.Combine(speedDirectory,"..","..","Backups",label));
         var files = new[]{ "NativeData.es3", slot+"/offlinePlayer.bin", slot+"/offlinePlayer.bin.bak" };
         Require(s.nativeSeasonData.TrySaveData(true),"游戏未能保存当前进度，已取消操作。");

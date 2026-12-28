@@ -2,6 +2,10 @@
 # Build from the user's Steam installation. Never write into the Steam directory.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+if [[ "${1:-}" != --stage ]]; then exec node scripts/build.mjs farm "$@"; fi
+stage="$2"
+shift 2
+[[ "$stage" == "$(cd ../Game-God-Builds && pwd -P)/.building" && -d "$stage" && ! -L "$stage" ]] || exit 1
 root="$PWD"
 builds="$(cd ../Game-God-Builds && pwd)"
 target="$builds/StardewValley"
@@ -31,24 +35,11 @@ if pgrep -x StardewModdingAPI >/dev/null; then echo '请先退出 SMAPI。' >&2;
 if [[ -e "$target" && ! -f "$target/.gamegod-farm" ]]; then echo "已有其他目录 $target，未更改。" >&2; exit 1; fi
 dotnet="${DOTNET:-$builds/PathOfIdle/runtime/dotnet}"
 [[ -x "$dotnet" ]] || dotnet="$(command -v dotnet)"
-cache="$builds/.farm-tools"
-mkdir -p "$cache"
-stage=$(mktemp -d "$builds/.farm-build.XXXXXXXX")
-trap 'rm -rf "$stage"' EXIT
-fetch() {
-  local dest="$cache/$1"
-  if [[ ! -f "$dest" ]]; then
-    curl -fSL --retry 2 "$2" -o "$stage/download"
-    echo "$3  $stage/download" | shasum -a 256 -c -
-    mv "$stage/download" "$dest"
-  fi
-  echo "$3  $dest" | shasum -a 256 -c -
-}
+source scripts/tools.sh
+roslyn
 fetch smapi-4.5.2.zip https://github.com/Pathoschild/SMAPI/releases/download/4.5.2/SMAPI-4.5.2-installer.zip dd01ddca7b566bfe0d3b3d2d03833496abc56c53da976241f2ab443f5484acc4
-fetch roslyn-4.8.0.zip https://api.nuget.org/v3-flatcontainer/microsoft.net.compilers.toolset/4.8.0/microsoft.net.compilers.toolset.4.8.0.nupkg 37333f4f1e2ce55e621355d6da651dc23d4cb5f94a8f76b9478816e87f110ad9
-unzip -q "$cache/roslyn-4.8.0.zip" 'tasks/netcore/bincore/*' -d "$stage"
 unzip -p "$cache/smapi-4.5.2.zip" '*/internal/macOS/install.dat' > "$stage/smapi.zip"
-out="$stage/runner"
+out="$stage/StardewValley"
 bin="$out/Contents/MacOS"
 mkdir -p "$out/Contents"
 cp -R "$game/Contents/MacOS" "$bin"
@@ -71,12 +62,3 @@ DOTNET_ROLL_FORWARD=Major "$dotnet" "$stage/tasks/netcore/bincore/csc.dll" -nolo
 cp StardewValley/启动星露谷模组版.command "$out/"
 chmod +x "$out/启动星露谷模组版.command" "$bin/StardewModdingAPI"
 touch "$out/.gamegod-farm"
-if [[ -e "$target" ]]; then
-  previous="$builds/StardewValley-$(date +%Y%m%d-%H%M%S)-$$"
-  mv "$target" "$previous"
-  if ! mv "$out" "$target"; then mv "$previous" "$target"; exit 1; fi
-  echo "旧模组目录已保留在 $previous"
-else
-  mv "$out" "$target"
-fi
-echo "$target"

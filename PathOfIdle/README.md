@@ -11,7 +11,7 @@
 
 ## 适配与版本
 
-GameGod 2.11.1 更新了 `melonloader-launch.sh`。从源码部署时，退出游戏，备份并替换运行目录中的同名脚本。只重新编译插件不会更新启动脚本。
+从源码更新时，先退出游戏，再运行 `npm run build:idle`。它会同时更新插件和启动脚本，保留个人设置与存档备份。
 
 在 Apple 芯片 Mac 上，三次窗口出现前的卡顿采样都指向 Rosetta 下 x64 CoreCLR 的 `ThePreStub`。启动脚本只对该游戏进程及其子进程关闭 [ReadyToRun](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/compilation#readytorun)，由运行时即时编译。使用隔离副本测试新版脚本，.NET 6.0.7 和 6.0.36 分别通过 8 次和 5 次启动，另从完整安装包通过 3 次。每次均检查新进程窗口、四项倍率读取和正常退出。
 
@@ -21,7 +21,7 @@ macOS 面板使用 Swift 和 AppKit，游戏内插件使用 C# 和 MelonLoader�
 
 2.8.0 插件编译时还需一并包含 `Source/Perfect*.cs`。其中 `PerfectHeroes.cs` 负责名册和创建佣兵，`PerfectTeams.cs` 生成编队方案和当前可用操作，`PerfectFormationApply.cs` 校验名册、执行编队和强化，`PerfectCatalog.cs` 定义补充流派和定位，`PerfectEquipment.cs` 与 `PerfectRunes.cs` 负责配装、词条和镶嵌。新功能入口位于 GameGod 的「完美佣兵」。
 
-本机编译产物在仓库同级的 `Game-God-Builds/PathOfIdle/`。先打开 Steam，再打开其中的 `放置之路综合面板.app`，点击「启动模组版」。运行目录内的 `PathOfIdle.app` 链接指向现有 Steam 安装，面板和插件通过同目录下的 `Control/Editor/` 通信。
+本机编译产物在仓库同级的 `Game-God-Builds/PathOfIdle/`。先打开 Steam，再打开同级构建目录中的 `GameGod/GameGod.app`，选择《放置之路》，点击「启动模组版」。运行目录内的 `PathOfIdle.app` 链接指向现有 Steam 安装，面板和插件通过同目录下的 `Control/Editor/` 通信。
 
 `Info.plist` 是面板的应用配置，`UserData/Loader.cfg` 是加载器配置。两个启动脚本部署时需与面板、`Mods/`、`MelonLoader/` 和 `runtime/` 放在同一目录。运行时文件和日志在产物目录产生。
 
@@ -35,7 +35,7 @@ macOS 面板使用 Swift 和 AppKit，游戏内插件使用 C# 和 MelonLoader�
 
 ## 进度解锁
 
-Steam Build 27492202、游戏 2.0.2、插件 2.8.0。在已有同级 MelonLoader 0.7.5 环境中，先退出游戏，运行 `npm run build:idle` 和 `npm run build`。脚本会编译 `Progress*.cs`，保留上一份插件到同级备份目录。
+Steam Build 27492202、游戏 2.0.2、插件 2.8.0。在已有同级 MelonLoader 0.7.5 环境中，先退出游戏，运行 `npm run build:idle` 和 `npm run build`。编译失败会保留原插件，成功后只保留最新版。
 
 在「崇拜者与魔偶」中输入各职业的目标等级，或统一填入后确认。魔偶上限按当前等级表取到 100 级。升级期间仅临时免除等级和材料门槛，逐级调用游戏升级功能，再刷新属性和天赋加成。确认前会生成「魔偶升级前」备份，操作不回退等级，不重分配属性点。
 
@@ -60,7 +60,7 @@ Steam Build 27492202、游戏 2.0.2、插件 2.8.0。在已有同级 MelonLoader
 - 崇拜者可在当前上限内选级。选择超出当前章节上限的版本满级会同时选入征程全清。
 - 开放建筑只补章节、崇拜者门槛。六座建筑可各自选「仅升至满级」或「满级及全部改建」。当前版本建筑 20 级需要圣碑完成 19 阶。游戏界面未及时刷新时重新打开建筑。编队人数限制仍随冒险模式变化。
 
-应用前游戏先保存，插件将槽位文件和 NativeData.es3 复制到同级 `Game-God-Builds/Backups/PathOfIdle-赛季-槽位-解锁前-时间/`，逐字节比对后再继续。应用后通过游戏接口保存并校验。若中途失败，先刷新检查已生效的进度，不要直接重复执行。
+应用前游戏先保存，插件将槽位文件和 NativeData.es3 复制到同级 `Game-God-Builds/Backups/PathOfIdle/Season-N/Slot-N/时间-解锁前/`，逐字节比对后再继续。应用后通过游戏接口保存并校验。若中途失败，先刷新检查已生效的进度，不要直接重复执行。
 
 回退时退出游戏并等待云同步完成。先另存当前 `~/Library/Application Support/SmallMill/PathOfIdle/`，在对应数字目录恢复备份内的 offlinePlayer.bin 和同名 .bak。NativeData.es3 是共享数据，只有确认还要回退全局设置时才恢复它。保留其他槽位。
 
