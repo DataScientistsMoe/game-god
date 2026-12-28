@@ -1,3 +1,4 @@
+import { GameLanguageSwitch } from './gameLanguage'
 import { useEffect, useRef, useState } from 'react'
 import { ArchiveRestore, Check, CircleDollarSign, DatabaseBackup, Gamepad2, Heart, Hospital,
   Info, LoaderCircle, Play, RefreshCw, ShieldCheck, Star, X } from 'lucide-react'
@@ -165,6 +166,7 @@ export function HospitalTrainer({ game, applying, loved, favorite, offline }: Pr
         <div>
           <h1>{game.title}</h1>
           <div className="tphVersion">Steam · macOS　Build {game.build || '—'}　适配器 v{game.trainer?.version}</div>
+          {game.installed && game.trainer && <GameLanguageSwitch key={game.id} id={game.id}/>}
         </div>
         <div className="actions">
           <button className="primary" disabled={busy || !game.installed || stale || !state?.canLaunch || launching || running}

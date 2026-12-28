@@ -1,3 +1,4 @@
+import { GameLanguageSwitch } from './gameLanguage'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArchiveRestore, Backpack, CalendarDays, Check, DatabaseBackup, Gamepad2, Heart, Info,
@@ -182,6 +183,7 @@ export function FarmTrainer({ game, applying, loved, favorite, offline }: Props)
           <div>
             <h1>{game.title}</h1>
             <div className="farmVersion">Steam · macOS　Build {game.build || '—'}　适配器 v{game.trainer?.version}</div>
+            {game.installed && game.trainer && <GameLanguageSwitch key={game.id} id={game.id}/>}
           </div>
           <div className="actions">
             <button className="primary" disabled={busy || !game.installed || stale || !state?.canLaunch || !!launching || running}

@@ -2,7 +2,7 @@
 
 添加 / Added **2026-12-26** · 更新 / Updated **2026-12-27**
 
-[English](#english) · [Steam 商店](https://store.steampowered.com/app/4243990/?l=schinese) · [下载 GameGod](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与恢复](https://github.com/DataScientistsMoe/game-god/wiki/Setup)
+[English](#english) · [Steam 商店](https://store.steampowered.com/app/4243990/?l=schinese) · [下载 GameGod](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与恢复](https://github.com/DataScientistsMoe/game-god/wiki/Setup) · [游戏语言](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)
 
 Steam Build **27492202** · GameGod **2.11.1** · 插件 **2.8.0**
 
@@ -58,7 +58,7 @@ Steam Build **27492202** · GameGod **2.11.1** · 插件 **2.8.0**
 
 ## English
 
-[Steam store](https://store.steampowered.com/app/4243990/?l=english) · [Mac download](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Setup and recovery](https://github.com/DataScientistsMoe/game-god/wiki/Setup#english)
+[Steam store](https://store.steampowered.com/app/4243990/?l=english) · [Mac download](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Setup and recovery](https://github.com/DataScientistsMoe/game-god/wiki/Setup#english) · [Game language](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)
 
 ### When Hell disables a mastery
 

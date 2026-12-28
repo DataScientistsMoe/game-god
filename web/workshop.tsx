@@ -1,3 +1,4 @@
+import { GameLanguageSwitch } from './gameLanguage'
 import {useState,useContext,useEffect,useRef} from 'react'
 import {Play,Heart,ShieldCheck,Check,ChevronRight,RotateCcw,Sparkles,RefreshCw} from 'lucide-react'
 import {workshops,editLoadout,buildsExclusive,needsSlot,checkValues,type Pair,type Session,type Values} from '../shared/workshop'
@@ -107,7 +108,9 @@ export function WorkshopTrainer({game,applying,favorite,loved,offline}:Props){
      {game.art.hero&&<img className="art" src={game.art.hero} alt=""/>}
      <div className="heroText">
        <div><h1>{game.art.icon&&<img src={game.art.icon} alt=""/>}{t(spec.name)}</h1>
-       <div className="farmVersion">Steam · macOS　Build {game.build||spec.build}</div></div>
+         <div className="farmVersion">Steam · macOS　Build {game.build||spec.build}</div>
+         {game.installed && game.trainer && <GameLanguageSwitch key={game.id} id={game.id}/>}
+       </div>
        <div className="actions"><button className="primary" disabled={busy||!state?.launchable||(start&&dirty)} onClick={()=>send('launch')}>
          <Play size={15}/>{state?.online?tr('已启动','Running'):tr('启动模组版','Launch with mods')}</button>
          <button className="heart" onClick={favorite} aria-pressed={loved} aria-label={tr('收藏','Favorite')}><Heart size={17} fill={loved?'currentColor':'none'}/></button></div>

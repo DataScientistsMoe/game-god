@@ -31,6 +31,14 @@ macOS 14+ / Apple silicon / English & Chinese / v2.12.0
 
 > **What should I play next?** I focus on single-player Steam games with a Mac version. I’ll share plans and test notes on [my blog](https://fly-zhaojiaqi.com/en/build/games/gamegod/). [Suggest a game](https://github.com/DataScientistsMoe/game-god/issues/new?title=%5BMac%5D%20) with its Steam link and the feature you want most. If the price is right, I’ll buy it myself and try building a plugin. If the price wins round one, we’ll have a rematch at the Steam sale.
 
+## Change the language of one game
+
+Prefer English menus in GameGod and Chinese dialogue in Stardew Valley? Quit the game, wait for Steam Cloud to finish syncing, then choose **简体中文** or **English** under the game title. Relaunch to see the change. Each of the ten games remembers its own setting.
+
+[![Stardew Valley set to Simplified Chinese in the English GameGod interface](docs/screenshots/game-language-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)
+
+Available on `main` since 2026-12-27. The v2.12.0 release ZIP predates this feature. [Language settings and troubleshooting](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)
+
 ## Pick a way to play
 
 <img src="docs/screenshots/icons/413150.jpg" width="24" alt=""> **[Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english)** · Save the morning for fishing
@@ -148,7 +156,7 @@ Pick from 29 gladiator builds or start with a team preset. Quit the game before 
 
 1. Install a supported game through Steam, launch it once, save and exit. Let Steam Cloud finish and keep an independent backup.
 2. [Download GameGod-macOS-arm64.zip](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) and extract the entire folder to a writable location. Open `Setup.command`. Initial setup downloads and verifies matching loaders. Some titles require Rosetta 2. The separate GitHub source archives are for developers.
-3. Open `GameGod/GameGod.app`. Pick a game on the left and a language at the top right. The script beside the app opens browser mode. Extract updates to a new folder and keep the old `Backups` directory.
+3. Open `GameGod/GameGod.app`. Pick a game on the left. The top-right switch controls the GameGod interface. The script beside the app opens browser mode. Extract updates to a new folder and keep the old `Backups` directory.
 
 The app is ad hoc signed and has not been notarized by Apple. Check the [release](https://github.com/DataScientistsMoe/game-god/releases/latest) and [SHA-256 checksum](https://github.com/DataScientistsMoe/game-god/releases/latest/download/SHA256SUMS.txt). Keep system protections enabled. Games, saves and personal backups are excluded. Disabling an assist stops future effects only.
 

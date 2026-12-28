@@ -2,7 +2,7 @@
 
 添加 / Added **2026-12-27** · 更新 / Updated **2026-12-27**
 
-[English](#english) · [Steam 商店](https://store.steampowered.com/app/413150/?l=schinese) · [下载 GameGod](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与恢复](https://github.com/DataScientistsMoe/game-god/wiki/Setup)
+[English](#english) · [Steam 商店](https://store.steampowered.com/app/413150/?l=schinese) · [下载 GameGod](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与恢复](https://github.com/DataScientistsMoe/game-god/wiki/Setup) · [游戏语言](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)
 
 Steam Build **16826371** · GameGod **2.9.0** · 插件 **1.4.0**
 
@@ -56,7 +56,7 @@ Steam Build **16826371** · GameGod **2.9.0** · 插件 **1.4.0**
 
 ## English
 
-[Steam store](https://store.steampowered.com/app/413150/?l=english) · [Mac download](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Setup and recovery](https://github.com/DataScientistsMoe/game-god/wiki/Setup#english)
+[Steam store](https://store.steampowered.com/app/413150/?l=english) · [Mac download](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Setup and recovery](https://github.com/DataScientistsMoe/game-god/wiki/Setup#english) · [Game language](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)
 
 Grow crops, fish, explore mines and meet the villagers. On the second morning of spring you have 30 empty tiles. How many more parsnip seeds do you need?
 

@@ -1,3 +1,4 @@
+import { GameLanguageSwitch } from './gameLanguage'
 import { searchable } from './i18n'
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { Gamepad2, Heart, LoaderCircle, Play, RotateCcw, Search, X } from 'lucide-react'
@@ -29,6 +30,7 @@ export function GuildBanner({
           <div className="ggmVersion">
             Steam · macOS　Build {game.build || '—'}　GameGod v{game.trainer?.version}
           </div>
+          {game.installed && game.trainer && <GameLanguageSwitch key={game.id} id={game.id}/>}
         </div>
         <div className="actions">
           <button

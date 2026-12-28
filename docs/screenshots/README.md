@@ -15,6 +15,14 @@ These layouts pair game scenes with separate GameGod windows. Store screenshots 
 - **历史画面**　放置之路的「随进度优化佣兵」来自 GameGod 2.6.1，五人名册与重开游戏是另一组配套记录。星露谷和双点医院的操作、确认局部来自各自的 1.0.0 适配器。页面位置、文字和数值可能随版本及存档变化。
 - **English**　The walkthroughs use the 2.8.0 English UI with anonymized examples based on the original scenarios. Town and party portrait crops come from Path of Idle running locally. The launch screens show the unconnected or offline state. The other games’ scenes are from their Steam store listings.
 
+## 游戏语言 / Game language · 2026-12-27
+
+[中文界面](game-language-zh.png) · [English interface](game-language-en.png)
+
+两张图均来自本机测试版，展示《星露谷物语》保存简体中文后的提示。切换 GameGod 界面语言不会改变游戏选择。
+
+Both captures show the same Stardew Valley setting after saving. GameGod switches between Chinese and English while the game stays set to Simplified Chinese.
+
 ## 2.9.0 · 2026-12-27
 
 游戏图标来自本机 Steam 游戏库缓存。新面板均在本机 GameGod 中分别切换语言后截取，英文文件使用 `-en` 后缀。游戏画面来自隔离测试档。未将中文报社截图用于英文图解。

@@ -1,5 +1,7 @@
 [GameGod · 2.12.0](https://github.com/DataScientistsMoe/game-god/wiki) · [Setup](https://github.com/DataScientistsMoe/game-god/wiki/Setup)
 
+[游戏语言](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language) · [Game language](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)
+
 - [星露谷物语 · Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley)
 - [泰拉瑞亚 · Terraria](https://github.com/DataScientistsMoe/game-god/wiki/Terraria)
 - [小丑牌 · Balatro](https://github.com/DataScientistsMoe/game-god/wiki/Balatro)

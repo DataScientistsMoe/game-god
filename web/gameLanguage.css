@@ -1,0 +1,20 @@
+.hero .gameLocale {
+  display:flex; align-items:center; flex-wrap:wrap; gap:6px 9px;
+  margin-top:10px; font-size:12px; color:#e3ebf6; letter-spacing:0;
+}
+.localeLabel, .localeHint { display:inline-flex; align-items:center; gap:5px; text-shadow:0 1px 4px #000 }
+.localeChoices { display:flex; padding:2px; border-radius:8px; border:1px solid #ffffff26; background:#0b111bd9 }
+.gameLocale .localeChoices button, .gameLocale .localeRetry {
+  min-height:26px; border-radius:6px; padding:2px 10px; color:#dbe4f1; font-size:12px;
+}
+.gameLocale .localeChoices button[aria-pressed=true] { background:#194441; color:#92f6da; opacity:1; cursor:default }
+.gameLocale button:enabled:hover { color:white; background:#354258 }
+.gameLocale .localeRetry { padding:4px; background:#101624c9 }
+.gameLocale .localeHint { color:#c1d2e1; line-height:1.5 }
+.gameLocale .localeHint[data-warning=true] { color:#ffdda6 }
+.gameLocale .localeHint:empty { display:none }
+.hero.compact .heroText:has(.gameLocale) { flex-wrap:wrap }
+@media(max-width:540px) {
+  .hero .gameLocale { gap:5px; }
+  .gameLocale .localeChoices button { padding:3px 7px }
+}

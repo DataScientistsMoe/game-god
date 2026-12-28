@@ -5,6 +5,7 @@ import { join, dirname, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { workshops } from '../shared/workshop'
 import { workshop } from './workshop'
+import { gameLanguages } from './gameLanguage'
 import { artwork, scan } from './steam'
 import { pathOfIdle } from './pathOfIdle'
 import { twoPointHospital } from './hospital'
@@ -17,6 +18,7 @@ import type { BatchResult, Edit, Result } from '../shared/model'
 const root = dirname(fileURLToPath(import.meta.url))
 const web = join(root, 'web')
 const builds = dirname(root)
+const languages = gameLanguages(builds)
 const guild = gladiator(builds)
 const battle = battleChannel(builds)
 const farm = stardew(builds)
@@ -90,6 +92,16 @@ const server = createServer(async (req, res) => {
     }
     if (get && url === '/api/library') return json(library())
     const [, prefix, id, op, category] = url.split('/')
+    if (prefix === 'api' && op === 'language' && !category && /^\d+$/.test(id)) {
+      if (get) return json(languages(id))
+      if (post) {
+        const change = await readInput(req, 256)
+        if (!change || !['zh', 'en'].includes(change.language) || typeof change.revision !== 'string' || !/^[a-f0-9]{64}$/.test(change.revision))
+          return json({ issue: 'invalid' }, 400)
+        if (editing.has(id)) return json({ issue: 'busy' })
+        return json(languages(id, change))
+      }
+    }
     const player=players.get(id)
     if (prefix==='api' && player && !category) {
       if(get && op==='status')return json(player.status())

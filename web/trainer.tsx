@@ -1,3 +1,4 @@
+import { GameLanguageSwitch } from './gameLanguage'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   Gamepad2,
@@ -253,6 +254,7 @@ export function Trainer({ game, loved, favorite, offline, applying }: Props) {
           </div>
           <h1>{game.title}</h1>
           {language==='zh' && game.name !== game.title && <p>{game.name}</p>}
+          {game.installed && game.trainer && <GameLanguageSwitch key={game.id} id={game.id}/>}
           <div className="actions">
             {game.trainer ? (
               <button

@@ -4,6 +4,8 @@
 
 ## 中文
 
+**[切换游戏文字](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)** · 退出游戏，等 Steam 云同步完成，在游戏标题下选择语言，再启动游戏。右上角只切换 GameGod 界面语言。入口位置、版本要求和备份说明见图文指南。
+
 **2.12.0 · 2026-12-27**
 
 **快速找游戏**  按 ⌘ K，输入中英文名、拼音、缩写或 Steam App ID，回车打开首项。智能排序优先展示近 30 天最近玩的 3 款，再显示收藏和其他热门游戏。点爱心收藏，切到「最近」查看近 30 天的完整记录。「已安装」和「已适配」可以叠加筛选。排序和收藏保存在本机。
@@ -34,6 +36,8 @@
 [![GameGod 2.8.0 · Gladiator Guild Manager](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-window.jpg)](https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/guild-window.jpg)
 
 ## English
+
+**[Change game text](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)** · Quit the game and wait for Steam Cloud. Choose a language below its title, then relaunch. The top-right switch changes GameGod’s interface. See the guide for availability, backups and disabled controls.
 
 **2.12.0 · 2026-12-27**
 
