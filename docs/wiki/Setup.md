@@ -1,12 +1,12 @@
 # 安装与恢复 · Setup & recovery
 
-[ZIP](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [SHA-256](https://github.com/DataScientistsMoe/game-god/releases/latest/download/SHA256SUMS.txt) · [版本 / Releases](https://github.com/DataScientistsMoe/game-god/releases)
+[ZIP](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/GameGod-macOS-arm64.zip) · [SHA-256](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/SHA256SUMS.txt) · [版本 / Releases](https://github.com/DataScientistsMoe/game-god/releases)
 
 ## 中文
 
 **[切换游戏文字](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)** · 退出游戏，等 Steam 云同步完成，在游戏标题下选择语言，再启动游戏。右上角只切换 GameGod 界面语言。入口位置、版本要求和备份说明见图文指南。
 
-**2.12.0 · 2026-12-27**
+**2.13.0 · 2026-12-27**
 
 **快速找游戏**  按 ⌘ K，输入中英文名、拼音、缩写或 Steam App ID，回车打开首项。智能排序优先展示近 30 天最近玩的 3 款，再显示收藏和其他热门游戏。点爱心收藏，切到「最近」查看近 30 天的完整记录。「已安装」和「已适配」可以叠加筛选。排序和收藏保存在本机。
 
@@ -39,7 +39,7 @@
 
 **[Change game text](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)** · Quit the game and wait for Steam Cloud. Choose a language below its title, then relaunch. The top-right switch changes GameGod’s interface. See the guide for availability, backups and disabled controls.
 
-**2.12.0 · 2026-12-27**
+**2.13.0 · 2026-12-27**
 
 **Find a game**  Press ⌘ K to search by title, pinyin, abbreviation or Steam App ID. Enter opens the first result. Smart puts up to three games played in the last 30 days above favorites and popular titles. Click a heart to save a game, or choose Recent for the full 30 days. Combine Installed and Supported to narrow the list. Favorites and sort settings stay local.
 

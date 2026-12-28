@@ -4,9 +4,9 @@
 
 **在 Mac 上打理农场、探索地下世界，或试一手新牌。**
 
-[**下载 Mac 版 ZIP**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与备份](#安装与备份) · [开发者博客](https://fly-zhaojiaqi.com/build/games/gamegod/) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [更新记录](https://github.com/DataScientistsMoe/game-god/releases) · [English](README.en.md)
+[**下载 v2.13.0 Mac 版 ZIP**](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/GameGod-macOS-arm64.zip) · [安装与备份](#安装与备份) · [开发者博客](https://fly-zhaojiaqi.com/build/games/gamegod/) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [更新记录](https://github.com/DataScientistsMoe/game-god/releases) · [English](README.en.md)
 
-macOS 14+ / Apple 芯片 / 中文与 English / v2.12.0
+macOS 14+ / Apple 芯片 / 中文与 English / v2.13.0
 
 </div>
 
@@ -37,7 +37,7 @@ macOS 14+ / Apple 芯片 / 中文与 English / v2.12.0
 
 [![星露谷物语标题下的游戏语言已选中简体中文，提示下次启动生效](docs/screenshots/game-language-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)
 
-2026-12-27 加入 `main` 分支。GitHub 发布的 v2.12.0 安装包尚未包含此功能。[查看切换步骤与常见问题](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)
+GameGod v2.13.0 已支持游戏语言切换。[查看切换步骤与常见问题](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)
 
 ## 想怎么玩？
 
@@ -155,10 +155,10 @@ macOS 14+ / Apple 芯片 / 中文与 English / v2.12.0
 ## 安装与备份
 
 1. **准备游戏。** 在 Steam 安装你要玩的游戏，打开一次，保存并退出。等云同步完成，另存一份存档备份。
-2. **[下载 GameGod-macOS-arm64.zip](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip)**，完整解压到可写目录，双击 `Setup.command`。首次设置需联网校验和下载对应加载器，部分游戏需要 Rosetta 2。GitHub 上的 `Source code` 是源码包。
+2. **[下载 GameGod-macOS-arm64.zip](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/GameGod-macOS-arm64.zip)**，完整解压到可写目录，双击 `Setup.command`。首次设置需联网校验和下载对应加载器，部分游戏需要 Rosetta 2。GitHub 上的 `Source code` 是源码包。
 3. **打开 `GameGod/GameGod.app`。** 左侧选游戏，右上角切换 GameGod 界面语言。也可以用应用旁的启动脚本打开浏览器版。更新时解压到新目录，保留旧目录里的 `Backups`。
 
-应用采用本地签名，未经 Apple 公证。请核对[发行页](https://github.com/DataScientistsMoe/game-god/releases/latest)和 [SHA-256 校验和](https://github.com/DataScientistsMoe/game-god/releases/latest/download/SHA256SUMS.txt)，保留系统安全保护。安装包不含游戏、存档或个人备份。关闭局内辅助只会停止后续效果。
+应用采用本地签名，未经 Apple 公证。请核对[发行页](https://github.com/DataScientistsMoe/game-god/releases/tag/v2.13.0)和 [SHA-256 校验和](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/SHA256SUMS.txt)，保留系统安全保护。安装包不含游戏、存档或个人备份。关闭局内辅助只会停止后续效果。
 
 [安装与恢复](https://github.com/DataScientistsMoe/game-god/wiki/Setup) · [完整操作指南](docs/guide.zh-CN.md) · [测试与限制](docs/trainer-comparison.md) · [从源码构建](docs/guide.zh-CN.md#从源码构建)
 

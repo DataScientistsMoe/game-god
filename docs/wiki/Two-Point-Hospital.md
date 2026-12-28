@@ -2,7 +2,7 @@
 
 添加 / Added **2026-12-27** · 更新 / Updated **2026-12-27**
 
-[English](#english) · [Steam 商店](https://store.steampowered.com/app/535930/?l=schinese) · [下载 GameGod](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与恢复](https://github.com/DataScientistsMoe/game-god/wiki/Setup) · [游戏语言](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)
+[English](#english) · [Steam 商店](https://store.steampowered.com/app/535930/?l=schinese) · [下载 GameGod](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/GameGod-macOS-arm64.zip) · [安装与恢复](https://github.com/DataScientistsMoe/game-god/wiki/Setup) · [游戏语言](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)
 
 Steam Build **20226401** · GameGod **2.8.0** · 插件 **1.3.0**
 
@@ -46,7 +46,7 @@ Steam Build **20226401** · GameGod **2.8.0** · 插件 **1.3.0**
 
 ## English
 
-[Steam store](https://store.steampowered.com/app/535930/?l=english) · [Mac download](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Setup and recovery](https://github.com/DataScientistsMoe/game-god/wiki/Setup#english) · [Game language](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)
+[Steam store](https://store.steampowered.com/app/535930/?l=english) · [Mac download](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/GameGod-macOS-arm64.zip) · [Setup and recovery](https://github.com/DataScientistsMoe/game-god/wiki/Setup#english) · [Game language](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)
 
 Build a hospital, treat unusual illnesses and keep every department running. With just one janitor, should you train for repairs or upgrades first?
 

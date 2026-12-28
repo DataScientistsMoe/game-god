@@ -4,9 +4,9 @@
 
 **Tend your farm, explore the underground or try a new Joker build on Mac.**
 
-[**Download for Mac**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Install](#install-and-back-up) · [Developer blog](https://fly-zhaojiaqi.com/en/build/games/gamegod/) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki#english) · [Releases](https://github.com/DataScientistsMoe/game-god/releases) · [简体中文](README.md)
+[**Download v2.13.0 for Mac**](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/GameGod-macOS-arm64.zip) · [Install](#install-and-back-up) · [Developer blog](https://fly-zhaojiaqi.com/en/build/games/gamegod/) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki#english) · [Releases](https://github.com/DataScientistsMoe/game-god/releases) · [简体中文](README.md)
 
-macOS 14+ / Apple silicon / English & Chinese / v2.12.0
+macOS 14+ / Apple silicon / English & Chinese / v2.13.0
 
 </div>
 
@@ -37,7 +37,7 @@ Prefer English menus in GameGod and Chinese dialogue in Stardew Valley? Quit the
 
 [![Stardew Valley set to Simplified Chinese in the English GameGod interface](docs/screenshots/game-language-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)
 
-Available on `main` since 2026-12-27. The v2.12.0 release ZIP predates this feature. [Language settings and troubleshooting](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)
+Game language switching is available in v2.13.0. [Language settings and troubleshooting](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)
 
 ## Pick a way to play
 
@@ -155,10 +155,10 @@ Pick from 29 gladiator builds or start with a team preset. Quit the game before 
 ## Install and back up
 
 1. Install a supported game through Steam, launch it once, save and exit. Let Steam Cloud finish and keep an independent backup.
-2. [Download GameGod-macOS-arm64.zip](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) and extract the entire folder to a writable location. Open `Setup.command`. Initial setup downloads and verifies matching loaders. Some titles require Rosetta 2. The separate GitHub source archives are for developers.
+2. [Download GameGod-macOS-arm64.zip](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/GameGod-macOS-arm64.zip) and extract the entire folder to a writable location. Open `Setup.command`. Initial setup downloads and verifies matching loaders. Some titles require Rosetta 2. The separate GitHub source archives are for developers.
 3. Open `GameGod/GameGod.app`. Pick a game on the left. The top-right switch controls the GameGod interface. The script beside the app opens browser mode. Extract updates to a new folder and keep the old `Backups` directory.
 
-The app is ad hoc signed and has not been notarized by Apple. Check the [release](https://github.com/DataScientistsMoe/game-god/releases/latest) and [SHA-256 checksum](https://github.com/DataScientistsMoe/game-god/releases/latest/download/SHA256SUMS.txt). Keep system protections enabled. Games, saves and personal backups are excluded. Disabling an assist stops future effects only.
+The app is ad hoc signed and has not been notarized by Apple. Check the [release](https://github.com/DataScientistsMoe/game-god/releases/tag/v2.13.0) and [SHA-256 checksum](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/SHA256SUMS.txt). Keep system protections enabled. Games, saves and personal backups are excluded. Disabling an assist stops future effects only.
 
 [Setup & recovery](https://github.com/DataScientistsMoe/game-god/wiki/Setup#english) · [Test coverage (中文)](docs/trainer-comparison.md) · [Building adapters](release/README.md)
 

@@ -4,7 +4,7 @@
 
 ## 中文
 
-**适用版本**　2026-12-27 加入 [main 分支](https://github.com/DataScientistsMoe/game-god/tree/main)。GitHub 发布的 v2.12.0 安装包里还没有这个按钮。
+**适用版本**　从 [GameGod v2.13.0](https://github.com/DataScientistsMoe/game-god/releases/tag/v2.13.0) 起可用。
 
 ### 想让星露谷的村民说中文？
 
@@ -32,7 +32,7 @@ GameGod 在写入前会备份已有设置，每个设置文件只保留上一份
 
 ## English
 
-**Availability**　Added to [main](https://github.com/DataScientistsMoe/game-god/tree/main) on 2026-12-27. The v2.12.0 release ZIP predates this control.
+**Availability**　Available in [GameGod v2.13.0](https://github.com/DataScientistsMoe/game-god/releases/tag/v2.13.0) and later.
 
 ### Play Stardew Valley in Chinese while keeping GameGod in English
 

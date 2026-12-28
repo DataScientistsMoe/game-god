@@ -1,10 +1,10 @@
 # GameGod · 玩家指南 / Player guides
 
-[下载 Mac 版 / Download](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与恢复 / Setup](https://github.com/DataScientistsMoe/game-god/wiki/Setup) · [English](#english) · [GitHub](https://github.com/DataScientistsMoe/game-god)
+[下载 Mac 版 / Download](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/GameGod-macOS-arm64.zip) · [安装与恢复 / Setup](https://github.com/DataScientistsMoe/game-god/wiki/Setup) · [English](#english) · [GitHub](https://github.com/DataScientistsMoe/game-god)
 
-**2.12.0** · **2026-12-27** · 按 Steam 近 30 天平均同时在线人数排列。添加和维护同日时只显示一次。[热度依据](https://github.com/DataScientistsMoe/game-god/wiki/Popularity)
+**2.13.0** · **2026-12-27** · 按 Steam 近 30 天平均同时在线人数排列。添加和维护同日时只显示一次。[热度依据](https://github.com/DataScientistsMoe/game-god/wiki/Popularity)
 
-**[游戏语言](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)** · 10 款游戏可分别选择简体中文或英文。此功能在 v2.12.0 发布后加入 `main`。
+**[游戏语言](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)** · 10 款游戏可分别选择简体中文或英文。在游戏标题下选择，重启游戏后生效。
 
 | 游戏 | 常用功能 | 添加 / 维护 |
 |:--|:--|:--|
@@ -49,9 +49,9 @@
 
 ## English
 
-**2.12.0** · **2026-12-27** · Ranked by average concurrent Steam players over 30 days. A single date means added and updated on the same day. [Ranking data](https://github.com/DataScientistsMoe/game-god/wiki/Popularity#english)
+**2.13.0** · **2026-12-27** · Ranked by average concurrent Steam players over 30 days. A single date means added and updated on the same day. [Ranking data](https://github.com/DataScientistsMoe/game-god/wiki/Popularity#english)
 
-**[Game language](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)** · Choose Simplified Chinese or English separately for each game. Available on `main` after the v2.12.0 release.
+**[Game language](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)** · Choose Simplified Chinese or English separately for each game. Use the buttons below the game title, then relaunch the game.
 
 | Game | Highlights | Added / Updated |
 |:--|:--|:--|
