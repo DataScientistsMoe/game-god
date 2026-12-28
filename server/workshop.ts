@@ -190,7 +190,7 @@ export function workshop(builds:string,game:Workshop){
          atomic(config,JSON.stringify(saved))
        }
      }catch(err){starting=false;throw err}
-     return status()
+     return {...status(),spawned:!!game.plan}
    }
    if(body.action!=='apply')throw Error('invalid')
    const values=checkValues(game,body.values)

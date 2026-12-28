@@ -2,7 +2,7 @@
 
 [下载 Mac 版 / Download](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与恢复 / Setup](https://github.com/DataScientistsMoe/game-god/wiki/Setup) · [English](#english) · [GitHub](https://github.com/DataScientistsMoe/game-god)
 
-**2.11.1** · **2026-12-27** · 按 Steam 近 30 天平均同时在线人数排列。添加和维护同日时只显示一次。[热度依据](https://github.com/DataScientistsMoe/game-god/wiki/Popularity)
+**2.12.0** · **2026-12-27** · 按 Steam 近 30 天平均同时在线人数排列。添加和维护同日时只显示一次。[热度依据](https://github.com/DataScientistsMoe/game-god/wiki/Popularity)
 
 | 游戏 | 常用功能 | 添加 / 维护 |
 |:--|:--|:--|
@@ -47,7 +47,7 @@
 
 ## English
 
-**2.11.1** · **2026-12-27** · Ranked by average concurrent Steam players over 30 days. A single date means added and updated on the same day. [Ranking data](https://github.com/DataScientistsMoe/game-god/wiki/Popularity#english)
+**2.12.0** · **2026-12-27** · Ranked by average concurrent Steam players over 30 days. A single date means added and updated on the same day. [Ranking data](https://github.com/DataScientistsMoe/game-god/wiki/Popularity#english)
 
 | Game | Highlights | Added / Updated |
 |:--|:--|:--|

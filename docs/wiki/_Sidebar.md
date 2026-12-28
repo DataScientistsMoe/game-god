@@ -1,4 +1,4 @@
-[GameGod · 2.11.1](https://github.com/DataScientistsMoe/game-god/wiki) · [Setup](https://github.com/DataScientistsMoe/game-god/wiki/Setup)
+[GameGod · 2.12.0](https://github.com/DataScientistsMoe/game-god/wiki) · [Setup](https://github.com/DataScientistsMoe/game-god/wiki/Setup)
 
 - [星露谷物语 · Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley)
 - [泰拉瑞亚 · Terraria](https://github.com/DataScientistsMoe/game-god/wiki/Terraria)

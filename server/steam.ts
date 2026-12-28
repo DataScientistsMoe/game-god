@@ -42,7 +42,8 @@ export function scan(onInstall?: (id: string, directory: string, flags: number) 
       )
         continue
       onInstall?.(id, join(apps, 'common', installdir), Number(stateflags))
-      games.set(id, { id, name, build: buildid, installed: true, title: labels[id] || name, art: {} })
+      const lastPlayed = Number(fields.lastplayed) * 1000
+      games.set(id, { id, name, lastPlayed: Number.isSafeInteger(lastPlayed) && lastPlayed > 0 ? lastPlayed : undefined, build: buildid, installed: true, title: labels[id] || name, art: {} })
     }
   }
   return games

@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useMemo, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   CircleHelp,
   ChevronRight,
   Gamepad2,
   Heart,
-  LibraryBig,
+  LibraryBig, Download, History as HistoryIcon,
   PanelLeft,
   RefreshCw,
   Search,
@@ -21,7 +21,8 @@ import { HospitalTrainer } from './hospital'
 import { FarmTrainer } from './farm'
 import { GladiatorTrainer } from './gladiator'
 import { LanguageContext } from './i18n/render'
-import { initialLanguage, searchable } from './i18n'
+import { libraryRows, loadList, type Order, type Shelf, type History } from './library'
+import { initialLanguage } from './i18n'
 import logo from './logo.svg'
 import './style.css'
 import './editing.css'
@@ -48,8 +49,8 @@ function App() {
   const [current, setCurrent] = useState('')
   const [error, setError] = useState('')
   const [search, setSearch] = useState('')
-  const [favorites, setFavorites] = useState<string[]>(() => JSON.parse(localStorage.favorites || '[]'))
-  const [filter, setFilter] = useState<'all' | 'favorites'>('all')
+  const [favorites, setFavorites] = useState<string[]>(() => loadList<string[]>('favorites',[],Array.isArray))
+  const [filter, setFilter] = useState<Shelf>('all')
   const [supportedOnly, setSupportedOnly] = useState(localStorage.supportedOnly === 'true')
   const [collapsed, setCollapsed] = useState(false)
   const [mobile, setMobile] = useState(false)
@@ -60,18 +61,44 @@ function App() {
   const main = useRef<HTMLElement>(null)
   const selected = games.find((game) => game.id === current)
   const ActiveTrainer = selected && Object.hasOwn(workshops,selected.id) ? WorkshopTrainer : selected?.id === '1043260' ? GladiatorTrainer : selected?.id === '413150' ? FarmTrainer : selected?.id === '535930' ? HospitalTrainer : Trainer
-  const shown = games.filter((game) => {
-    if (filter === 'favorites' && !favorites.includes(game.id)) return false
-    if (supportedOnly && !game.trainer) return false
-    return [searchable(game.title), game.name, game.id].join(' ').toLowerCase().includes(search.trim().toLowerCase())
-  })
-
+  const zh = language==='zh'
+  const list = useRef<HTMLDivElement>(null)
+  const [history,setHistory] = useState<History>(()=>loadList<History>('gamegod.played',{},v=>typeof v==='object'&&!Array.isArray(v)))
+  const [installedOnly,setInstalledOnly] = useState(localStorage.installedOnly==='true')
+  const [order,setOrder] = useState<Order>(()=>localStorage.order==='name'?'name':localStorage.order==='popular'?'popular':'smart')
+  const options = {shelf:filter,order,history,language,search,supportedOnly,installedOnly,favorites}
+  const shown = useMemo(()=>libraryRows(games,options),[games,filter,order,history,language,search,supportedOnly,installedOnly,favorites])
+  const counts:Record<string,number> = {}
+  for (const {section} of shown) counts[section]=(counts[section]||0)+1
+  const headings = zh ? {recent:'最近玩过',favorites:'我的收藏',popular:'热门游戏',other:'其他游戏',name:'游戏名称',results:'搜索结果'}
+    : {recent:'Recently played',favorites:'Favorites',popular:'Popular',other:'Other games',name:'Title',results:'Results'}
+  useEffect(()=>{
+    localStorage.order=order
+    localStorage.installedOnly=String(installedOnly)
+    localStorage.supportedOnly=String(supportedOnly)
+    list.current?.scrollTo(0,0)
+  },[order,filter,search,installedOnly,supportedOnly])
+  useEffect(()=>{
+    function playing(e:Event){
+      const id=(e as CustomEvent<string>).detail
+      setHistory(previous=>({...previous,[id]:Date.now()}))
+    }
+    window.addEventListener('gamegod:playing',playing)
+    return ()=>window.removeEventListener('gamegod:playing',playing)
+  },[])
+  useEffect(()=>{localStorage.setItem('gamegod.played',JSON.stringify(history))},[history])
+  function pick(id:string) {
+    if (applying && id!==current) return
+    setCurrent(id)
+    setMobile(false)
+    main.current?.scrollTo(0,0)
+  }
   async function scan() {
     setSyncing(true)
     try {
       const data = await api<Game[]>('library')
       setGames(data)
-      setCurrent((id) => data.find((item) => item.id === id)?.id || data[0]?.id || '')
+      setCurrent((id) => data.find((item) => item.id === id)?.id || libraryRows(data,options)[0]?.game.id || data[0]?.id || '')
       setError('')
     } catch (e) {
       setError((e as Error).message)
@@ -87,18 +114,19 @@ function App() {
         e.preventDefault()
         setCollapsed(false)
         setMobile(true)
-        requestAnimationFrame(() => input.current?.focus())
+        setFilter('all')
+        requestAnimationFrame(() => {input.current?.focus();input.current?.select()})
       }
-      if (e.key === 'Escape') setMobile(false)
+      if (e.key === 'Escape' && document.activeElement!==input.current) setMobile(false)
     }
     window.addEventListener('keydown', shortcut)
     return () => window.removeEventListener('keydown', shortcut)
   }, [])
 
-  function favorite() {
-    const next = favorites.includes(current)
-      ? favorites.filter((id) => id !== current)
-      : [...favorites, current]
+  function favorite(target:string) {
+    const next = favorites.includes(target)
+      ? favorites.filter((id) => id !== target)
+      : [...favorites, target]
     setFavorites(next)
     localStorage.favorites = JSON.stringify(next)
   }
@@ -123,7 +151,12 @@ function App() {
             ref={input}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="搜索游戏"
+            placeholder={zh?'名称、拼音或 ID':'Title or App ID'}
+            onKeyDown={e=>{
+              if(e.nativeEvent.isComposing)return
+              if(e.key==='Enter' && shown[0]) pick(shown[0].game.id)
+              if(e.key==='Escape'){e.stopPropagation(); if(search)setSearch('');else {input.current?.blur();setMobile(false)}}
+            }}
             aria-label="搜索游戏"
           />
           {search ? (
@@ -135,46 +168,60 @@ function App() {
           )}
         </label>
         <div className="sideNav">
-          <button className={filter !== 'favorites' ? 'active' : ''} onClick={() => setFilter('all')}>
-            <LibraryBig />
-            游戏库
-          </button>
-          <button className={filter === 'favorites' ? 'active' : ''} onClick={() => setFilter('favorites')}>
-            <Heart />
-            我的收藏
-          </button>
+          {([['all',LibraryBig,zh?'全部':'All'],['recent',HistoryIcon,zh?'最近':'Recent'],['favorites',Heart,zh?'收藏':'Saved']] as const)
+            .map(([key,Icon,label])=><button key={key} aria-pressed={filter===key}
+              className={filter===key?'active':''} onClick={()=>setFilter(key)}>
+              <Icon size={15}/>{label}
+            </button>)}
         </div>
-        <div className="listHead">
-          {filter === 'favorites' ? '已收藏' : supportedOnly ? '已适配' : '我的游戏'}{' '}
-          <span>{shown.length}</span>
-          <button title="重新扫描 Steam 游戏" onClick={scan} disabled={syncing}>
-            <RefreshCw className={syncing ? 'spin' : ''} size={15} />
-          </button>
+        <div className="libraryTools">
+          <button aria-pressed={installedOnly} onClick={()=>setInstalledOnly(!installedOnly)}>{zh?'已安装':'Installed'}</button>
+          <button aria-pressed={supportedOnly} onClick={()=>setSupportedOnly(!supportedOnly)}>{zh?'已适配':'Supported'}</button>
+          {filter!=='recent' && <select aria-label={zh?'游戏排序':'Sort games'} value={order}
+            onChange={e=>setOrder(e.target.value as Order)}>
+            <option value="smart">{zh?'智能':'Smart'}</option>
+            <option value="popular">{zh?'热度':'Popular'}</option>
+            <option value="name">{zh?'名称':'A–Z'}</option>
+          </select>}
         </div>
-        <div className="games">
-          {shown.map((game) => (
-            <button
-              key={game.id}
-              disabled={applying && current !== game.id}
-              title={game.title}
-              className={game.id === current ? 'chosen' : ''}
-              onClick={() => {
-                setCurrent(game.id)
-                setMobile(false)
-                main.current?.scrollTo(0, 0)
-              }}
-            >
-              {game.art.icon ? <img src={game.art.icon} alt="" /> : <Gamepad2 />}
-              <span>{game.title}</span>
-              {favorites.includes(game.id) && <Heart size={13} fill="currentColor" />}
-            </button>
+        <div className="games" ref={list}>
+          {shown.map(({game,name,section,favorite:loved,played},i) => (
+            <Fragment key={game.id}>
+              {shown[i-1]?.section!==section && <div className="listHead">
+                {headings[section]}
+                <span>{counts[section]}</span>
+              </div>}
+              <div className={'libraryRow'+(game.id===current?' chosen':'')}>
+                <button className="pickGame" disabled={applying && current!==game.id}
+                  aria-current={game.id===current} title={name+(played?' · '+new Date(played).toLocaleDateString(language):'')}
+                  onClick={()=>pick(game.id)}>
+                  {game.art.icon ? <img src={game.art.icon} alt="" loading="lazy"/> : <Gamepad2 size={23}/>}
+                  <span>{name}</span>
+                  {!game.installed && <Download size={14} aria-label={zh?'未安装':'Not installed'}/>}
+                </button>
+                <button className="saveGame" aria-pressed={loved} title={loved?(zh?'取消收藏':'Unfavorite'):(zh?'收藏':'Favorite')}
+                  aria-label={(loved?(zh?'取消收藏':'Unfavorite'):(zh?'收藏':'Favorite'))+' '+name}
+                  onClick={()=>favorite(game.id)}><Heart size={15} fill={loved?'currentColor':'none'}/></button>
+              </div>
+            </Fragment>
           ))}
-          {!shown.length && <p>{search ? '没有匹配的游戏' : '暂无游戏'}</p>}
+          {!shown.length && !syncing && <div className="libraryEmpty">
+            <p>{search || installedOnly || supportedOnly ? (zh?'没有匹配的游戏':'No matches') :
+              filter==='favorites' ? (zh?'点游戏旁的爱心加入收藏':'Use the heart to save a game') :
+              filter==='recent' ? (zh?'近 30 天没有游玩记录':'No games played in 30 days') : (zh?'暂无游戏':'No games')}</p>
+            <button onClick={()=>{setFilter('all');setSearch('');setInstalledOnly(false);setSupportedOnly(false)}}>
+              {zh?'查看全部游戏':'Show all games'}
+            </button>
+          </div>}
         </div>
-        <button className="settings" onClick={() => showDialog(false)}>
-          <Settings2 size={19} />
-          偏好设置
-        </button>
+        <div className="libraryFooter">
+          <button className="settings" onClick={() => showDialog(false)}>
+            <Settings2 size={17} />偏好设置
+          </button>
+          <button title="重新扫描 Steam 游戏" onClick={scan} disabled={syncing}>
+            <RefreshCw className={syncing ? 'spin' : ''} size={16} />
+          </button>
+        </div>
       </aside>
       <main ref={main}>
         <header>
@@ -218,7 +265,7 @@ function App() {
               key={current}
               game={selected}
               applying={setApplying}
-              favorite={favorite}
+              favorite={()=>favorite(current)}
               loved={favorites.includes(current)}
               offline={(disconnected) => setError(disconnected ? '本地服务已断开，请重新启动 GameGod。' : '')}
             />
@@ -292,13 +339,13 @@ function App() {
         ) : (
           <>
             <h3>游戏库筛选</h3>
+            <p>{zh?'智能排序优先显示近 30 天最近玩的 3 款，再列出收藏，其余按 Steam 热度排列。记录来自本机 Steam 和已连接的游戏。按 ⌘ K 搜索，回车打开首项。':'Smart shows up to three games played in the past 30 days, then favorites, then Steam popularity. Activity comes from local Steam records and connected games. Press ⌘ K to search and Enter to open the first result.'}</p>
             <label className="check">
               <input
                 type="checkbox"
                 checked={supportedOnly}
                 onChange={(e) => {
                   setSupportedOnly(e.target.checked)
-                  localStorage.supportedOnly = String(e.target.checked)
                 }}
               />
               仅显示已适配修改器的游戏

@@ -6,9 +6,11 @@
 
 [**下载 Mac 版 ZIP**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [安装与备份](#安装与备份) · [开发者博客](https://fly-zhaojiaqi.com/build/games/gamegod/) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [更新记录](https://github.com/DataScientistsMoe/game-god/releases) · [English](README.en.md)
 
-macOS 14+ / Apple 芯片 / 中文与 English / v2.11.1
+macOS 14+ / Apple 芯片 / 中文与 English / v2.12.0
 
 </div>
+
+**游戏库** · 智能排序先显示近 30 天最近玩的 3 款，再列收藏，其余按热度排列。按 ⌘ K 搜索中英文名、拼音或 Steam App ID，回车打开首项。
 
 **2026-12-27** · 按 Steam 近 30 天平均同时在线人数排列。添加和维护同日时只显示一次。[热度依据](https://github.com/DataScientistsMoe/game-god/wiki/Popularity)
 

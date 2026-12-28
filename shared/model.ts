@@ -22,6 +22,7 @@ export interface Game {
   title: string
   name: string
   installed: boolean
+  lastPlayed?: number // Unix milliseconds from the local Steam manifest
   build: string
   art: Partial<Record<'icon' | 'hero' | 'cover', string>>
   trainer?: { version: string; categories: Category[] }

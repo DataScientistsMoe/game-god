@@ -4,7 +4,9 @@
 
 ## 中文
 
-**2.11.1 · 2026-12-27**
+**2.12.0 · 2026-12-27**
+
+**快速找游戏**  按 ⌘ K，输入中英文名、拼音、缩写或 Steam App ID，回车打开首项。智能排序优先展示近 30 天最近玩的 3 款，再显示收藏和其他热门游戏。点爱心收藏，切到「最近」查看近 30 天的完整记录。「已安装」和「已适配」可以叠加筛选。排序和收藏保存在本机。
 
 **推荐搭配可以试选。** 在《哈迪斯》《泰拉瑞亚》《新闻大厦》《小丑牌》和两款《王国保卫战》里，换一套会撤回上一套预览，再点当前搭配会取消预览。已保存的选项或手动调整会保留，互斥规则以最新选择为准。点「核对变更」查看最终结果。
 
@@ -33,7 +35,9 @@
 
 ## English
 
-**2.11.1 · 2026-12-27**
+**2.12.0 · 2026-12-27**
+
+**Find a game**  Press ⌘ K to search by title, pinyin, abbreviation or Steam App ID. Enter opens the first result. Smart puts up to three games played in the last 30 days above favorites and popular titles. Click a heart to save a game, or choose Recent for the full 30 days. Combine Installed and Supported to narrow the list. Favorites and sort settings stay local.
 
 **Preview builds before applying.** In Hades, Terraria, News Tower, Balatro and both Kingdom Rush games, switching presets replaces the previous preview. Select it again to undo it. Saved settings and manual edits remain unless a newer choice conflicts. Check the final plan under Review.
 

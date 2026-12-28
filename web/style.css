@@ -21,29 +21,42 @@ h2 { font-size: 21px; font-weight: 650 }
 h3 { font-size: 15px; font-weight: 550 }
 p { color: var(--dim); line-height: 1.7 }
 .shell { display: flex; height: 100dvh }
-aside { display: flex; flex-direction: column; flex: none; background: #14171e; width: clamp(246px,19.6vw,304px); padding: 0 16px; border-right: 1px solid var(--line) }
+aside { display: flex; flex-direction: column; flex: none; background: #14171e; width: clamp(266px,21vw,314px); padding: 0 16px; border-right: 1px solid var(--line) }
 .logo { display: flex; align-items: center; gap: 10px; padding: 0 9px; height: 84px; flex: none; font: 800 24px Arial,sans-serif; letter-spacing: -1.1px }
 .search { display: flex; align-items: center; gap: 9px; color: #8992a2; height: 40px; padding: 0 12px; background: #1d212a; border-radius: 9px; flex: none; border: 1px solid #2a2e38; font-size: 13px }
 .search:focus-within { border-color: var(--mint) }
 .search input { width: 0; flex: 1; background: transparent; border: none; outline: none; color: white; padding: 0 }
 .search input::placeholder { color: #9199a9 }
 kbd { font: 11px system-ui; color: #99a1b0; border: 1px solid #393e49; line-height: 18px; border-radius: 4px; padding: 0 4px }
-.sideNav { padding: 20px 0 16px; border-bottom: 1px solid var(--line); display: grid; gap: 3px }
-.sideNav button, .settings { color: #a9b0bd; justify-content: flex-start; gap: 12px; padding: 0 13px; height: 42px; font-weight: 500; border-radius: 8px }
-.sideNav svg { width: 19px }
-.sideNav .active { color: var(--mint); background: #203633 }
-.listHead { color: #929ba9; display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 500; padding: 21px 10px 12px }
-.listHead span { font: 12px system-ui }
-.listHead button, .section button:last-child { margin-left: auto }
-.games { overflow: auto; scrollbar-width: thin; scrollbar-color: #343941 transparent; flex: 1; padding-bottom: 12px }
-.games button { width: 100%; justify-content: flex-start; padding: 9px 10px; gap: 11px; color: #bbc2cf; margin-bottom: 3px; border-radius: 8px; font-size: 13.5px; text-align: left }
-.games span, header strong { white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
-.games button:hover, .sideNav button:hover { background: #ffffff0b }
-.games img { height: 32px; width: 32px; border-radius: 7px; object-fit: cover }
-.games .chosen { background: #282c36; color: #fff; font-weight: 550 }
-.games svg { color: var(--mint); margin-left: auto }
-.games p { padding: 15px; text-align: center }
-.settings { flex: none; height: 66px; border-top: 1px solid var(--line); border-radius: 0 }
+.sideNav { display:flex; gap:3px; padding:16px 0 12px }
+.sideNav button { flex:1; gap:5px; height:34px; border-radius:8px; color:#a9b3c4; font-size:13px }
+.sideNav .active { color:var(--mint); background:#203633 }
+.libraryTools { display:flex; align-items:center; gap:5px; padding-bottom:13px; border-bottom:1px solid var(--line) }
+.libraryTools button,.libraryTools select { height:26px; font-size:12px; border:1px solid #363c49; background:transparent; border-radius:7px; color:#b7c1d1; padding:0 7px }
+.libraryTools button[aria-pressed=true] { color:var(--mint); border-color:#397665; background:#203633 }
+.libraryTools select { margin-left:auto; border:0; padding:0; max-width:35%; cursor:pointer }
+.libraryTools select option { background:#191f28 }
+.libraryTools select:focus-visible { outline:1px solid var(--mint) }
+.listHead { color:#9da8ba; display:flex; align-items:center; gap:7px; font-size:12px; font-weight:500; padding:16px 8px 8px }
+.listHead span { font:11px system-ui; color:#aab5c6; background:#262d37; padding:0 6px; border-radius:8px }
+.section button:last-child { margin-left:auto }
+.games { overflow:auto; scrollbar-width:thin; scrollbar-color:#343941 transparent; flex:1; padding-bottom:12px }
+.libraryRow { display:flex; align-items:center; color:#c3ccdb; margin-bottom:2px; border-radius:8px; font-size:13.5px }
+.pickGame { min-width:0; flex:1; justify-content:flex-start; padding:7px 0 7px 8px; gap:10px; text-align:left }
+.pickGame:disabled { opacity:.6 }
+.pickGame span, header strong { white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+.libraryRow:hover, .sideNav button:not(.active):hover { background:#ffffff0b }
+.libraryRow img { height:32px; width:32px; flex:none; border-radius:7px; object-fit:cover }
+.libraryRow.chosen { background:#282e38; color:#fff; box-shadow:inset 3px 0 var(--mint); font-weight:550 }
+.libraryRow .saveGame { width:32px; height:36px; flex:none; color:#9ca6b8; opacity:0 }
+.libraryRow:hover .saveGame,.libraryRow:focus-within .saveGame { opacity:1 }
+.libraryRow .saveGame[aria-pressed=true] { opacity:1; color:var(--mint) }
+.libraryRow button:focus-visible { outline-offset:-2px; border-radius:7px }
+@media (hover:none){ .libraryRow .saveGame { opacity:1 } }
+.libraryEmpty { text-align:center; padding:18px 6px; font-size:13px; color:#a9b5c6 }
+.libraryEmpty button { color:var(--mint) }
+.libraryFooter { display:flex; align-items:center; justify-content:space-between; height:56px; flex:none; border-top:1px solid var(--line); color:#a9b0bd }
+.libraryFooter button { padding:10px; font-size:13px }
 main { flex: 1; min-width: 0; overflow: auto; background: #0f1117 }
 header { display: flex; height: 70px; align-items: center; padding: 0 var(--gutter); gap: 14px; color: var(--dim); font-size: 13px }
 header strong { font-weight: 500; color: #d8dbe2 }
@@ -170,8 +183,9 @@ html:lang(en) .heroText h1 {overflow-wrap:anywhere}
 .ggm .hero:not(:has(.art)) {background:linear-gradient(115deg,#181923,#603131)}
 .tph .hero:not(:has(.art)) {background:linear-gradient(115deg,#111d29,#23546b)}
 .farm .hero:not(:has(.art)) {background:linear-gradient(115deg,#18251e,#3d5738)}
-.games button > svg:first-child {margin-left:0}
+
 @media(min-width: 851px) {
  .heading + nav {flex-wrap:wrap;gap:0 clamp(14px,1.5vw,24px)}
  .heading + nav button {height:42px}
 }
+html:lang(en) .pickGame span { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; white-space:normal; overflow-wrap:anywhere; line-height:1.35 }

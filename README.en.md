@@ -6,9 +6,11 @@
 
 [**Download for Mac**](https://github.com/DataScientistsMoe/game-god/releases/latest/download/GameGod-macOS-arm64.zip) · [Install](#install-and-back-up) · [Developer blog](https://fly-zhaojiaqi.com/en/build/games/gamegod/) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki#english) · [Releases](https://github.com/DataScientistsMoe/game-god/releases) · [简体中文](README.md)
 
-macOS 14+ / Apple silicon / English & Chinese / v2.11.1
+macOS 14+ / Apple silicon / English & Chinese / v2.12.0
 
 </div>
+
+**Library** · Smart shows your three most recent games from the past 30 days, then favorites, then popular games. Press ⌘ K to search by title, pinyin or Steam App ID and Enter to open the first result.
 
 **2026-12-27** · Ranked by average concurrent Steam players over 30 days. A single date means added and updated on the same day. [Ranking data](https://github.com/DataScientistsMoe/game-god/wiki/Popularity#english)
 
