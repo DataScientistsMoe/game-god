@@ -18,7 +18,7 @@ macOS 14+ / Apple 芯片 / 中文与 English / v2.13.0
 |:--|:--|:--|
 | [<img src="docs/screenshots/icons/413150.jpg" width="24" alt=""> 星露谷物语](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) | 出行包 · 农场快捷操作 | <sub>2026-12-27</sub> |
 | [<img src="docs/screenshots/icons/105600.jpg" width="24" alt=""> 泰拉瑞亚](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) | 四职业装备 · 地下勘探 | <sub>2026-12-27</sub> |
-| [<img src="docs/screenshots/icons/2379780.jpg" width="24" alt=""> 小丑牌](https://github.com/DataScientistsMoe/game-god/wiki/Balatro) | 出牌与弃牌 · 三套流派 | <sub>2026-12-27</sub> |
+| [<img src="docs/screenshots/icons/2379780.jpg" width="24" alt=""> 小丑牌](https://github.com/DataScientistsMoe/game-god/wiki/Balatro) | 金注、金标与挑战自动对局 · main | <sub>2026-12-27<br>2026-12-29</sub> |
 | [<img src="docs/screenshots/icons/1145360.jpg" width="24" alt=""> 哈迪斯](https://github.com/DataScientistsMoe/game-god/wiki/Hades) | 逃脱流派 · 圣镜与形态 | <sub>2026-12-27</sub> |
 | [<img src="docs/screenshots/icons/535930.jpg" width="24" alt=""> 双点医院](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital) | 科室补缺 · 培训与设备 | <sub>2026-12-27</sub> |
 | [<img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> 放置之路](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) | 难度适配 · 三至五人队 | <sub>2026-12-26<br>2026-12-27</sub> |
@@ -59,17 +59,21 @@ GameGod v2.13.0 已支持游戏语言切换。[查看切换步骤与常见问题
 |:--|:--|
 | [![四职业装备 · 地下勘探](docs/screenshots/terra-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) | [![Terraria](docs/screenshots/terra-game.png)](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) |
 
-<img src="docs/screenshots/icons/2379780.jpg" width="24" alt=""> **[小丑牌](https://github.com/DataScientistsMoe/game-god/wiki/Balatro)** · 留住手里的 K，打一张高牌
+<img src="docs/screenshots/icons/2379780.jpg" width="24" alt=""> **[小丑牌](https://github.com/DataScientistsMoe/game-god/wiki/Balatro)** · 还差哪张金标？
 
-<sub>添加 2026-12-27 · 维护 2026-12-27 · [Steam](https://store.steampowered.com/app/2379780/?l=schinese) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Balatro)</sub>
+<sub>添加 2026-12-27 · 维护 2026-12-29 · [Steam](https://store.steampowered.com/app/2379780/?l=schinese) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Balatro)</sub>
 
-选「王者留手」后，蓝图复制右侧男爵，默剧演员让留在手中的 K 再次触发。手牌上限保底 11，小丑槽位保底 8。确认保存，启动模组版，在可出牌阶段查看新增卡。
+打开「成就」→「待完成」，把「完美主义者+」和「完美主义者++」一起勾上。GameGod 会选还没赢过金注的牌组，带上缺金标的小丑去打 Boss。只差挑战？选「规则破坏者」，自动跳过已经赢过的场次。
+
+成就、特殊牌组和逐项解锁已加入 [main 分支](https://github.com/DataScientistsMoe/game-god/tree/main)，v2.13.0 安装包尚未包含这些更新。
+
+下图是手动玩法「王者留手」。把 K 留在手里，让蓝图复制男爵，再由默剧演员重复触发。
 
 | 在 GameGod 中选择 | 实机效果 |
 |:--|:--|
 | [![出牌与弃牌 · 三套流派](docs/screenshots/balatro-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Balatro) | [![测试局中能看到 777 资金、11 张手牌、3 张流派小丑和 150 分小盲注。](docs/screenshots/balatro-game.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Balatro) |
 
-> 《小丑牌》全图鉴会停用该档案成就。塔防编队会改写指定槽位的进度。请先备份。
+> 《小丑牌》自动对局会先备份，再替换当前续局。练习档停用成就，恢复本地备份无法撤销 Steam 成就。塔防编队会改写指定槽位的进度，请先备份。
 
 <details>
 <summary><img src="docs/screenshots/icons/1145360.jpg" width="24" alt=""> <strong>哈迪斯</strong> · 雷霆连击，从第一个房间开始</summary>

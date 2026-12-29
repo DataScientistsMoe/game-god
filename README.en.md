@@ -18,7 +18,7 @@ macOS 14+ / Apple silicon / English & Chinese / v2.13.0
 |:--|:--|:--|
 | [<img src="docs/screenshots/icons/413150.jpg" width="24" alt=""> Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english) | Trip kits · Farm actions | <sub>2026-12-27</sub> |
 | [<img src="docs/screenshots/icons/105600.jpg" width="24" alt=""> Terraria](https://github.com/DataScientistsMoe/game-god/wiki/Terraria#english) | Four class kits · Cave survey | <sub>2026-12-27</sub> |
-| [<img src="docs/screenshots/icons/2379780.jpg" width="24" alt=""> Balatro](https://github.com/DataScientistsMoe/game-god/wiki/Balatro#english) | Hands · Joker builds | <sub>2026-12-27</sub> |
+| [<img src="docs/screenshots/icons/2379780.jpg" width="24" alt=""> Balatro](https://github.com/DataScientistsMoe/game-god/wiki/Balatro#english) | Gold Stake, stickers & challenges · main | <sub>2026-12-27<br>2026-12-29</sub> |
 | [<img src="docs/screenshots/icons/1145360.jpg" width="24" alt=""> Hades](https://github.com/DataScientistsMoe/game-god/wiki/Hades#english) | Boon builds · Mirror & aspects | <sub>2026-12-27</sub> |
 | [<img src="docs/screenshots/icons/535930.jpg" width="24" alt=""> Two Point Hospital](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english) | Staffing · Training & repairs | <sub>2026-12-27</sub> |
 | [<img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> Path of Idle](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english) | Difficulty-aware teams of 3–5 | <sub>2026-12-26<br>2026-12-27</sub> |
@@ -59,17 +59,21 @@ Four empty slots fit Zenith and the Solar set. Switch to Nebula, Vortex or Stard
 |:--|:--|
 | [![Four class kits · Cave survey](docs/screenshots/terra-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Terraria#english) | [![Terraria](docs/screenshots/terra-saved.png)](https://github.com/DataScientistsMoe/game-god/wiki/Terraria#english) |
 
-<img src="docs/screenshots/icons/2379780.jpg" width="24" alt=""> **[Balatro](https://github.com/DataScientistsMoe/game-god/wiki/Balatro#english)** · Hold Kings, play High Card
+<img src="docs/screenshots/icons/2379780.jpg" width="24" alt=""> **[Balatro](https://github.com/DataScientistsMoe/game-god/wiki/Balatro#english)** · Which Jokers still need gold?
 
-<sub>Added 2026-12-27 · Updated 2026-12-27 · [Steam](https://store.steampowered.com/app/2379780/?l=english) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Balatro#english)</sub>
+<sub>Added 2026-12-27 · Updated 2026-12-29 · [Steam](https://store.steampowered.com/app/2379780/?l=english) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki/Balatro#english)</sub>
 
-Choose Kings in hand. Blueprint copies Baron on its right, and Mime retriggers Kings held in hand. This sets floors of 11 cards and 8 Joker slots. Save, launch with mods and enter a playable hand.
+Open **Achievements → Remaining** and pick **Completionist+** and **Completionist++** together. GameGod pairs decks that still need a Gold Stake win with Jokers missing gold stickers. Only challenges left? Select **Rule Breaker** to skip the ones you’ve beaten.
+
+Achievements, special decks and individual unlocks are on the [main branch](https://github.com/DataScientistsMoe/game-god/tree/main). The v2.13.0 download predates these changes.
+
+Prefer to play yourself? The **Kings in hand** build below uses Blueprint to copy Baron and Mime to retrigger the Kings you hold.
 
 | In GameGod | In game |
 |:--|:--|
 | [![Hands · Joker builds](docs/screenshots/balatro-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Balatro#english) | [![The test run shows $777, 11 cards in hand, three build Jokers and a 150-chip Small Blind.](docs/screenshots/balatro-game.jpg)](https://github.com/DataScientistsMoe/game-god/wiki/Balatro#english) |
 
-> Balatro’s Unlock All disables achievements for that profile. Tower defense lineups change progress in the selected slot. Back up first.
+> Balatro autoplay backs up your save before replacing the current run. Practice saves disable achievements. Restoring a backup cannot undo Steam unlocks. Back up your selected tower defense slot before changing its lineup.
 
 <details>
 <summary><img src="docs/screenshots/icons/1145360.jpg" width="24" alt=""> <strong>Hades</strong> · Bring lightning to the first chamber</summary>

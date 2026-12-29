@@ -109,6 +109,11 @@ final class GameGod: NSObject, NSApplicationDelegate, WKNavigationDelegate {
            action.navigationType == .linkActivated, UInt64(url.lastPathComponent) != nil {
             NSWorkspace.shared.open(url)
         }
+        if url.scheme == "https", url.host == "steamcommunity.com",
+           action.navigationType == .linkActivated, url.pathComponents.count == 3,
+           url.pathComponents[1] == "achievements", UInt64(url.lastPathComponent) != nil {
+            NSWorkspace.shared.open(url)
+        }
         decisionHandler(url == origin ? .allow : .cancel)
     }
 

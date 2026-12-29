@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { workshops,checkValues } from '../shared/workshop'
+import { balatroPracticeCategories, collectionQueue, workshops,checkValues } from '../shared/workshop'
 import { roomScript } from '../server/workshop'
 import { farmOptions } from '../shared/farmRules'
 import type { FarmSnapshot } from '../shared/farm'
@@ -50,6 +50,23 @@ test('Joker sets are exclusive and require an active build for Polychrome',()=>{
  assert.throws(()=>checkValues(game,{foil:1}))
  assert.deepEqual(checkValues(game,{foil:1,twos:1}),{foil:1,twos:1})
  for(const kit of game.kits)assert.equal(kit.edits.collection,undefined)
+})
+test('Balatro collection practice cannot enter a regular launch loadout',()=>{
+ const game=workshops['2379780']
+ assert.throws(()=>checkValues(game,{collection:1}))
+ assert.deepEqual(balatroPracticeCategories.map(category=>category.key),['decks','stakes','jokers','tarot','spectral','vouchers','extras'])
+ for(const {key} of balatroPracticeCategories)assert.throws(()=>checkValues(game,{[key]:1}))
+})
+test('Balatro queues selected categories in display order and bounds shop settings',()=>{
+ const game=workshops['2379780']
+ assert.deepEqual(collectionQueue('vouchers,decks,spectral'),['decks','spectral','vouchers'])
+ assert.deepEqual(collectionQueue('all'),balatroPracticeCategories.map(c=>c.key))
+ assert.deepEqual(collectionQueue('stakes,decks'),['decks','stakes'])
+ for(const invalid of [undefined,'','decks,','jokers,jokers','all,extras','collection',true]){
+   assert.throws(()=>collectionQueue(invalid))
+ }
+ assert.throws(()=>checkValues(game,{shop:6}))
+ assert.deepEqual(checkValues(game,{shop:5,pack:1}),{shop:5,pack:1})
 })
 for(const id of ['1367550','2849080'])test(id+' separates battle plans from targeted progress',()=>{
  const g=workshops[id]

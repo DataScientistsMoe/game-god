@@ -1,6 +1,9 @@
 .workshop {font-size:14px}
 .workshop h1,.wkHead,.wkLine,.wkTabs,.wkKits strong {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .workshop h1 img {width:32px;border-radius:8px}
+.workshop .compact .actions .wkLaunch:enabled {background:var(--mint);color:#08261e}
+.workshop .compact .actions .wkLaunch:enabled:hover {background:#92f5da}
+.workshop .compact .actions .wkLaunch:disabled {background:#202631;color:#d1d8e4}
 .workshop p,.workshop small {color:#abb4c4;font-size:13px;line-height:1.5}
 .wkLine {padding:14px 0;gap:16px}
 .wkLine .refresh,.workshop dialog .wkLine>*:last-child {margin-left:auto}
@@ -34,3 +37,59 @@
 .wkSlot button[aria-pressed=true] {color:var(--mint);border-color:var(--mint);background:#182e2c}
 .wkSlot small {margin-left:auto}
 .workshop .wkWarn {color:#f5d78f}
+.wkTabs .refresh {margin-left:auto}
+.wkTabs+.wkHead+.wkKits {margin-bottom:20px}
+.wkTarget {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}
+.wkTarget button,.wkTarget strong {padding:8px 12px;border-radius:8px;border:1px solid var(--line)}
+.wkTarget button[aria-pressed=true],.wkTarget strong {color:var(--mint);border-color:#347a68;background:#162d2a}
+.wkTarget strong i {display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:currentColor}
+.wkStakeOptions {margin-top:12px;padding:14px 16px;border:1px solid #395856;border-radius:12px;background:#142325}
+.wkStakeOptions .wkTarget {margin:0 0 10px}
+.wkStakeOptions .wkTarget strong {padding-left:0;color:var(--text);background:none;border:0}
+.wkStakeOptions small {color:#f5d78f}
+.wkStakeOptions p {margin:5px 0 0}
+.wkTarget small {margin-left:auto;color:#f5d78f}
+.wkTarget button:disabled,.wkPracticeActions button.secondary:disabled {opacity:.55}
+.wkConfirm {display:flex;gap:8px;align-items:flex-start;margin:12px 0}
+.workshop dialog .wkLine button {width:auto;min-height:38px;margin-top:0}
+.workshop dialog .wkLine .primary {margin-left:auto}
+.wkPracticeActions .secondary {margin-left:auto;min-height:44px}
+.wkPracticeProgress {display:flex;align-items:center;gap:10px}
+.wkPracticeProgress progress {width:92px;accent-color:var(--mint)}
+
+.wkSpecial {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+.workshop .wkEffect {
+  --accent:#88dcca;
+  display:flex;align-items:start;flex-direction:column;gap:8px;position:relative;
+  padding:18px;border:1px solid var(--line);border-radius:14px;text-align:left;
+  background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 11%,#171a23),#171a23 73%);
+  white-space:normal;min-width:0
+}
+.wkEffect.hearts {--accent:#ff98a7}
+.wkEffect.rainbow {--accent:#ace3ff}
+.wkEffect.soul {--accent:#cca8ff}
+.wkEffect.relay,.wkEffect.gold {--accent:#f5cd78}
+.workshop .wkEffect:enabled:hover,.workshop .wkEffect:focus-visible {border-color:var(--accent)}
+.workshop .wkEffect:disabled {opacity:.72;cursor:not-allowed}
+.wkEffect strong {display:flex;align-items:center;justify-content:space-between;width:100%;font-size:16px}
+.wkEffect strong svg,.wkEffect b {color:var(--accent)}
+.wkEffect b {font-size:12px;margin-top:auto}
+.wkMini {display:flex;padding-left:3px;gap:0}
+.wkMini i {display:grid;place-items:center;width:23px;height:29px;transform:rotate(-6deg);margin-left:-3px;
+  font:700 14px system-ui;color:#192231;border-radius:4px;background:var(--accent);border:1px solid #181c26}
+.rainbow .wkMini i:nth-child(even) {background:#ffadbd}
+.rainbow .wkMini i:last-child {background:#f3d382}
+.wkShortcuts summary {cursor:pointer;padding:18px 0;color:var(--dim)}
+.wkMetrics {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.wkMetrics>div {padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(135deg,#222933,#181c23)}
+.wkMetrics strong {display:block;font-size:24px;margin:5px 0 8px;font-variant-numeric:tabular-nums}
+.wkMetrics progress {width:100%;display:block;accent-color:var(--mint);height:7px}
+.wkMetrics>div:nth-child(2) progress,.wkMetrics>div:nth-child(3) progress {accent-color:#f5cd78}
+.wkGoals .wkFoot {justify-content:space-between;padding:14px 0}
+.wkGoals .wkGrid {grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.wkGoals .wkGrid button:disabled {opacity:1;cursor:default}
+.wkGoals .wkGrid button span {white-space:normal;overflow-wrap:anywhere}
+.wkGoals .wkSlot {position:sticky;top:0;z-index:2}
+.wkGoals .wkSlot svg {color:#f5cd78}
+.wkGoals dialog {max-width:min(540px,94vw)}
+@media(max-width:720px){.wkMetrics{grid-template-columns:1fr 1fr}}

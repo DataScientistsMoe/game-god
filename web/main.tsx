@@ -9,7 +9,7 @@ import {
   PanelLeft,
   RefreshCw,
   Search,
-  Settings2,
+  Settings2, Trophy,
   X,
 } from 'lucide-react'
 import type { Game } from '../shared/model'
@@ -249,6 +249,10 @@ function App() {
             onClick={()=>setLanguage(language==='zh'?'en':'zh')}>
             <span data-active={language==='zh'}>中文</span><span data-active={language==='en'}>EN</span>
           </button>
+          {selected?.trainer && <a className="achievementLink" href={'https://steamcommunity.com/achievements/'+selected.id}
+            aria-label={zh?'在 Steam 查看成就':'View achievements on Steam'} title={zh?'在 Steam 查看成就':'View achievements on Steam'}>
+            <Trophy size={17}/>
+          </a>}
           <button title="使用指南" onClick={() => showDialog(true)}>
             <CircleHelp size={19} />
           </button>

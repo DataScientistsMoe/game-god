@@ -15,7 +15,8 @@ export async function api<T>(path: string, body?: object): Promise<T> {
   // Record a confirmed game session once, never a click or a pending launch.
   // Launch-only plans don't publish heartbeats. Their endpoint waits for spawn.
   const workshop = /^(\d+)\/workshop$/.exec(path)?.[1]
-  if (workshop && body && 'action' in body && body.action === 'launch' && result.spawned) {
+  if (workshop && body && 'action' in body && result.spawned &&
+      (body.action === 'launch' || body.action === 'achievements' || body.action === 'collection' || body.action === 'practice')) {
     window.dispatchEvent(new CustomEvent('gamegod:playing', {detail:workshop}))
   }
   const id = /^(\d+)\/status$/.exec(path)?.[1]

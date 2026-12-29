@@ -21,7 +21,7 @@ test -s "$stage/NewsTower/GameGod.News.dll" && test -s "$stage/Terraria/GameGod.
 cp Workshop/Hades.lua "$stage/Hades/"
 mkdir -p "$stage/Balatro" "$stage/Alliance" "$stage/Vengeance"
 clang++ -std=c++17 -arch arm64 -dynamiclib -install_name @rpath/Vengeance.dylib -undefined dynamic_lookup -framework Cocoa Workshop/Vengeance.mm -o "$stage/Vengeance/Vengeance.dylib"
-cp Workshop/Balatro.lua "$stage/Balatro/"
+cat Workshop/Balatro.lua Workshop/BalatroAchievements.lua > "$stage/Balatro/Balatro.lua"
 cp Workshop/Alliance.lua "$stage/Alliance/"
 for name in Hades Terraria NewsTower Balatro Alliance Vengeance; do
   touch "$stage/$name/.gamegod-ready"

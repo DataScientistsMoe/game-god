@@ -1,3 +1,4 @@
+import type {AchievementStatus} from "./balatroAchievements"
 export type Pair = [string,string]
 export type Values = Record<string,number>
 export type Feature = {
@@ -10,14 +11,54 @@ export type Workshop = {
   plan?:boolean; id:string; build:string; folder:string; name:Pair; start:Pair
   kits:Kit[]; groups:Section[]
 }
+export type BalatroProfiles = {
+  current?: number
+  slots: { slot: number; status: 'disabled' | 'unmarked' | 'empty' | 'unknown' }[]
+}
 export type Session = {
   slots?:Record<string,string>; target?:number; key:string; online:boolean; ready:boolean; active:Values; stats:Values
-  launchable:boolean; reason?:string; saved?:Values; lastBackup?:string
+  launchable:boolean; reason?:string; launchBlock?:'running'|'steam'; saved?:Values; lastBackup?:string; balatroProfiles?:BalatroProfiles
+  achievements?:AchievementStatus; collection?:BalatroSession; appliedLive?:boolean
+}
+export type BalatroSession = {
+  key:string; profile:number; practice:boolean; ticket:string
+  phase:'idle'|'working'|'done'|'failed'|'stale'
+  completed:number; total:number; category:string; loadoutTicket:string
+  stakes?:{gold:number;total:number}
+  table?:BalatroTable
+}
+export const specialDecks=['hearts','rainbow','soul','relay','wild','glass','tiny','gold'] as const
+export type SpecialDeck=typeof specialDecks[number]
+export type BalatroTable={revision:number;hand:number;deck:number;gold:number;jokers:number;effect:string;goldRun:boolean}
+export function specialAvailable(table:BalatroTable,key:SpecialDeck){
+  if(key==='gold')return table.gold<table.jokers
+  if(!table.hand)return false
+  if(key==='relay')return table.goldRun&&table.gold<table.jokers
+  if(key==='tiny')return table.deck>20
+  return table.hand>=(key==='wild'?5:key==='glass'?2:1)
 }
 const flag=(key:string,zh:string,en:string,once=false,tip?:Pair):Feature=>({key,title:[zh,en],kind:once?'once':'toggle',max:1,initial:1,tip})
 const num=(key:string,zh:string,en:string,max:number,initial:number,rate=false,tip?:Pair):Feature=>({key,title:[zh,en],kind:rate?'rate':'number',max,initial,tip})
 const group=(a:string,b:string,...fields:Feature[]):Section=>({title:[a,b],fields})
 const kit=(a:string,b:string,c:string,d:string,edits:Values):Kit=>({name:[a,b],description:[c,d],edits})
+export const balatroPracticeCategories = [
+  {key:'decks', title:['牌组','Decks'], tip:['开放开局可选牌组。','Open starting deck choices.']},
+  {key:'stakes', title:['赌注','Stakes'], tip:['按牌组逐级开放，跳过已开放的等级。','Advance each deck in order, skipping available stakes.']},
+  {key:'jokers', title:['小丑牌','Jokers'], tip:['开放小丑牌图鉴及牌池。','Open the Joker collection and pool.']},
+  {key:'tarot', title:['塔罗牌与星球牌','Tarot & Planet cards'], tip:['补齐这两类消耗牌的图鉴。','Complete the collection for both consumable types.']},
+  {key:'spectral', title:['幻灵牌','Spectral cards'], tip:['补齐幻灵牌图鉴。','Complete the Spectral card collection.']},
+  {key:'vouchers', title:['优惠券','Vouchers'], tip:['开放优惠券图鉴及牌池。','Open the Voucher collection and pool.']},
+  {key:'extras', title:['卡包与其他图鉴','Packs & other collection entries'], tip:['补齐卡包、版本、强化、蜡封、标签和盲注。','Complete packs, editions, enhancements, seals, tags and blinds.']},
+] satisfies {key:string; title:Pair; tip:Pair}[]
+export function collectionQueue(selection:unknown):string[] {
+  const order=balatroPracticeCategories.map(category=>category.key)
+  if(selection==='all')return order
+  if(typeof selection!=='string')throw Error('invalid')
+  const requested=selection.split(',')
+  const queue=order.filter(key=>requested.includes(key))
+  if(!queue.length||queue.length!==requested.length)throw Error('invalid')
+  return queue
+}
 const hades:Workshop={
  id:'1145360',plan:true,build:'10929685',folder:'Hades',name:['哈迪斯','Hades'],
  start:['退出游戏，保存启动方案，再启动模组版。只载入打算修改的槽位。进房时生效，重开前可清空。','Quit first. Save the loadout and launch with mods. Load only the intended slot. Effects apply on room entry. Clear before relaunching.'],
@@ -62,16 +103,21 @@ const news:Workshop={
  group('进度解锁','Progress',flag('build','开放建造目录','Unlock build catalog',true),flag('map','开放地图区域','Unlock map districts',true),flag('upgrades','开放地图升级','Unlock map upgrades',true))]}
 const balatro:Workshop={
  id:'2379780',build:'17459173',folder:'Balatro',name:['小丑牌','Balatro'],plan:true,
- start:['保存后启动模组版。进入可出牌阶段时补给，流派每局只发一次。切换档案前退出并清空方案。','Save, then launch with mods. Supplies arrive when you can play a hand. Builds deal once per run. Quit and clear before switching profiles.'],
+ start:['流派每局发放一次。','Builds are dealt once per run.'],
  kits:[
  kit('王者留手','Kings in hand','蓝图复制男爵，默剧演员重触发。留 K 打高牌。','Blueprint copies Baron. Mime retriggers Kings held while playing High Card.',{kings:1,size:11,slots:8}),
  kit('小牌成长','Little giants','蓝图复制斐波那契，配合烂脱口秀演员和小小丑反复打 2。','Copy Fibonacci with Blueprint. Hack retriggers 2s to grow Wee Joker.',{twos:1,slots:9,discards:1}),
  kit('顺同花','Easy straights','四指、捷径和模糊小丑，放宽顺子与同花条件。','Four Fingers, Shortcut and Smeared Joker make straights and flushes easier.',{flush:1,slots:8,size:10}),
- kit('慢慢选牌','Take your time','仅补出牌和弃牌，不改卡组、图鉴或筹码。','Refill hands and discards without changing your deck, collection or chips.',{hands:1,discards:1})],
+ kit('慢慢选牌','Take your time','补回出牌和弃牌次数。','Refill hands and discards.',{hands:1,discards:1}),
+ kit('逛遍商店','Shop spree','免费刷新、五个货架，卡包可全选。','Free rerolls, five shop slots and every pack choice.',{free:1,shop:5,pack:1,money:100})],
  groups:[
- group('牌桌','Table',flag('hands','无限出牌','Unlimited hands'),flag('discards','无限弃牌','Unlimited discards'),num('money','资金保底','Cash floor',999999,500,true),flag('free','商店免费刷新','Free shop rerolls'),num('size','手牌上限保底','Minimum hand size',20,11,true),num('slots','小丑槽位保底','Minimum Joker slots',20,8,true),num('pockets','消耗牌槽位保底','Minimum consumable slots',12,5,true),num('blind','目标分数降至 %','Blind target %',100,50,true)),
- group('流派与成长','Builds & growth',flag('kings','王者留手','Kings in hand',true),flag('twos','小牌成长','Little giants',true),flag('flush','顺同花','Easy straights',true),num('levels','全部牌型等级保底','Minimum hand level',100,10,true),flag('foil','新发小丑带多彩','Polychrome build Jokers',true,['仅限本次流派新增的卡。','Only newly dealt build cards.'])),
- group('图鉴解锁','Collection',flag('collection','全部图鉴与牌组','Unlock all collections & decks',true,['沿用游戏全解锁标记，此档将停用成就。进入牌局后生效。','Uses the game’s Unlock All flag. Disables achievements on this profile. Applies during a run.']))]}
+ group('局内辅助','Run assists',flag('hands','无限出牌','Unlimited hands'),flag('discards','无限弃牌','Unlimited discards'),num('size','手牌上限保底','Minimum hand size',20,11,true),num('slots','小丑槽位保底','Minimum Joker slots',20,8,true),num('pockets','消耗牌槽位保底','Minimum consumable slots',12,5,true),num('blind','目标分数降至 %','Blind target %',100,50,true)),
+ group('商店与卡包','Shop & packs',
+   num('money','资金保底','Cash floor',999999,500,true,['出牌和购物时自动补足','Refill at the table and in the shop']),
+   flag('free','商店免费刷新','Free shop rerolls'),
+   num('shop','商店货架保底','Minimum shop slots',5,5,true,['最多 5 格，保留已有的额外货架','Up to 5 slots. Keep any extra slots.']),
+   flag('pack','卡包可全选','Choose every card',false,['增加新卡包的可选次数，仍可跳过','More picks in new packs. Skip anytime.'])),
+ group('流派与成长','Builds & growth',flag('kings','王者留手','Kings in hand',true),flag('twos','小牌成长','Little giants',true),flag('flush','顺同花','Easy straights',true),num('levels','全部牌型等级保底','Minimum hand level',100,10,true),flag('foil','新发小丑带多彩','Polychrome build Jokers',true,['仅限本次流派新增的卡。','Only newly dealt build cards.']))]}
 const alliance:Workshop={
  id:'2849080',build:'22337238',folder:'Alliance',name:['王国保卫战 5：联盟','Kingdom Rush 5: Alliance TD'],plan:true,
  start:['保存后启动模组版。战斗辅助适用于本次启动，进度仅写入指定的已有槽位。','Save and launch with mods. Battle assists last for this session. Progress targets only the selected existing slot.'],
