@@ -1,8 +1,10 @@
 # GameGod · 玩家指南 / Player guides
 
-[下载 Mac 版 / Download](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/GameGod-macOS-arm64.zip) · [安装与恢复 / Setup](https://github.com/DataScientistsMoe/game-god/wiki/Setup) · [English](#english) · [GitHub](https://github.com/DataScientistsMoe/game-god)
+[下载 Mac 版 / Download](https://github.com/DataScientistsMoe/game-god/releases/download/v2.14.0/GameGod-macOS-arm64.zip) · [安装与恢复 / Setup](https://github.com/DataScientistsMoe/game-god/wiki/Setup) · [English](#english) · [GitHub](https://github.com/DataScientistsMoe/game-god)
 
-**2.13.0** · **2026-12-27** · 按 Steam 近 30 天平均同时在线人数排列。添加和维护同日时只显示一次。[热度依据](https://github.com/DataScientistsMoe/game-god/wiki/Popularity)
+**v2.14.0 · 2026-12-29** · [小丑牌成就与自动对局](https://github.com/DataScientistsMoe/game-god/wiki/Balatro)
+
+**2026-12-27** · 按 Steam 近 30 天平均同时在线人数排列。添加和维护同日时只显示一次。[热度依据](https://github.com/DataScientistsMoe/game-god/wiki/Popularity)
 
 **[游戏语言](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)** · 10 款游戏可分别选择简体中文或英文。在游戏标题下选择，重启游戏后生效。
 
@@ -10,7 +12,7 @@
 |:--|:--|:--|
 | [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/413150.jpg" width="24" alt=""> 星露谷物语](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) | 出行包 · 农场快捷操作 | <sub>2026-12-27</sub> |
 | [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/105600.jpg" width="24" alt=""> 泰拉瑞亚](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) | 四职业装备 · 地下勘探 | <sub>2026-12-27</sub> |
-| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/2379780.jpg" width="24" alt=""> 小丑牌](https://github.com/DataScientistsMoe/game-god/wiki/Balatro) | 金注、金标与挑战自动对局 · main | <sub>2026-12-27<br>2026-12-29</sub> |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/2379780.jpg" width="24" alt=""> 小丑牌](https://github.com/DataScientistsMoe/game-god/wiki/Balatro) | 金注、金标与挑战自动对局 | <sub>2026-12-27<br>2026-12-29</sub> |
 | [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1145360.jpg" width="24" alt=""> 哈迪斯](https://github.com/DataScientistsMoe/game-god/wiki/Hades) | 逃脱流派 · 圣镜与形态 | <sub>2026-12-27</sub> |
 | [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/535930.jpg" width="24" alt=""> 双点医院](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital) | 科室补缺 · 培训与设备 | <sub>2026-12-27</sub> |
 | [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/4243990.jpg" width="24" alt=""> 放置之路](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) | 难度适配 · 三至五人队 | <sub>2026-12-26<br>2026-12-27</sub> |
@@ -43,7 +45,7 @@
 
 打开「成就」→「待完成」，把「完美主义者+」和「完美主义者++」一起勾上。GameGod 会选还没赢过金注的牌组，带上缺金标的小丑去打 Boss。只差挑战？选「规则破坏者」，自动跳过已经赢过的场次。
 
-成就、特殊牌组和逐项解锁已加入 [main 分支](https://github.com/DataScientistsMoe/game-god/tree/main)，v2.13.0 安装包尚未包含这些更新。
+想自己出牌？在「特殊牌组」试试玻璃同花或万能同花。只想开新难度，就在「图鉴解锁」里逐级开放赌注。
 
 下图是手动玩法「王者留手」。把 K 留在手里，让蓝图复制男爵，再由默剧演员重复触发。
 
@@ -53,7 +55,9 @@
 
 ## English
 
-**2.13.0** · **2026-12-27** · Ranked by average concurrent Steam players over 30 days. A single date means added and updated on the same day. [Ranking data](https://github.com/DataScientistsMoe/game-god/wiki/Popularity#english)
+**v2.14.0 · 2026-12-29** · [Balatro achievements and autoplay](https://github.com/DataScientistsMoe/game-god/wiki/Balatro#english)
+
+**2026-12-27** · Ranked by average concurrent Steam players over 30 days. A single date means added and updated on the same day. [Ranking data](https://github.com/DataScientistsMoe/game-god/wiki/Popularity#english)
 
 **[Game language](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)** · Choose Simplified Chinese or English separately for each game. Use the buttons below the game title, then relaunch the game.
 
@@ -61,7 +65,7 @@
 |:--|:--|:--|
 | [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/413150.jpg" width="24" alt=""> Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english) | Trip kits · Farm actions | <sub>2026-12-27</sub> |
 | [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/105600.jpg" width="24" alt=""> Terraria](https://github.com/DataScientistsMoe/game-god/wiki/Terraria#english) | Four class kits · Cave survey | <sub>2026-12-27</sub> |
-| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/2379780.jpg" width="24" alt=""> Balatro](https://github.com/DataScientistsMoe/game-god/wiki/Balatro#english) | Gold Stake, stickers & challenges · main | <sub>2026-12-27<br>2026-12-29</sub> |
+| [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/2379780.jpg" width="24" alt=""> Balatro](https://github.com/DataScientistsMoe/game-god/wiki/Balatro#english) | Gold Stake, stickers & challenges | <sub>2026-12-27<br>2026-12-29</sub> |
 | [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1145360.jpg" width="24" alt=""> Hades](https://github.com/DataScientistsMoe/game-god/wiki/Hades#english) | Boon builds · Mirror & aspects | <sub>2026-12-27</sub> |
 | [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/535930.jpg" width="24" alt=""> Two Point Hospital](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english) | Staffing · Training & repairs | <sub>2026-12-27</sub> |
 | [<img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/4243990.jpg" width="24" alt=""> Path of Idle](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english) | Difficulty-aware teams of 3–5 | <sub>2026-12-26<br>2026-12-27</sub> |
@@ -94,7 +98,7 @@ Four empty slots fit Zenith and the Solar set. Switch to Nebula, Vortex or Stard
 
 Open **Achievements → Remaining** and pick **Completionist+** and **Completionist++** together. GameGod pairs decks that still need a Gold Stake win with Jokers missing gold stickers. Only challenges left? Select **Rule Breaker** to skip the ones you’ve beaten.
 
-Achievements, special decks and individual unlocks are on the [main branch](https://github.com/DataScientistsMoe/game-god/tree/main). The v2.13.0 download predates these changes.
+Try Glass Hearts or Wild Flush under **Special decks**, or open **Collection** to unlock one stake at a time.
 
 Prefer to play yourself? The **Kings in hand** build below uses Blueprint to copy Baron and Mime to retrigger the Kings you hold.
 

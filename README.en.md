@@ -4,11 +4,13 @@
 
 **Tend your farm, explore the underground or try a new Joker build on Mac.**
 
-[**Download v2.13.0 for Mac**](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/GameGod-macOS-arm64.zip) · [Install](#install-and-back-up) · [Developer blog](https://fly-zhaojiaqi.com/en/build/games/gamegod/) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki#english) · [Releases](https://github.com/DataScientistsMoe/game-god/releases) · [简体中文](README.md)
+[**Download v2.14.0 for Mac**](https://github.com/DataScientistsMoe/game-god/releases/download/v2.14.0/GameGod-macOS-arm64.zip) · [Install](#install-and-back-up) · [Developer blog](https://fly-zhaojiaqi.com/en/build/games/gamegod/) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki#english) · [Releases](https://github.com/DataScientistsMoe/game-god/releases) · [简体中文](README.md)
 
-macOS 14+ / Apple silicon / English & Chinese / v2.13.0
+macOS 14+ / Apple silicon / English & Chinese / v2.14.0
 
 </div>
+
+**New in v2.14.0** · [Balatro achievements and autoplay](https://github.com/DataScientistsMoe/game-god/wiki/Balatro#english) can pair Gold Stake wins with missing Joker stickers or focus on unfinished challenges.
 
 **Library** · Smart shows your three most recent games from the past 30 days, then favorites, then popular games. Press ⌘ K to search by title, pinyin or Steam App ID and Enter to open the first result.
 
@@ -18,7 +20,7 @@ macOS 14+ / Apple silicon / English & Chinese / v2.13.0
 |:--|:--|:--|
 | [<img src="docs/screenshots/icons/413150.jpg" width="24" alt=""> Stardew Valley](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley#english) | Trip kits · Farm actions | <sub>2026-12-27</sub> |
 | [<img src="docs/screenshots/icons/105600.jpg" width="24" alt=""> Terraria](https://github.com/DataScientistsMoe/game-god/wiki/Terraria#english) | Four class kits · Cave survey | <sub>2026-12-27</sub> |
-| [<img src="docs/screenshots/icons/2379780.jpg" width="24" alt=""> Balatro](https://github.com/DataScientistsMoe/game-god/wiki/Balatro#english) | Gold Stake, stickers & challenges · main | <sub>2026-12-27<br>2026-12-29</sub> |
+| [<img src="docs/screenshots/icons/2379780.jpg" width="24" alt=""> Balatro](https://github.com/DataScientistsMoe/game-god/wiki/Balatro#english) | Gold Stake, stickers & challenges | <sub>2026-12-27<br>2026-12-29</sub> |
 | [<img src="docs/screenshots/icons/1145360.jpg" width="24" alt=""> Hades](https://github.com/DataScientistsMoe/game-god/wiki/Hades#english) | Boon builds · Mirror & aspects | <sub>2026-12-27</sub> |
 | [<img src="docs/screenshots/icons/535930.jpg" width="24" alt=""> Two Point Hospital](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital#english) | Staffing · Training & repairs | <sub>2026-12-27</sub> |
 | [<img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> Path of Idle](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle#english) | Difficulty-aware teams of 3–5 | <sub>2026-12-26<br>2026-12-27</sub> |
@@ -37,7 +39,7 @@ Prefer English menus in GameGod and Chinese dialogue in Stardew Valley? Quit the
 
 [![Stardew Valley set to Simplified Chinese in the English GameGod interface](docs/screenshots/game-language-en.png)](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)
 
-Game language switching is available in v2.13.0. [Language settings and troubleshooting](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)
+Each game has its own language setting. [Language settings and troubleshooting](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)
 
 ## Pick a way to play
 
@@ -65,9 +67,9 @@ Four empty slots fit Zenith and the Solar set. Switch to Nebula, Vortex or Stard
 
 Open **Achievements → Remaining** and pick **Completionist+** and **Completionist++** together. GameGod pairs decks that still need a Gold Stake win with Jokers missing gold stickers. Only challenges left? Select **Rule Breaker** to skip the ones you’ve beaten.
 
-Achievements, special decks and individual unlocks are on the [main branch](https://github.com/DataScientistsMoe/game-god/tree/main). The v2.13.0 download predates these changes.
+Try Glass Hearts or Wild Flush under **Special decks**, or open **Collection** to unlock one stake at a time.
 
-Prefer to play yourself? The **Kings in hand** build below uses Blueprint to copy Baron and Mime to retrigger the Kings you hold.
+The **Kings in hand** build below uses Blueprint to copy Baron and Mime to retrigger the Kings you hold.
 
 | In GameGod | In game |
 |:--|:--|
@@ -159,10 +161,10 @@ Pick from 29 gladiator builds or start with a team preset. Quit the game before 
 ## Install and back up
 
 1. Install a supported game through Steam, launch it once, save and exit. Let Steam Cloud finish and keep an independent backup.
-2. [Download GameGod-macOS-arm64.zip](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/GameGod-macOS-arm64.zip) and extract the entire folder to a writable location. Open `Setup.command`. Initial setup downloads and verifies matching loaders. Some titles require Rosetta 2. The separate GitHub source archives are for developers.
+2. [Download GameGod-macOS-arm64.zip](https://github.com/DataScientistsMoe/game-god/releases/download/v2.14.0/GameGod-macOS-arm64.zip) and extract the entire folder to a writable location. Open `Setup.command`. Initial setup downloads and verifies matching loaders. Some titles require Rosetta 2. The separate GitHub source archives are for developers.
 3. Open `GameGod/GameGod.app`. Pick a game on the left. The top-right switch controls the GameGod interface. The script beside the app opens browser mode. Extract updates to a new folder and keep the old `Backups` directory.
 
-The app is ad hoc signed and has not been notarized by Apple. Check the [release](https://github.com/DataScientistsMoe/game-god/releases/tag/v2.13.0) and [SHA-256 checksum](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/SHA256SUMS.txt). Keep system protections enabled. Games, saves and personal backups are excluded. Disabling an assist stops future effects only.
+The app is ad hoc signed and has not been notarized by Apple. Check the [release](https://github.com/DataScientistsMoe/game-god/releases/tag/v2.14.0) and [SHA-256 checksum](https://github.com/DataScientistsMoe/game-god/releases/download/v2.14.0/SHA256SUMS.txt). Keep system protections enabled. Games, saves and personal backups are excluded. Disabling an assist stops future effects only.
 
 [Setup & recovery](https://github.com/DataScientistsMoe/game-god/wiki/Setup#english) · [Test coverage (中文)](docs/trainer-comparison.md) · [Building adapters](release/README.md)
 

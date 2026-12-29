@@ -1,4 +1,4 @@
-[GameGod · 2.13.0](https://github.com/DataScientistsMoe/game-god/wiki) · [Setup](https://github.com/DataScientistsMoe/game-god/wiki/Setup)
+[GameGod · 2.14.0](https://github.com/DataScientistsMoe/game-god/wiki) · [Setup](https://github.com/DataScientistsMoe/game-god/wiki/Setup)
 
 [游戏语言](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language) · [Game language](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)
 

@@ -4,11 +4,13 @@
 
 **在 Mac 上打理农场、探索地下世界，或试一手新牌。**
 
-[**下载 v2.13.0 Mac 版 ZIP**](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/GameGod-macOS-arm64.zip) · [安装与备份](#安装与备份) · [开发者博客](https://fly-zhaojiaqi.com/build/games/gamegod/) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [更新记录](https://github.com/DataScientistsMoe/game-god/releases) · [English](README.en.md)
+[**下载 v2.14.0 Mac 版 ZIP**](https://github.com/DataScientistsMoe/game-god/releases/download/v2.14.0/GameGod-macOS-arm64.zip) · [安装与备份](#安装与备份) · [开发者博客](https://fly-zhaojiaqi.com/build/games/gamegod/) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [更新记录](https://github.com/DataScientistsMoe/game-god/releases) · [English](README.en.md)
 
-macOS 14+ / Apple 芯片 / 中文与 English / v2.13.0
+macOS 14+ / Apple 芯片 / 中文与 English / v2.14.0
 
 </div>
+
+**v2.14.0 新增** · [《小丑牌》成就与自动对局](https://github.com/DataScientistsMoe/game-god/wiki/Balatro)可同时补金注胜场和小丑金标，也能单独完成剩余挑战。
 
 **游戏库** · 智能排序先显示近 30 天最近玩的 3 款，再列收藏，其余按热度排列。按 ⌘ K 搜索中英文名、拼音或 Steam App ID，回车打开首项。
 
@@ -18,7 +20,7 @@ macOS 14+ / Apple 芯片 / 中文与 English / v2.13.0
 |:--|:--|:--|
 | [<img src="docs/screenshots/icons/413150.jpg" width="24" alt=""> 星露谷物语](https://github.com/DataScientistsMoe/game-god/wiki/Stardew-Valley) | 出行包 · 农场快捷操作 | <sub>2026-12-27</sub> |
 | [<img src="docs/screenshots/icons/105600.jpg" width="24" alt=""> 泰拉瑞亚](https://github.com/DataScientistsMoe/game-god/wiki/Terraria) | 四职业装备 · 地下勘探 | <sub>2026-12-27</sub> |
-| [<img src="docs/screenshots/icons/2379780.jpg" width="24" alt=""> 小丑牌](https://github.com/DataScientistsMoe/game-god/wiki/Balatro) | 金注、金标与挑战自动对局 · main | <sub>2026-12-27<br>2026-12-29</sub> |
+| [<img src="docs/screenshots/icons/2379780.jpg" width="24" alt=""> 小丑牌](https://github.com/DataScientistsMoe/game-god/wiki/Balatro) | 金注、金标与挑战自动对局 | <sub>2026-12-27<br>2026-12-29</sub> |
 | [<img src="docs/screenshots/icons/1145360.jpg" width="24" alt=""> 哈迪斯](https://github.com/DataScientistsMoe/game-god/wiki/Hades) | 逃脱流派 · 圣镜与形态 | <sub>2026-12-27</sub> |
 | [<img src="docs/screenshots/icons/535930.jpg" width="24" alt=""> 双点医院](https://github.com/DataScientistsMoe/game-god/wiki/Two-Point-Hospital) | 科室补缺 · 培训与设备 | <sub>2026-12-27</sub> |
 | [<img src="docs/screenshots/icons/4243990.jpg" width="24" alt=""> 放置之路](https://github.com/DataScientistsMoe/game-god/wiki/Path-of-Idle) | 难度适配 · 三至五人队 | <sub>2026-12-26<br>2026-12-27</sub> |
@@ -37,7 +39,7 @@ macOS 14+ / Apple 芯片 / 中文与 English / v2.13.0
 
 [![星露谷物语标题下的游戏语言已选中简体中文，提示下次启动生效](docs/screenshots/game-language-zh.png)](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)
 
-GameGod v2.13.0 已支持游戏语言切换。[查看切换步骤与常见问题](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)
+游戏语言可单独切换。[查看切换步骤与常见问题](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)
 
 ## 想怎么玩？
 
@@ -65,7 +67,7 @@ GameGod v2.13.0 已支持游戏语言切换。[查看切换步骤与常见问题
 
 打开「成就」→「待完成」，把「完美主义者+」和「完美主义者++」一起勾上。GameGod 会选还没赢过金注的牌组，带上缺金标的小丑去打 Boss。只差挑战？选「规则破坏者」，自动跳过已经赢过的场次。
 
-成就、特殊牌组和逐项解锁已加入 [main 分支](https://github.com/DataScientistsMoe/game-god/tree/main)，v2.13.0 安装包尚未包含这些更新。
+想自己出牌？在「特殊牌组」试试玻璃同花或万能同花。只想开新难度，就在「图鉴解锁」里逐级开放赌注。
 
 下图是手动玩法「王者留手」。把 K 留在手里，让蓝图复制男爵，再由默剧演员重复触发。
 
@@ -159,10 +161,10 @@ GameGod v2.13.0 已支持游戏语言切换。[查看切换步骤与常见问题
 ## 安装与备份
 
 1. **准备游戏。** 在 Steam 安装你要玩的游戏，打开一次，保存并退出。等云同步完成，另存一份存档备份。
-2. **[下载 GameGod-macOS-arm64.zip](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/GameGod-macOS-arm64.zip)**，完整解压到可写目录，双击 `Setup.command`。首次设置需联网校验和下载对应加载器，部分游戏需要 Rosetta 2。GitHub 上的 `Source code` 是源码包。
+2. **[下载 GameGod-macOS-arm64.zip](https://github.com/DataScientistsMoe/game-god/releases/download/v2.14.0/GameGod-macOS-arm64.zip)**，完整解压到可写目录，双击 `Setup.command`。首次设置需联网校验和下载对应加载器，部分游戏需要 Rosetta 2。GitHub 上的 `Source code` 是源码包。
 3. **打开 `GameGod/GameGod.app`。** 左侧选游戏，右上角切换 GameGod 界面语言。也可以用应用旁的启动脚本打开浏览器版。更新时解压到新目录，保留旧目录里的 `Backups`。
 
-应用采用本地签名，未经 Apple 公证。请核对[发行页](https://github.com/DataScientistsMoe/game-god/releases/tag/v2.13.0)和 [SHA-256 校验和](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/SHA256SUMS.txt)，保留系统安全保护。安装包不含游戏、存档或个人备份。关闭局内辅助只会停止后续效果。
+应用采用本地签名，未经 Apple 公证。请核对[发行页](https://github.com/DataScientistsMoe/game-god/releases/tag/v2.14.0)和 [SHA-256 校验和](https://github.com/DataScientistsMoe/game-god/releases/download/v2.14.0/SHA256SUMS.txt)，保留系统安全保护。安装包不含游戏、存档或个人备份。关闭局内辅助只会停止后续效果。
 
 [安装与恢复](https://github.com/DataScientistsMoe/game-god/wiki/Setup) · [完整操作指南](docs/guide.zh-CN.md) · [测试与限制](docs/trainer-comparison.md) · [从源码构建](docs/guide.zh-CN.md#从源码构建)
 

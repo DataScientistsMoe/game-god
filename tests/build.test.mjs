@@ -4,6 +4,16 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { buildOnce } from '../scripts/publish.mjs'
+import { execFileSync } from 'node:child_process'
+
+test('release includes lazy chunks absent from the HTML entry point', t=>{
+  const {dir,write}=fixture(t)
+  write(join(dir,'web/index.html'),'<script type="module" src="/assets/index-abcd.js"></script>')
+  write(join(dir,'web/assets/index-abcd.js'),'import("./balatroAchievements-1234.js")')
+  write(join(dir,'web/assets/balatroAchievements-1234.js'),'export const AchievementPanel = true')
+  execFileSync('bash',['release/copy-web.sh',join(dir,'web'),join(dir,'dist')])
+  assert.deepEqual(readdirSync(join(dir,'dist/assets')).sort(),['balatroAchievements-1234.js','index-abcd.js'])
+})
 
 function fixture(t) {
   const dir = mkdtempSync(join(tmpdir(),'GameGod build '))
@@ -27,7 +37,7 @@ function fixture(t) {
       assert.equal(readFileSync(join(dir,'Releases',file),'utf8'),tag)
     assert.equal(readFileSync(join(dir,'Backups/slot/save'),'utf8'),'precious')
   }
-  return {dir,tree,check}
+  return {dir,tree,check,write}
 }
 
 test('successive builds replace generated assets, keep one release pair and leave saves untouched', t=>{

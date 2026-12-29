@@ -1,8 +1,8 @@
 # <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/2849080.jpg" width="24" alt=""> 王国保卫战 5：联盟 · Kingdom Rush 5: Alliance
 
-[English](#english) · [Steam](https://store.steampowered.com/app/2849080/?l=schinese) · [下载 / Download](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/GameGod-macOS-arm64.zip) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [游戏语言](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)
+[English](#english) · [Steam](https://store.steampowered.com/app/2849080/?l=schinese) · [下载 / Download](https://github.com/DataScientistsMoe/game-god/releases/download/v2.14.0/GameGod-macOS-arm64.zip) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [游戏语言](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)
 
-GameGod 2.11.0 · Steam Build **22337238** · 添加 / Added **2026-12-27** · 更新 / Updated **2026-12-27**
+GameGod 2.14.0 · Steam Build **22337238** · 添加 / Added **2026-12-27** · 更新 / Updated **2026-12-27**
 
 [安装与恢复](https://github.com/DataScientistsMoe/game-god/wiki/Setup)
 
@@ -34,7 +34,7 @@ GameGod 2.11.0 · Steam Build **22337238** · 添加 / Added **2026-12-27** · �
 
 ## English
 
-[Steam](https://store.steampowered.com/app/2849080/?l=english) · [Setup & recovery](https://github.com/DataScientistsMoe/game-god/wiki/Setup#english) · [Download](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/GameGod-macOS-arm64.zip) · [Game language](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)
+[Steam](https://store.steampowered.com/app/2849080/?l=english) · [Setup & recovery](https://github.com/DataScientistsMoe/game-god/wiki/Setup#english) · [Download](https://github.com/DataScientistsMoe/game-god/releases/download/v2.14.0/GameGod-macOS-arm64.zip) · [Game language](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)
 
 ### Hold the choke or push faster?
 

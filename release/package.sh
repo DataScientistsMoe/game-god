@@ -24,10 +24,7 @@ mkdir -p "$app/web/assets" "$ad/PathOfIdle/Mods" "$ad/PathOfIdle/UserData" "$roo
 cp -R "$built/GameGod.app" "$app/"
 codesign --verify --strict "$app/GameGod.app"
 cp "$built/server.mjs" 启动GameGod.command "$app/"
-cp "$built/web/index.html" "$app/web/"
-while read -r asset;do
-  cp "$built/web$asset" "$app/web/assets/"
-done < <(grep -oE '/assets/[a-zA-Z0-9_.-]+' "$app/web/index.html")
+bash release/copy-web.sh "$built/web" "$app/web"
 cp release/{Setup.command,setup.mjs,START.md} "$root/"
 for dir in TwoPointHospital GladiatorManager; do
   mkdir -p "$ad/$dir/BepInEx/plugins"

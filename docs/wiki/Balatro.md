@@ -1,12 +1,12 @@
 # <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/2379780.jpg" width="24" alt=""> 小丑牌 · Balatro
 
-[English](#english) · [Steam](https://store.steampowered.com/app/2379780/?l=schinese) · [下载 / Download](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/GameGod-macOS-arm64.zip) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [游戏语言](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)
+[English](#english) · [Steam](https://store.steampowered.com/app/2379780/?l=schinese) · [下载 / Download](https://github.com/DataScientistsMoe/game-god/releases/download/v2.14.0/GameGod-macOS-arm64.zip) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [游戏语言](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)
 
-GameGod `main` · Steam Build **17459173** · 添加 / Added **2026-12-27** · 更新 / Updated **2026-12-29**
+GameGod 2.14.0 · Steam Build **17459173** · 添加 / Added **2026-12-27** · 更新 / Updated **2026-12-29**
 
 [安装与恢复](https://github.com/DataScientistsMoe/game-god/wiki/Setup)
 
-> 成就、特殊牌组和逐项解锁已加入 [main 分支](https://github.com/DataScientistsMoe/game-god/tree/main)，v2.13.0 安装包尚未包含这些更新。
+> 想自己出牌？在「特殊牌组」试试玻璃同花或万能同花。只想开新难度，就在「图鉴解锁」里逐级开放赌注。
 
 ### 成就 · 自动对局
 
@@ -73,9 +73,9 @@ GameGod `main` · Steam Build **17459173** · 添加 / Added **2026-12-27** · �
 
 ## English
 
-[Steam](https://store.steampowered.com/app/2379780/?l=english) · [Setup & recovery](https://github.com/DataScientistsMoe/game-god/wiki/Setup#english) · [Download](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/GameGod-macOS-arm64.zip) · [Game language](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)
+[Steam](https://store.steampowered.com/app/2379780/?l=english) · [Setup & recovery](https://github.com/DataScientistsMoe/game-god/wiki/Setup#english) · [Download](https://github.com/DataScientistsMoe/game-god/releases/download/v2.14.0/GameGod-macOS-arm64.zip) · [Game language](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)
 
-> Achievements, special decks and individual unlocks are on the [main branch](https://github.com/DataScientistsMoe/game-god/tree/main). The v2.13.0 download predates these changes.
+> Try Glass Hearts or Wild Flush under **Special decks**, or open **Collection** to unlock one stake at a time.
 
 ### Achievements and autoplay
 

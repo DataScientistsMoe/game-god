@@ -1,8 +1,8 @@
 # <img src="https://raw.githubusercontent.com/DataScientistsMoe/game-god/main/docs/screenshots/icons/1145360.jpg" width="24" alt=""> 哈迪斯 · Hades
 
-[English](#english) · [Steam](https://store.steampowered.com/app/1145360/?l=schinese) · [下载 / Download](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/GameGod-macOS-arm64.zip) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [游戏语言](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)
+[English](#english) · [Steam](https://store.steampowered.com/app/1145360/?l=schinese) · [下载 / Download](https://github.com/DataScientistsMoe/game-god/releases/download/v2.14.0/GameGod-macOS-arm64.zip) · [Wiki](https://github.com/DataScientistsMoe/game-god/wiki) · [游戏语言](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language)
 
-GameGod 2.11.0 · Steam Build **10929685** · 添加 / Added **2026-12-27** · 更新 / Updated **2026-12-27**
+GameGod 2.14.0 · Steam Build **10929685** · 添加 / Added **2026-12-27** · 更新 / Updated **2026-12-27**
 
 ### 雷霆连击，从第一个房间开始
 
@@ -26,7 +26,7 @@ GameGod 2.11.0 · Steam Build **10929685** · 添加 / Added **2026-12-27** · �
 
 ## English
 
-[Steam](https://store.steampowered.com/app/1145360/?l=english) · [Download for Mac](https://github.com/DataScientistsMoe/game-god/releases/download/v2.13.0/GameGod-macOS-arm64.zip) · [All games](https://github.com/DataScientistsMoe/game-god/wiki#english) · [Game language](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)
+[Steam](https://store.steampowered.com/app/1145360/?l=english) · [Download for Mac](https://github.com/DataScientistsMoe/game-god/releases/download/v2.14.0/GameGod-macOS-arm64.zip) · [All games](https://github.com/DataScientistsMoe/game-god/wiki#english) · [Game language](https://github.com/DataScientistsMoe/game-god/wiki/Game-Language#english)
 
 ### Bring lightning to the first chamber
 
